@@ -246,11 +246,40 @@
     .cap-metric .l { font-size: 10.5px; color: var(--muted); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.05em; }
     .ion-flow { stroke-dasharray: 6 10; animation: flowUp 1.8s linear infinite; }
     @keyframes flowUp { from { stroke-dashoffset: 32; } to { stroke-dashoffset: 0; } }
-    .wave-pulse { opacity: 0; transform-origin: 210px 58px; }
+    .wave-pulse { opacity: 0; transform-origin: 288px 66px; }
     .wave-pulse.tx { animation: txPulse 1.3s ease-out 2; }
-    @keyframes txPulse { 0% { opacity: 0.95; transform: scale(0.7); } 100% { opacity: 0; transform: scale(1.8); } }
+    @keyframes txPulse { 0% { opacity: 0.95; transform: scale(0.7); } 100% { opacity: 0; transform: scale(1.7); } }
     .water-shimmer { animation: waterBob 3.4s ease-in-out infinite; }
     @keyframes waterBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(2.5px); } }
+
+    /* DOSSIER RESUMEN MOVIL EN SALA */
+    .dossier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .d-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .d-card h3 { color: var(--gold); margin: 0 0 8px; font-size: 20px; }
+    .d-card p, .d-card li { font-size: 13.5px; color: var(--muted); }
+    .d-card ul { margin: 6px 0 0; padding-left: 18px; }
+    .d-card li { margin-bottom: 5px; }
+    .d-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12.5px; }
+    .d-table th, .d-table td { border: 1px solid rgba(255,255,255,0.14); padding: 6px 8px; text-align: left; }
+    .d-table th { background: rgba(226,192,136,0.12); color: var(--gold); }
+    .d-table .ok { color: #79E5B5; font-weight: 800; }
+    .dl-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #1B5E43, #0E3A52);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(226,192,136,0.65);
+    }
+    .dl-btn:hover { filter: brightness(1.15); }
     footer {
       margin-top: 36px;
       padding-top: 18px;
@@ -280,6 +309,7 @@
       <a class="chip" href="#bioensayo">▶ 6. Bioensayo Langostinos</a>
       <a class="chip" href="#cad3d">📐 Plano 3D CAD y Fotos</a>
       <a class="chip" href="#capsula" style="border-color:var(--gold);color:var(--gold);">⏳ 7. La Cápsula del Tiempo (Render)</a>
+      <a class="chip" href="#dossier" style="border-color:#79E5B5;color:#79E5B5;">📄 8. Dossier Completo (Economía y Legal)</a>
     </div>
   </header>
 
@@ -404,17 +434,17 @@
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
       <div>
         <span class="tag" style="background:rgba(226,192,136,0.18);color:var(--gold);margin-bottom:4px;">Diseño Conceptual en Desarrollo · Fase de Instrumentación (8 Nodos)</span>
-        <h2 style="margin:0;">La Cápsula del Tiempo · Nodo Centinela Subterráneo</h2>
+        <h2 style="margin:0;">La Cápsula del Tiempo · Nodo ESP32 Lateral Subterráneo</h2>
       </div>
-      <div style="font-size:12px;color:var(--muted);max-width:340px;text-align:right;">
-        Haz clic en las pestañas o presiona <strong>Simular Pulso</strong> para explorar cómo mide, cómo se alimenta del propio suelo y por qué dura de 5 a 10 años.
+      <div style="font-size:12px;color:var(--muted);max-width:360px;text-align:right;">
+        Conectada mediante una <strong>«T» subterránea</strong> a una cajita sellada a un costado (dejando el ademe 100 % libre para la bomba). Presiona <strong>Simular Pulso</strong> o recorre las 4 pestañas.
       </div>
     </div>
 
     <div class="capsula-grid">
-      <!-- DIAGRAMA INTERACTIVO ANIMADO SVG -->
+      <!-- DIAGRAMA INTERACTIVO ANIMADO SVG (CON T SUBTERRANEA Y CAJITA LATERAL) -->
       <div class="cap-stage">
-        <svg viewBox="0 0 420 430" width="100%" style="display:block;border-radius:10px;" aria-label="Render conceptual interactivo de La Cápsula del Tiempo">
+        <svg viewBox="0 0 430 435" width="100%" style="display:block;border-radius:10px;" aria-label="Render conceptual interactivo de La Cápsula del Tiempo conectada por T subterránea">
           <defs>
             <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#0C2438"/>
@@ -432,153 +462,156 @@
               <stop offset="0%" stop-color="#0E4B68" stop-opacity="0.88"/>
               <stop offset="100%" stop-color="#07283A" stop-opacity="0.98"/>
             </linearGradient>
-            <linearGradient id="capsuleMetal" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#6A8596"/>
-              <stop offset="45%" stop-color="#D7E6EE"/>
-              <stop offset="100%" stop-color="#587182"/>
+            <linearGradient id="boxGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1B3B50"/>
+              <stop offset="100%" stop-color="#0B1E2C"/>
             </linearGradient>
           </defs>
 
           <!-- Cielo y superficie -->
-          <rect x="0" y="0" width="420" height="82" fill="url(#skyGrad)"/>
-          <!-- Ondas de telemetría (se animan al simular pulso) -->
+          <rect x="0" y="0" width="430" height="84" fill="url(#skyGrad)"/>
+          <!-- Ondas WiFi / Celular saliendo de la cajita lateral -->
           <g id="svg-waves">
-            <path class="wave-pulse" d="M 185 52 Q 210 28 235 52" fill="none" stroke="#79E5B5" stroke-width="2.5" stroke-linecap="round"/>
-            <path class="wave-pulse" d="M 172 44 Q 210 10 248 44" fill="none" stroke="#E2C088" stroke-width="2" stroke-linecap="round"/>
+            <path class="wave-pulse" d="M 264 60 Q 288 36 312 60" fill="none" stroke="#79E5B5" stroke-width="2.5" stroke-linecap="round"/>
+            <path class="wave-pulse" d="M 250 50 Q 288 16 326 50" fill="none" stroke="#E2C088" stroke-width="2" stroke-linecap="round"/>
           </g>
-          <text x="14" y="22" fill="#E2C088" font-size="9.5" font-weight="800" letter-spacing="1.2">TELEMETRÍA ABIERTA (1–4 PULSOS/DÍA)</text>
-          <text x="14" y="36" fill="#B6C7D4" font-size="8.5">CICESE · Protección Civil · CONAGUA · Comunidad</text>
+          <text x="14" y="20" fill="#E2C088" font-size="9.5" font-weight="800" letter-spacing="1.1">ESP32 · WIFI LOCAL O CHIP CELULAR (TELCEL / IoT)</text>
+          <text x="14" y="34" fill="#B6C7D4" font-size="8.3">1–4 pulsos diarios → Datos abiertos (CICESE · CONAGUA · Comunidad)</text>
 
-          <!-- Estrato 1: Relleno (0 a -2.5m) -->
-          <rect x="0" y="82" width="420" height="96" fill="url(#soilTop)"/>
-          <line x1="0" y1="82" x2="420" y2="82" stroke="#4F8A5B" stroke-width="4"/>
-          <text x="12" y="99" fill="#D5C8B8" font-size="8.5" font-weight="700">0.0 m · Cabezal / Ras de suelo</text>
+          <!-- Estrato 1: Superficie y zona de T subterránea + Cajita lateral -->
+          <rect x="0" y="84" width="430" height="108" fill="url(#soilTop)"/>
+          <line x1="0" y1="84" x2="430" y2="84" stroke="#4F8A5B" stroke-width="4"/>
+          <text x="12" y="100" fill="#D5C8B8" font-size="8.2" font-weight="700">0.0 m · Nivel de patio</text>
 
-          <!-- Estrato 2: Limo-arcilloso (-2.5m a -5.8m) -->
-          <rect x="0" y="178" width="420" height="104" fill="url(#soilMid)"/>
-          <line x1="0" y1="178" x2="420" y2="178" stroke="#574739" stroke-dasharray="4 4" stroke-width="1"/>
-          <text x="12" y="194" fill="#A99C8E" font-size="8.5">−2.5 m · Suelo húmedo salobre (electrolito natural)</text>
+          <!-- Estrato 2: Suelo húmedo salobre (electrolito natural) -->
+          <rect x="0" y="192" width="430" height="94" fill="url(#soilMid)"/>
+          <line x1="0" y1="192" x2="430" y2="192" stroke="#574739" stroke-dasharray="4 4" stroke-width="1"/>
+          <text x="12" y="208" fill="#A99C8E" font-size="8.2">−2.5 m · Suelo húmedo salobre (electrolito natural)</text>
 
-          <!-- Estrato 3: Acuífero somero (-5.8m a -7.15m) -->
-          <rect x="0" y="282" width="420" height="148" fill="url(#aquiferGrad)"/>
-          <path class="water-shimmer" d="M 0 282 Q 35 277 70 282 T 140 282 T 210 282 T 280 282 T 350 282 T 420 282" fill="none" stroke="#62D0F5" stroke-width="2.5"/>
-          <text x="12" y="300" fill="#8CE2FF" font-size="8.5" font-weight="700">−5.8 a −6.1 m · Nivel estático freático</text>
-          <text x="12" y="416" fill="#8CE2FF" font-size="8.5">−7.15 m · Fondo de ademe ranurado (Pozo Piloto 01)</text>
+          <!-- Estrato 3: Acuífero somero -->
+          <rect x="0" y="286" width="430" height="149" fill="url(#aquiferGrad)"/>
+          <path class="water-shimmer" d="M 0 286 Q 36 281 72 286 T 144 286 T 216 286 T 288 286 T 360 286 T 432 286" fill="none" stroke="#62D0F5" stroke-width="2.5"/>
+          <text x="12" y="304" fill="#8CE2FF" font-size="8.3" font-weight="700">−5.8 a −6.1 m · Nivel freático</text>
+          <text x="12" y="422" fill="#8CE2FF" font-size="8.2">−7.15 m · Fondo ademe ranurado (Pozo Piloto 01)</text>
 
-          <!-- BATERIA DE TIERRA GALVANICA (Electrodos enterrados a izquierda y derecha) -->
-          <g id="svg-earth-battery">
-            <!-- Electrodo Cobre (+) izquierda -->
-            <rect x="74" y="156" width="12" height="92" rx="4" fill="#C87544" stroke="#F5B890" stroke-width="1.2"/>
-            <text x="48" y="264" fill="#F5B890" font-size="8.5" font-weight="800">Cátodo Cu (+)</text>
-            <!-- Electrodo Zinc/Mg (-) derecha -->
-            <rect x="334" y="156" width="12" height="92" rx="4" fill="#7D98A8" stroke="#D3E4EE" stroke-width="1.2"/>
-            <text x="308" y="264" fill="#D3E4EE" font-size="8.5" font-weight="800">Ánodo Zn/Mg (−)</text>
-            <!-- Cables con flujo animado de micro-corriente hacia la Cápsula -->
-            <path d="M 80 156 L 80 128 L 184 128" fill="none" stroke="#E2C088" stroke-width="2" opacity="0.45"/>
-            <path class="ion-flow" d="M 80 156 L 80 128 L 184 128" fill="none" stroke="#FFD788" stroke-width="2.4"/>
-            <path d="M 340 156 L 340 128 L 236 128" fill="none" stroke="#79E5B5" stroke-width="2" opacity="0.45"/>
-            <path class="ion-flow" d="M 340 156 L 340 128 L 236 128" fill="none" stroke="#79E5B5" stroke-width="2.4"/>
-            <text x="275" y="119" fill="#79E5B5" font-size="8.5" font-weight="800">Batería de Tierra</text>
-            <text x="275" y="130" fill="#B6C7D4" font-size="7.5">Micro-vatios continuos</text>
+          <!-- ADEME VERTICAL DEL POZO (IZQUIERDA, 100% LIBRE PARA EXTRACCIÓN!) -->
+          <rect x="108" y="68" width="44" height="342" rx="3" fill="#091A25" stroke="#B7C8D4" stroke-width="2.4"/>
+          <!-- Ranuras del ademe -->
+          <g stroke="#62D0F5" stroke-width="2" opacity="0.72">
+            <line x1="109" y1="322" x2="115" y2="322"/><line x1="145" y1="322" x2="151" y2="322"/>
+            <line x1="109" y1="340" x2="115" y2="340"/><line x1="145" y1="340" x2="151" y2="340"/>
+            <line x1="109" y1="358" x2="115" y2="358"/><line x1="145" y1="358" x2="151" y2="358"/>
+            <line x1="109" y1="376" x2="115" y2="376"/><line x1="145" y1="376" x2="151" y2="376"/>
+            <line x1="109" y1="394" x2="115" y2="394"/><line x1="145" y1="394" x2="151" y2="394"/>
           </g>
+          <!-- Tapón superior 4" del ademe y manguera libre hacia superficie -->
+          <rect x="98" y="64" width="64" height="14" rx="5" fill="#2A3A46" stroke="#B7C8D4" stroke-width="1.3"/>
+          <path d="M 124 345 L 124 58 Q 124 44 100 44 L 78 44" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-dasharray="4 2" opacity="0.85"/>
+          <text x="14" y="57" fill="#FFFFFF" font-size="8" font-weight="700">Ademe 100 % libre</text>
+          <text x="14" y="68" fill="#B6C7D4" font-size="7.4">para bomba de extracción</text>
 
-          <!-- ADEME PVC DEL POZO (centro) -->
-          <rect x="180" y="68" width="60" height="338" rx="4" fill="#0A1B27" stroke="#A7BAC6" stroke-width="2.5"/>
-          <!-- Ranuras del ademe en el acuífero -->
-          <g stroke="#62D0F5" stroke-width="2" opacity="0.7">
-            <line x1="181" y1="315" x2="188" y2="315"/><line x1="232" y1="315" x2="239" y2="315"/>
-            <line x1="181" y1="332" x2="188" y2="332"/><line x1="232" y1="332" x2="239" y2="332"/>
-            <line x1="181" y1="349" x2="188" y2="349"/><line x1="232" y1="349" x2="239" y2="349"/>
-            <line x1="181" y1="366" x2="188" y2="366"/><line x1="232" y1="366" x2="239" y2="366"/>
-            <line x1="181" y1="383" x2="188" y2="383"/><line x1="232" y1="383" x2="239" y2="383"/>
-          </g>
-          <!-- Tapón superior protector -->
-          <rect x="172" y="64" width="76" height="14" rx="5" fill="#2A3A46" stroke="#E2C088" stroke-width="1.5"/>
-          <!-- Antena discreta bajo tapa -->
-          <line x1="210" y1="64" x2="210" y2="48" stroke="#79E5B5" stroke-width="2.5"/>
-          <circle id="svg-led" cx="210" cy="46" r="4.5" fill="#2FB079"/>
+          <!-- CONEXIÓN EN "T" SUBTERRÁNEA (-0.5 m) HACIA LA CAJITA LATERAL -->
+          <rect x="151" y="122" width="76" height="22" fill="#0B1E2B" stroke="#E2C088" stroke-width="2"/>
+          <rect x="146" y="117" width="14" height="32" rx="2" fill="#2A3A46" stroke="#E2C088" stroke-width="1.5"/>
+          <text x="188" y="115" text-anchor="middle" fill="#E2C088" font-size="8" font-weight="800">«T» SUBTERRÁNEA</text>
 
-          <!-- LA CAPSULA DEL TIEMPO (Cilindro hermético IP68 dentro del ademe) -->
+          <!-- CAJITA HERMÉTICA LATERAL IP68 (ENTERRADA A UN COSTADO DEL POZO) -->
           <g id="svg-capsule">
-            <rect x="188" y="96" width="44" height="114" rx="14" fill="url(#capsuleMetal)" stroke="#FFFFFF" stroke-width="1.5"/>
-            <!-- Bloque 1: Radio / MCU Deep Sleep -->
-            <rect x="194" y="106" width="32" height="26" rx="4" fill="#0B2233" stroke="#79E5B5" stroke-width="1"/>
-            <text x="210" y="117" text-anchor="middle" fill="#79E5B5" font-size="6.8" font-weight="800">MCU</text>
-            <text x="210" y="126" text-anchor="middle" fill="#FFFFFF" font-size="6.2">10 µA</text>
-            <!-- Bloque 2: Harvester + Supercap -->
-            <rect x="194" y="138" width="32" height="28" rx="4" fill="#1F2E1E" stroke="#E2C088" stroke-width="1"/>
-            <text x="210" y="150" text-anchor="middle" fill="#E2C088" font-size="6.5" font-weight="800">HARVEST</text>
-            <text x="210" y="160" text-anchor="middle" fill="#FFFFFF" font-size="6.0">SuperCap</text>
-            <!-- Bloque 3: Memoria / Sello epóxico -->
-            <rect x="194" y="172" width="32" height="26" rx="4" fill="#162838" stroke="#62D0F5" stroke-width="1"/>
-            <text x="210" y="183" text-anchor="middle" fill="#62D0F5" font-size="6.5" font-weight="800">LOG IP68</text>
-            <text x="210" y="193" text-anchor="middle" fill="#FFFFFF" font-size="6.0">5–10 años</text>
+            <rect x="226" y="96" width="126" height="86" rx="10" fill="url(#boxGrad)" stroke="#E2C088" stroke-width="2.2"/>
+            <text x="289" y="111" text-anchor="middle" fill="#E2C088" font-size="8.2" font-weight="800">CAJITA LATERAL IP68</text>
+            <!-- Módulo 1: ESP32 WiFi/SIM -->
+            <rect x="235" y="118" width="52" height="28" rx="4" fill="#081C2B" stroke="#79E5B5" stroke-width="1.2"/>
+            <text x="261" y="130" text-anchor="middle" fill="#79E5B5" font-size="7.5" font-weight="800">ESP32</text>
+            <text x="261" y="140" text-anchor="middle" fill="#FFFFFF" font-size="6.4">WiFi / SIM</text>
+            <!-- Módulo 2: Energy Harvester + SuperCap -->
+            <rect x="292" y="118" width="51" height="28" rx="4" fill="#1C2E1E" stroke="#E2C088" stroke-width="1.2"/>
+            <text x="317" y="130" text-anchor="middle" fill="#E2C088" font-size="7.0" font-weight="800">HARVEST</text>
+            <text x="317" y="140" text-anchor="middle" fill="#FFFFFF" font-size="6.3">SuperCap</text>
+            <!-- Módulo 3: Deep Sleep + Sello humedad -->
+            <rect x="235" y="151" width="108" height="22" rx="4" fill="#10293A" stroke="#62D0F5" stroke-width="1"/>
+            <text x="289" y="165" text-anchor="middle" fill="#8CE2FF" font-size="7.0" font-weight="700">Deep Sleep 10 µA · Vida: 5–10 años</text>
+            <!-- Antena discreta a ras de tierra -->
+            <line x1="288" y1="96" x2="288" y2="70" stroke="#79E5B5" stroke-width="2.4"/>
+            <circle id="svg-led" cx="288" cy="68" r="4.5" fill="#2FB079"/>
           </g>
 
-          <!-- Cable de sondas hacia el nivel freático -->
-          <line x1="210" y1="210" x2="210" y2="338" stroke="#D7E6EE" stroke-width="2.5"/>
-          <!-- Sonda sumergida (Nivel + EC/ppm + Temp) -->
-          <rect x="198" y="334" width="24" height="38" rx="7" fill="#0E3A52" stroke="#62D0F5" stroke-width="1.8"/>
-          <circle cx="210" cy="347" r="3" fill="#62D0F5"/>
-          <circle cx="210" cy="359" r="3" fill="#79E5B5"/>
-          <text x="252" y="346" fill="#FFFFFF" font-size="8.5" font-weight="800">Sonda Sumergida</text>
-          <text x="252" y="358" fill="#8CE2FF" font-size="7.8">• Nivel freático (m)</text>
-          <text x="252" y="369" fill="#8CE2FF" font-size="7.8">• Conductividad / ppm</text>
-          <text x="252" y="380" fill="#8CE2FF" font-size="7.8">• Temperatura (°C)</text>
+          <!-- BATERÍA DE TIERRA GALVÁNICA (Bajo la cajita lateral, en suelo húmedo) -->
+          <g id="svg-earth-battery">
+            <rect x="242" y="208" width="13" height="62" rx="4" fill="#C87544" stroke="#F5B890" stroke-width="1.2"/>
+            <text x="230" y="280" fill="#F5B890" font-size="7.8" font-weight="800">Cu (+)</text>
+            <rect x="330" y="208" width="13" height="62" rx="4" fill="#7D98A8" stroke="#D3E4EE" stroke-width="1.2"/>
+            <text x="318" y="280" fill="#D3E4EE" font-size="7.8" font-weight="800">Zn/Mg (−)</text>
+            <!-- Flujo animado de micro-corriente hacia el Harvester -->
+            <path d="M 248 208 L 248 182" fill="none" stroke="#E2C088" stroke-width="2" opacity="0.45"/>
+            <path class="ion-flow" d="M 248 208 L 248 182" fill="none" stroke="#FFD788" stroke-width="2.5"/>
+            <path d="M 336 208 L 336 182" fill="none" stroke="#79E5B5" stroke-width="2" opacity="0.45"/>
+            <path class="ion-flow" d="M 336 208 L 336 182" fill="none" stroke="#79E5B5" stroke-width="2.5"/>
+            <text x="292" y="236" text-anchor="middle" fill="#79E5B5" font-size="8.0" font-weight="800">Batería de</text>
+            <text x="292" y="247" text-anchor="middle" fill="#79E5B5" font-size="8.0" font-weight="800">Tierra</text>
+            <text x="292" y="258" text-anchor="middle" fill="#B6C7D4" font-size="7.0">(Galvánica)</text>
+          </g>
+
+          <!-- CABLE DE SONDAS PASANDO POR LA "T" SUBTERRÁNEA HASTA EL NIVEL FREÁTICO -->
+          <path d="M 226 133 L 138 133 L 138 345" fill="none" stroke="#62D0F5" stroke-width="2.6"/>
+          <!-- Sonda sumergida dentro del ademe -->
+          <rect x="128" y="342" width="18" height="36" rx="6" fill="#0E3A52" stroke="#62D0F5" stroke-width="1.8"/>
+          <circle cx="137" cy="354" r="2.8" fill="#62D0F5"/>
+          <circle cx="137" cy="366" r="2.8" fill="#79E5B5"/>
+          <text x="164" y="352" fill="#FFFFFF" font-size="8.5" font-weight="800">Sonda Sumergida (−6 a −7.15 m)</text>
+          <text x="164" y="364" fill="#8CE2FF" font-size="7.8">• Nivel freático (m) · Conductividad (ppm)</text>
+          <text x="164" y="376" fill="#8CE2FF" font-size="7.8">• Temperatura (°C) · Cableado por la «T»</text>
         </svg>
 
         <div class="cap-hud">
-          <div id="cap-status" class="cap-hud-status">● MODO: DEEP SLEEP · 10 µA (99.8 % en reposo)</div>
+          <div id="cap-status" class="cap-hud-status">● ESP32: DEEP SLEEP · 10 µA (99.8 % dormido)</div>
           <button type="button" class="cap-btn" onclick="simularPulsoCapsula()">▶ Simular Pulso de Medición</button>
         </div>
       </div>
 
-      <!-- PANEL INTERACTIVO DE 4 EJES -->
+      <!-- PANEL INTERACTIVO DE 4 EJES (CON COSTOS REALES Y CITAS DE UNIVERSIDADES EE.UU.) -->
       <div>
         <div class="cap-tabs">
-          <button type="button" class="cap-tab active" onclick="showCapTab(0, this)">1. ¿Qué hace?</button>
-          <button type="button" class="cap-tab" onclick="showCapTab(1, this)">2. ¿Cómo es?</button>
-          <button type="button" class="cap-tab" onclick="showCapTab(2, this)">3. ¿Cómo obtiene energía?</button>
-          <button type="button" class="cap-tab" onclick="showCapTab(3, this)">4. Tiempo de vida (5–10 años)</button>
+          <button type="button" class="cap-tab active" onclick="showCapTab(0, this)">1. ¿Qué hace y cómo va?</button>
+          <button type="button" class="cap-tab" onclick="showCapTab(1, this)">2. ESP32, IP68 y Costos</button>
+          <button type="button" class="cap-tab" onclick="showCapTab(2, this)">3. Energía (Citas EE. UU.)</button>
+          <button type="button" class="cap-tab" onclick="showCapTab(3, this)">4. Vida útil (5–10 años)</button>
         </div>
 
         <div id="cap-tab-0" class="cap-panel active">
-          <h3 style="color:var(--gold);margin-bottom:6px;">Guarda el pulso vivo del acuífero durante años</h3>
-          <p style="font-size:14px;color:#E2EEF5;margin-bottom:10px;">Instalada <strong>exclusivamente en los 8 nodos comunitarios y sitios con perforación</strong> (no en purificadores domésticos de red municipal), la Cápsula del Tiempo registra automáticamente la salud del agua subterránea sin depender de visitas diarias.</p>
-          <ul style="color:var(--muted);font-size:13.5px;padding-left:18px;margin:0;">
-            <li><strong>Piezometría continua:</strong> detecta si el manto se recarga con lluvias invernales o si existe riesgo de saturación en laderas.</li>
-            <li><strong>Calidad base (ppm y temperatura):</strong> verifica estabilidad frente a mareas y cambios estacionales.</li>
-            <li><strong>Ciencia abierta (Art. 24 LGA 2025):</strong> centraliza datos comunitarios que costarían millones a instituciones públicas o privadas.</li>
+          <h3 style="color:var(--gold);margin-bottom:6px;">Conexión lateral por «T» subterránea: ademe 100 % libre</h3>
+          <p style="font-size:13.8px;color:#E2EEF5;margin-bottom:10px;">En lugar de estorbar sobre el tubo del pozo, la unidad electrónica se deriva mediante una <strong>«T» subterránea bajo tierra (~−0.5 m)</strong> hacia una <strong>cajita lateral oculta</strong>, dejando el ademe completamente despejado para meter o sacar la bomba de extracción.</p>
+          <ul style="color:var(--muted);font-size:13.2px;padding-left:18px;margin:0;">
+            <li><strong>Solo en nodos perforados:</strong> se instala exclusivamente en los 8 nodos comunitarios y sitios con perforación (no en purificadores domésticos de red municipal).</li>
+            <li><strong>Pulso del acuífero:</strong> mide nivel freático, partes por millón (ppm) y temperatura para detectar recarga invernal o saturación de laderas.</li>
+            <li><strong>Monitoreo centralizado a mínimo costo:</strong> genera datos abiertos que costarían millones en instalación y mantenimiento a instituciones públicas o privadas.</li>
           </ul>
         </div>
 
         <div id="cap-tab-1" class="cap-panel">
-          <h3 style="color:var(--gold);margin-bottom:6px;">Arquitectura hermética IP68 dentro del ademe</h3>
-          <p style="font-size:14px;color:#E2EEF5;margin-bottom:10px;">Diseñada para desaparecer visualmente a ras de suelo —resistiendo vandalismo, humedad costera y salinidad— con hardware abierto y piezas estándar reparables.</p>
-          <ul style="color:var(--muted);font-size:13.5px;padding-left:18px;margin:0;">
-            <li><strong>Carcasa sellada IP68:</strong> cilindro compacto alojado dentro del tubo de ademe (2" a 4") con electrónica protegida en resina/gel dieléctrico.</li>
-            <li><strong>Sondas anticorrosión:</strong> sensores sumergidos a −6 / −7.15 m calibrados para trabajar en agua salobre (~3,000 ppm).</li>
-            <li><strong>Memoria local + radio de bajo consumo:</strong> guarda histórico interno en caso de corte de señal y transmite paquetes ligeros (LoRa / celular).</li>
+          <h3 style="color:var(--gold);margin-bottom:6px;">ESP32 (WiFi / Telcel), protección IP68 y costo real</h3>
+          <p style="font-size:13.8px;color:#E2EEF5;margin-bottom:10px;">Usa un microcontrolador <strong>ESP32</strong> de hardware abierto conectado por <strong>WiFi local</strong> (en escuelas, casas o huertos) o por <strong>chip celular (SIM Telcel / IoT)</strong> en puntos remotos. Va dentro de una <strong>cajita sellada IP68</strong> (<em>IP68</em> = norma de sellado total contra polvo, tierra e inmersión permanente en humedad subterránea).</p>
+          <ul style="color:var(--muted);font-size:13.2px;padding-left:18px;margin:0;">
+            <li><strong>Costo estimado de hardware por estación:</strong> <strong>~$2,500 – $4,500 MXN</strong> (ESP32, sensores nivel/EC/temp, caja hermética IP68, «T» subterránea, electrodos y supercapacitor) — frente a $60,000–$150,000 MXN de estaciones comerciales.</li>
+            <li><strong>Costo de operación (conectividad):</strong> <strong>$0 MXN/mes</strong> vía WiFi local, o <strong>~$50 – $100 MXN/mes</strong> (~$600–$1,200 MXN/año) con recarga de datos mínimos en chip celular Telcel/IoT (envía solo unos kilobytes al día).</li>
           </ul>
         </div>
 
         <div id="cap-tab-2" class="cap-panel">
-          <h3 style="color:var(--gold);margin-bottom:6px;">Batería de Tierra Galvánica: «donde está el veneno está el antídoto»</h3>
-          <p style="font-size:14px;color:#E2EEF5;margin-bottom:10px;">En lugar de depender de pilas desechables contaminantes o paneles grandes visibles, la cápsula aprovecha la <strong>conductividad salobre del propio suelo costero</strong> como electrolito natural.</p>
-          <ul style="color:var(--muted);font-size:13.5px;padding-left:18px;margin:0;">
-            <li><strong>Celda galvánica telúrica:</strong> dos electrodos de potencial distinto enterrados en suelo húmedo generan una corriente continua de micro-vatios las 24 horas.</li>
-            <li><strong>Circuito <em>energy-harvesting</em> + Supercapacitor:</strong> acumula esa energía constante durante horas para liberar el breve pico de potencia al medir y transmitir.</li>
-            <li><strong>Híbrido opcional:</strong> en sitios de suelo muy seco o alta frecuencia de envío, admite respaldo con celda LiFePO₄ o micro-celda solar discreta.</li>
+          <h3 style="color:var(--gold);margin-bottom:6px;">Batería de Tierra respaldada por universidades de EE. UU.</h3>
+          <p style="font-size:13.8px;color:#E2EEF5;margin-bottom:10px;">Aprovecha la humedad y salinidad natural del suelo costero como electrolito mediante electrodos galvánicos enterrados + circuito elevador (<em>energy-harvesting</em>) hacia un supercapacitor (con respaldo opcional de micro-celda solar o LiFePO₄). Esta línea de investigación está activamente validada en universidades líderes de Estados Unidos:</p>
+          <ul style="color:var(--muted);font-size:12.8px;padding-left:18px;margin:0;">
+            <li><strong>Northwestern University, UC Santa Cruz, UC San Diego &amp; Georgia Tech (2024):</strong> Yen, B., Hester, J., Wells, G., Josephson, C. &amp; Pannuto, P., <em>«Soil-Powered Computing: The Engineer’s Guide to Practical Soil Microbial Fuel Cell Design»</em>, <strong>ACM IMWUT / UbiComp</strong>, Vol. 7, No. 4 (enero 2024) — demuestra sensores subterráneos alimentados directamente desde la tierra sin pilas desechables.</li>
+            <li><strong>Stanford University / UC Santa Cruz / UC San Diego:</strong> Josephson, C., Jackson, N. &amp; Pannuto, P., <em>«Farming Electrons: Galvanic vs. Microbial Energy in Soil Batteries»</em>, <strong>IEEE Sensors Letters</strong> — evalúa directamente celdas galvánicas de suelo para alimentar nodos inalámbricos enterrados de larga vida.</li>
           </ul>
         </div>
 
         <div id="cap-tab-3" class="cap-panel">
-          <h3 style="color:var(--gold);margin-bottom:6px;">Proyección operativa: 5 a 10 años de memoria subterránea</h3>
-          <p style="font-size:14px;color:#E2EEF5;margin-bottom:10px;">Su longevidad no viene de una batería gigante, sino de una disciplina energética extrema inspirada en sensores geofísicos de larga duración:</p>
-          <ul style="color:var(--muted);font-size:13.5px;padding-left:18px;margin:0;">
-            <li><strong>99.8 % en <em>Deep Sleep</em> (~10 µA):</strong> despierta solo segundos al día para tomar lectura y emitir el paquete de telemetría.</li>
-            <li><strong>Almacenamiento de larga vida:</strong> supercapacitores (cientos de miles de ciclos de carga sin degradarse como el litio común).</li>
-            <li><strong>Mantenimiento mínimo:</strong> electrodos galvánicos de sacrificio económicos y reemplazables desde superficie, logrando <strong>5 a 10 años de servicio continuo</strong>.</li>
+          <h3 style="color:var(--gold);margin-bottom:6px;">Vida útil proyectada: 5 a 10 años de memoria subterránea</h3>
+          <p style="font-size:13.8px;color:#E2EEF5;margin-bottom:10px;">Su longevidad viene de operar el <strong>ESP32 dormido el 99.8 % del tiempo (<em>Deep Sleep</em> ~10 µA)</strong>, despertando únicamente unos segundos al día para leer la sonda y enviar el dato por WiFi o chip celular:</p>
+          <ul style="color:var(--muted);font-size:13.2px;padding-left:18px;margin:0;">
+            <li><strong>Almacenamiento durable:</strong> supercapacitores capaces de soportar cientos de miles de ciclos sin degradarse como una pila convencional.</li>
+            <li><strong>Mantenimiento frugal:</strong> electrodos galvánicos de bajo costo reemplazables desde superficie sin excavar el pozo, proyectando <strong>5 a 10 años de servicio continuo</strong>.</li>
+            <li><strong>Memoria para la siguiente generación:</strong> una cápsula del tiempo hidrogeológica que documenta lluvias, recarga y salud del manto costero año tras año.</li>
           </ul>
         </div>
 
@@ -588,20 +621,69 @@
             <div class="l">Vida útil proyectada</div>
           </div>
           <div class="cap-metric">
-            <div class="v">99.8 %</div>
-            <div class="l">Tiempo en Deep Sleep</div>
+            <div class="v">$2.5k–$4.5k</div>
+            <div class="l">Hardware estimado (MXN)</div>
           </div>
           <div class="cap-metric">
-            <div class="v">0 pilas</div>
-            <div class="l">Batería de Tierra + Cap</div>
+            <div class="v">$0–$100/mes</div>
+            <div class="l">WiFi ($0) / SIM Telcel</div>
           </div>
         </div>
 
         <div style="background:rgba(6,18,27,0.65);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--muted);">
-          <strong style="color:#FFFFFF;">Nota de transparencia científica:</strong> Este módulo representa el <strong>diseño conceptual de instrumentación autónoma</strong> que se validará en laboratorio y campo durante el despliegue de los 8 nodos piloto comunitarios (Hitos T2–T4). Las mediciones actuales del Pozo 01 fueron tomadas directamente en campo con instrumentación manual calibrada.
+          <strong style="color:#FFFFFF;">Nota de transparencia científica:</strong> Este módulo representa el <strong>diseño conceptual de instrumentación autónoma</strong> que se validará en laboratorio y campo durante el despliegue de los 8 nodos comunitarios (Hitos T2–T4). Las mediciones actuales del Pozo 01 se realizaron manualmente en campo con instrumentos calibrados.
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- 6. DOSSIER COMPLETO EN UNA SOLA VISTA MOVIL (ECONOMIA, NOM-127, LEGAL Y ALIADOS) -->
+  <div id="dossier" class="section-title">Proyecto Completo en una Vista · Economía, Balance NOM-127, Marco Legal y Aliados</div>
+  <div class="dossier-grid">
+    <div class="d-card">
+      <h3>1. Estrategia de Dos Ejes (Lo Mejor de los Dos Mundos)</h3>
+      <p>Cada <strong>10 % que reduzcamos la dependencia de la red pública</strong> es un <strong>10 % de tiempo que le damos para respirar</strong>:</p>
+      <ul>
+        <li><strong>Eje 1 · Motor comercial inmediato (Red Municipal, $7,500 MXN · plan 50-25-25):</strong> Purificador modular bajo tarja con filtro lavable 5 µm, carbón CTO, RO 100 GPD, <strong>blending controlado</strong> (evita cartuchos remineralizadores y maximiza aprovechamiento) y <strong>luz ultravioleta (UV)</strong> inox 304. ROI ~10 meses vs. garrafones.</li>
+        <li><strong>Eje 2 · 8 Nodos Comunitarios de Agua Somera:</strong> Perforación frugal AquaDrill + extracción lenta + <strong>electrofloculación en lote</strong> (2 tótems 1,000 L) + RO con <em>Bypass Blending</em> 16 % + <strong>luz UV</strong> + recarga pluvial invernal y permacultura biosalina.</li>
+      </ul>
+    </div>
+
+    <div class="d-card">
+      <h3>2. Balance de Masa NOM-127-SSA1-2021 (Bypass 16 % + UV)</h3>
+      <p>Calibrado sobre Pozo 01 (3,221 ppm) y análogos USGS/CICESE — <strong>46 % menos dureza/sarro</strong> que la red municipal:</p>
+      <table class="d-table">
+        <thead><tr><th>Parámetro</th><th>Pozo 01</th><th>Mezcla 16 % + UV</th><th>NOM-127</th></tr></thead>
+        <tbody>
+          <tr><td>TDS (ppm)</td><td>3,221</td><td class="ok">566</td><td>≤ 1,000</td></tr>
+          <tr><td>Cloruros Cl⁻ (mg/L)</td><td>~1,430</td><td class="ok">246</td><td>≤ 250</td></tr>
+          <tr><td>Dureza (mg/L CaCO₃)</td><td>~1,000</td><td class="ok">173 (−46 % sarro)</td><td>≤ 500</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:8px;font-size:12px;"><em>Ningún nodo habilitará consumo humano sin dictamen previo de laboratorio acreditado EMA (Hito 1).</em></p>
+    </div>
+
+    <div class="d-card">
+      <h3>3. Economía Real: Curva 80 % → Réplica ~$30,000 MXN</h3>
+      <ul>
+        <li><strong>Inversión acumulada verificable (2022–2026):</strong> <strong>$80,280 MXN</strong> ($42,280 ahorros/GoFundMe + $38,000 equipamiento donado). Cerca del <strong>80 % fue curva de aprendizaje</strong>.</li>
+        <li><strong>Costo real de réplica hoy:</strong> <strong>~$30,000 MXN</strong> por nuevo pozo + tren funcional (8 nodos = ~$240,000 MXN).</li>
+        <li><strong>Costo total estimado 8 nodos + EMA + taller (18 meses):</strong> <strong>$980,000 MXN</strong> (por debajo del techo de $1.4M; distribución 35 % infraestructura, 20 % equipo, 20 % EMA/I+D, 15 % operación, 10 % datos/narrativa).</li>
+      </ul>
+    </div>
+
+    <div class="d-card">
+      <h3>4. Marco Legal DOF 2025–2026 y Vía Territorial (10 → 100,000)</h3>
+      <ul>
+        <li><strong>Apego legal expreso:</strong> Art. 4° Const., <strong>Art. 24 Ley General de Aguas (DOF 11-dic-2025, sistemas comunitarios)</strong>, RPNA y Art. 32 fracc. II LAN (≤150 m³/año), respetando la Veda Tipo III del Acuífero 0201 Tijuana.</li>
+        <li><strong>Equipo Núcleo (2):</strong> <strong>Pablo Campos Moreno</strong> (fundador Grupo Ecologista de Tijuana A.C. >15 años; co-creador y escalador de Tacos Kokopelli a >100 comensales; persona física receptora legal) + <strong>Dra. Ana Violeta Trevizo (UNAM)</strong>.</li>
+        <li><strong>Vía de colaboración territorial activa:</strong> <strong>Daniela Sepúlveda Ruiz</strong> (Fundación que Transforma A.C.), <strong>Ricardo Arana</strong> (Culinary Art School / huertos urbanos) y <strong>Efraín y fundaciones aliadas en Tijuana</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin:22px 0 8px;">
+    <a class="dl-btn" href="media/Dossier_Oficial_Agua_de_Gia_2026.pdf" target="_blank">📄 Descargar Dossier Oficial Completo (PDF · 5 páginas)</a>
   </div>
 
   <footer>
@@ -624,22 +706,22 @@
     const st = document.getElementById('cap-status');
     const led = document.getElementById('svg-led');
     const waves = document.querySelectorAll('.wave-pulse');
-    st.textContent = '◉ DESPERTANDO MCU · LEYENDO SONDAS (−6.0 m)...';
+    st.textContent = '◉ DESPERTANDO ESP32 · LEYENDO SONDA POR «T» (−6.0 m)...';
     st.style.color = '#E2C088';
     led.setAttribute('fill', '#E2C088');
     setTimeout(() => {
-      st.textContent = '📡 TX: −6.02 m · 3,000 ppm · pH 7.2 · 19.4 °C';
+      st.textContent = '📡 TX WiFi/SIM: −6.02 m · 3,000 ppm · pH 7.2 · 19.4 °C';
       st.style.color = '#62D0F5';
       led.setAttribute('fill', '#62D0F5');
       waves.forEach(w => { w.classList.remove('tx'); void w.offsetWidth; w.classList.add('tx'); });
     }, 950);
     setTimeout(() => {
-      st.textContent = '✓ DATO REGISTRADO · VOLVIENDO A DEEP SLEEP (10 µA)';
+      st.textContent = '✓ DATO ENVIADO · VOLVIENDO A DEEP SLEEP (10 µA)';
       st.style.color = '#79E5B5';
       led.setAttribute('fill', '#2FB079');
     }, 2800);
     setTimeout(() => {
-      st.textContent = '● MODO: DEEP SLEEP · 10 µA (99.8 % en reposo)';
+      st.textContent = '● ESP32: DEEP SLEEP · 10 µA (99.8 % dormido)';
       pulsoActivo = false;
     }, 4400);
   }
