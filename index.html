@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- METADATOS CANÓNICOS · INSTANCIA 1 (CONCEPTUAL / COLABORADORES) -->
+    <title>Agua de Gía · Nacida en Tijuana | Concepto y Colaboración en Autonomía Hídrica</title>
+    <meta name="description" content="Agua de Gía en Tijuana, B.C. Iniciativa ciudadana y técnica de resiliencia hídrica: documentación de acuífero somero costero (Pozo 01), memoria del agua y diseño abierto de tratamiento con ósmosis inversa y blending para colaboradores.">
+    <meta name="author" content="Agua de Gía · Tijuana">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://quecrap.github.io/agua-de-gia/">
+
+    <!-- OPEN GRAPH / WHATSAPP / REDES -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quecrap.github.io/agua-de-gia/">
+    <meta property="og:title" content="Agua de Gía · Nacida en Tijuana | Edición Conceptual para Colaboradores">
+    <meta property="og:description" content="Donde está el veneno, ahí mismo está el antídoto. Memoria histórica, evidencia de campo en Pozo 01 y arquitectura hídrica abierta en Tijuana.">
+    <meta property="og:image" content="https://quecrap.github.io/agua-de-gia/assets/img/boceto_este_sueno_comienza_futuro_tijuana.png">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Agua de Gía">
+
+    <!-- TWITTER / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Agua de Gía · Nacida en Tijuana">
+    <meta name="twitter:description" content="Proyecto conceptual y técnico de resiliencia hídrica en Tijuana abierto a colaboradores.">
+    <meta name="twitter:image" content="https://quecrap.github.io/agua-de-gia/assets/img/boceto_este_sueno_comienza_futuro_tijuana.png">
+
+    <!-- GEO LOCALIZACIÓN TIJUANA, BAJA CALIFORNIA -->
+    <meta name="geo.region" content="MX-BCN">
+    <meta name="geo.placename" content="Tijuana">
+    <meta name="geo.position" content="32.5149;-117.0382">
+
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" href="assets/img/logo_nina_charco_transparente.png">
+
+    <!-- TIPOGRAFÍAS & TAILWIND CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- PALETA Y ESTILO OFICIAL AGUA DE GÍA -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        ya: {
+                            bg: '#FBF9F5',
+                            sand: '#F3EDE2',
+                            warm: '#EFE7DA',
+                            ocean: '#0E3A52',
+                            oceanLight: '#196187',
+                            oceanDark: '#082333',
+                            bronze: '#8C6D46',
+                            bronzeLight: '#B28E62',
+                            coal: '#1A1D20',
+                            slate: '#545E63',
+                            mist: '#E8F1F5'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(230, 220, 205, 0.7);
+        }
+        .glass-card-dark {
+            background: rgba(14, 58, 82, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .phone-mockup {
+            border: 10px solid #1E2328;
+            border-radius: 36px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+        }
+    </style>
+</head>
+<body class="bg-ya-bg text-ya-coal font-sans antialiased selection:bg-ya-bronze selection:text-white">
+
+    <!-- ======================================================= -->
+    <!-- BARRA SUPERIOR: EDICIÓN CONCEPTUAL PARA COLABORADORES   -->
+    <!-- ======================================================= -->
+    <aside class="bg-ya-ocean text-white text-xs py-2 px-4 text-center font-medium tracking-wide flex flex-wrap items-center justify-center gap-2 border-b border-ya-oceanLight/30">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Agua de Gía · Tijuana, B.C. — Edición conceptual y bitácora abierta para colaboradores e investigadores.</span>
+        <a href="#colaborar" class="underline text-ya-warm hover:text-white ml-1 font-semibold">Sumarme al proyecto →</a>
+    </aside>
+
+    <!-- ======================================================= -->
+    <!-- HEADER & NAVEGACIÓN PRINCIPAL                           -->
+    <!-- ======================================================= -->
+    <header class="sticky top-0 z-50 glass-card border-b border-ya-sand/80 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+
+            <!-- LOGOTIPO & MARCA AGUA DE GÍA -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="relative w-12 h-12 flex-shrink-0 flex items-center justify-center rounded-xl bg-ya-warm/60 p-1 group-hover:scale-105 transition-transform">
+                    <img src="assets/img/logo_nina_charco_transparente.png" alt="Símbolo Niña Agua de Gía" class="w-full h-full object-contain">
+                </div>
+                <div class="flex flex-col">
+                    <div class="flex items-center gap-2">
+                        <span class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-ya-ocean leading-none">Agua de Gía</span>
+                        <span class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-ya-bronze text-white">Concepto</span>
+                    </div>
+                    <span class="text-[11px] uppercase tracking-widest text-ya-bronze font-semibold mt-0.5">Nacida en Tijuana</span>
+                </div>
+            </a>
+
+            <!-- MENÚ DE NAVEGACIÓN DESKTOP -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-ya-slate">
+                <a href="#historia" class="hover:text-ya-ocean transition-colors">La Historia</a>
+                <a href="#enfoque" class="hover:text-ya-ocean transition-colors">Evidencia &amp; Enfoque</a>
+                <a href="#narrativa-visual" class="hover:text-ya-ocean transition-colors text-ya-bronze font-semibold">Shorts &amp; Relato</a>
+                <a href="#galeria" class="hover:text-ya-ocean transition-colors">Arte &amp; Memoria</a>
+                <a href="#colaborar" class="hover:text-ya-ocean transition-colors">Colaborar</a>
+            </nav>
+
+            <!-- ACCIÓN PRINCIPAL -->
+            <div class="flex items-center gap-3">
+                <a href="#colaborar" class="bg-ya-ocean hover:bg-ya-oceanLight text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-md hover:shadow-lg flex items-center gap-2">
+                    <span>Conectar con el Proyecto</span>
+                    <span class="text-ya-warm">→</span>
+                </a>
+
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-ya-ocean hover:bg-ya-warm" aria-label="Abrir menú">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- MENÚ MÓVIL DESPLEGABLE -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-ya-sand/80 bg-white/95 px-4 pt-3 pb-6 space-y-3">
+            <a href="#historia" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium text-ya-coal border-b border-ya-sand/50">La Historia de Tijuana &amp; Langostinos</a>
+            <a href="#enfoque" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium text-ya-coal border-b border-ya-sand/50">Evidencia de Campo &amp; Enfoque Técnico</a>
+            <a href="#narrativa-visual" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium text-ya-bronze font-semibold border-b border-ya-sand/50">Shorts &amp; Narrativa Visual</a>
+            <a href="#galeria" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium text-ya-coal border-b border-ya-sand/50">Galería de Arte &amp; Bocetos</a>
+            <a href="#colaborar" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium text-ya-ocean font-semibold">Sumarme como Colaborador</a>
+        </div>
+    </header>
+
+    <!-- ======================================================= -->
+    <!-- HERO SECTION: CONCEPTO, EVIDENCIA BASE & VISIÓN         -->
+    <!-- ======================================================= -->
+    <section class="relative min-h-[88vh] flex items-center justify-center overflow-hidden py-14 sm:py-16 px-4 sm:px-6 lg:px-8">
+
+        <!-- FONDO CON GRADIENTE COSTERO -->
+        <div class="absolute inset-0 -z-10 bg-gradient-to-b from-[#FBF9F5] via-[#E8F1F5]/70 to-[#F3EDE2]"></div>
+
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+            <!-- COLUMNA IZQUIERDA: CONCEPTO Y VERDADES DE CAMPO -->
+            <div class="lg:col-span-7 space-y-6 text-left">
+
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-ya-warm/80 border border-ya-bronze/30">
+                    <span class="w-2 h-2 rounded-full bg-ya-bronze"></span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-ya-ocean">Resiliencia Hídrica &amp; Laboratorio Ciudadano · Tijuana, B.C.</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-ya-ocean font-bold leading-[1.12] tracking-tight">
+                    El agua corre bajo Tijuana. <br>
+                    <span class="italic font-normal text-ya-bronze">Construimos un paso real de adaptación.</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-ya-slate leading-relaxed max-w-2xl">
+                    <strong>Agua de Gía</strong> es una iniciativa ciudadana y técnica nacida en Playas de Tijuana. Documentamos el acuífero somero costero (6 a 7 metros), estudiamos su hidrogeoquímica real y diseñamos un tren modular de <strong>ósmosis inversa con mezcla controlada (blending)</strong> junto a una red abierta de colaboradores.
+                </p>
+
+                <!-- PILARES VERIFICADOS EN CAMPO -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                    <div class="p-3.5 rounded-xl bg-white/75 border border-ya-sand">
+                        <div class="text-[11px] uppercase tracking-wider text-ya-bronze font-bold">Pozo 01 · Aforo Real</div>
+                        <div class="text-sm font-bold text-ya-ocean mt-1">6.10 m estático · 23 L/h</div>
+                        <div class="text-xs text-ya-slate mt-0.5">Profundidad 7.15 m, flujo continuo sin abatimiento</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-white/75 border border-ya-sand">
+                        <div class="text-[11px] uppercase tracking-wider text-ya-bronze font-bold">Línea Base · Salobre</div>
+                        <div class="text-sm font-bold text-ya-ocean mt-1">~3,221 ppm TDS</div>
+                        <div class="text-xs text-ya-slate mt-0.5">Paleoagua costera + recarga moderna (USGS / CICESE)</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-white/75 border border-ya-sand">
+                        <div class="text-[11px] uppercase tracking-wider text-ya-bronze font-bold">Arquitectura en Diseño</div>
+                        <div class="text-sm font-bold text-ya-ocean mt-1">RO + Blending 800 ppm</div>
+                        <div class="text-xs text-ya-slate mt-0.5">Objetivo doméstico y agua de mesa (en validación)</div>
+                    </div>
+                </div>
+
+                <!-- BOTONES DE NAVEGACIÓN -->
+                <div class="pt-3 flex flex-wrap items-center gap-4">
+                    <a href="#historia" class="bg-ya-ocean hover:bg-ya-oceanLight text-white px-7 py-3.5 rounded-xl text-base font-semibold transition-all shadow-lg hover:shadow-xl flex items-center gap-2">
+                        <span>▶ Conocer la Historia</span>
+                    </a>
+                    <a href="#enfoque" class="bg-white/85 hover:bg-white text-ya-ocean border border-ya-bronze/40 px-6 py-3.5 rounded-xl text-base font-semibold transition-all flex items-center gap-2 shadow-sm">
+                        <span>Ver Evidencia y Estado Actual</span>
+                        <span>→</span>
+                    </a>
+                </div>
+
+                <!-- CITA DEL MANIFIESTO -->
+                <p class="text-xs italic text-ya-slate/90 pt-2 border-l-2 border-ya-bronze pl-3">
+                    "Mis ancianos son tus ancianos, tus ancianos también son los míos. Heredamos su sed, sus manos, y hoy nos toca sembrar la sombra."
+                </p>
+            </div>
+
+            <!-- COLUMNA DERECHA: REPRODUCTOR DE PORTADA -->
+            <div class="lg:col-span-5 relative">
+                <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/80 aspect-[4/5] bg-ya-oceanDark group">
+                    <video id="hero-video" autoplay loop muted playsinline poster="assets/vitrolero_gia_playas.jpg" class="w-full h-full object-cover">
+                        <source src="assets/portada.mp4" type="video/mp4">
+                        Tu navegador no soporta video HTML5.
+                    </video>
+
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent flex flex-col justify-end p-6 text-white text-left">
+                        <span class="text-xs uppercase tracking-widest text-amber-300 font-bold mb-1">Playas de Tijuana · Altar de Agua</span>
+                        <h3 class="font-serif text-2xl font-semibold leading-snug">
+                            "Donde está el veneno, ahí mismo está el antídoto."
+                        </h3>
+                        <p class="text-xs text-neutral-200 mt-2 leading-relaxed">
+                            A espaldas del mar salado que no se puede beber, por el Farallón de roca escurría un hilito de agua dulce. La conversación sobre el agua en Tijuana empieza aquí.
+                        </p>
+
+                        <div class="mt-4 pt-3 border-t border-white/20 flex items-center justify-between text-xs">
+                            <span class="flex items-center gap-1.5 text-neutral-300">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Pozo piloto documentado en campo
+                            </span>
+                            <button onclick="toggleVideoSound('hero-video', this)" class="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 backdrop-blur text-white text-[11px] font-medium transition-all">
+                                🔊 Activar Audio
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TARJETA FLOTANTE CONCEPTUAL -->
+                <div class="absolute -bottom-6 -left-6 hidden sm:flex items-center gap-3 glass-card p-4 rounded-2xl shadow-xl max-w-xs">
+                    <img src="assets/img/logo_nina_charco_transparente.png" alt="Logo Niña" class="w-10 h-10 object-contain">
+                    <div class="text-left text-xs">
+                        <div class="font-bold text-ya-ocean">Proyecto Abierto a Colaboración</div>
+                        <div class="text-ya-slate">No es una solución mesiánica: es un paso real de adaptación.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- SECCIÓN 1: LA HISTORIA EN 4 ACTOS (MEMORIA Y NARRATIVA) -->
+    <!-- ======================================================= -->
+    <section id="historia" class="py-20 px-4 sm:px-6 lg:px-8 bg-white/70 border-t border-b border-ya-sand/80">
+        <div class="max-w-6xl mx-auto text-center space-y-4">
+
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ya-warm text-ya-bronze text-xs font-semibold tracking-wider uppercase">
+                Memoria Histórica &amp; Identidad Costera
+            </div>
+
+            <h2 class="font-serif text-3xl sm:text-5xl text-ya-ocean font-bold">
+                La Historia: De los Langostinos a la Sombra del Futuro
+            </h2>
+
+            <p class="text-base text-ya-slate max-w-3xl mx-auto leading-relaxed">
+                Esta no es una historia solo de tuberías; es la historia de cómo los tijuanenses hemos aprendido a adaptarnos y resistir. Recorre los 4 actos que dan origen y sentido al proyecto Agua de Gía.
+            </p>
+
+            <!-- SELECTOR DE LOS 4 ACTOS -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-6 max-w-4xl mx-auto text-left">
+                <button onclick="selectAct(0)" id="btn-act-0" class="act-nav-btn p-3.5 rounded-2xl border-2 border-ya-ocean bg-ya-ocean text-white shadow-md transition-all text-xs font-semibold">
+                    <span class="block text-[10px] text-amber-300 font-bold uppercase tracking-wider">Acto 1</span>
+                    <span class="text-sm">El Sueño del Futuro</span>
+                </button>
+                <button onclick="selectAct(1)" id="btn-act-1" class="act-nav-btn p-3.5 rounded-2xl border border-ya-sand bg-white text-ya-ocean hover:bg-ya-warm/60 transition-all text-xs font-semibold">
+                    <span class="block text-[10px] text-ya-bronze font-bold uppercase tracking-wider">Acto 2</span>
+                    <span class="text-sm">El Viejo y el Langostino</span>
+                </button>
+                <button onclick="selectAct(2)" id="btn-act-2" class="act-nav-btn p-3.5 rounded-2xl border border-ya-sand bg-white text-ya-ocean hover:bg-ya-warm/60 transition-all text-xs font-semibold">
+                    <span class="block text-[10px] text-ya-bronze font-bold uppercase tracking-wider">Acto 3</span>
+                    <span class="text-sm">El Ingenio Gambusino</span>
+                </button>
+                <button onclick="selectAct(3)" id="btn-act-3" class="act-nav-btn p-3.5 rounded-2xl border border-ya-sand bg-white text-ya-ocean hover:bg-ya-warm/60 transition-all text-xs font-semibold">
+                    <span class="block text-[10px] text-ya-bronze font-bold uppercase tracking-wider">Acto 4</span>
+                    <span class="text-sm">Sembrar la Sombra</span>
+                </button>
+            </div>
+
+            <!-- VISOR CENTRAL DEL ACTO ACTIVO -->
+            <div class="mt-8 glass-card rounded-3xl p-6 sm:p-10 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center text-left max-w-5xl mx-auto">
+
+                <div class="lg:col-span-6 rounded-2xl overflow-hidden aspect-video md:aspect-[4/3] bg-black shadow-inner relative group">
+                    <video id="act-video-player" src="assets/acto_1.mp4" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
+
+                    <div class="absolute bottom-3 right-3">
+                        <button onclick="toggleVideoSound('act-video-player', this)" class="px-3 py-1.5 rounded-lg bg-black/60 hover:bg-black/80 backdrop-blur text-white text-xs font-medium transition-all flex items-center gap-1.5">
+                            <span>🔊</span><span class="sound-label">Audio</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 space-y-4">
+                    <div id="act-tag-badge" class="inline-block text-xs uppercase font-bold tracking-widest text-ya-bronze">
+                        Acto 1 · El Sueño del Futuro
+                    </div>
+
+                    <h3 id="act-title-text" class="font-serif text-2xl sm:text-3xl text-ya-ocean font-bold">
+                        ¿Te has preguntado si vivimos de los sueños?
+                    </h3>
+
+                    <p id="act-paragraph" class="text-sm sm:text-base text-ya-slate leading-relaxed">
+                        Este sueño comienza en un futuro no muy lejano, bajo un árbol de frutas y el canto del agua que corre tranquilamente. Un lugar donde el problema del agua por fin ha cedido su lugar a otros detalles. Pero para que esa niña hoy descanse bajo esa sombra fresca, hizo falta que alguien antes no pudiera hacerlo.
+                    </p>
+
+                    <blockquote id="act-quote-text" class="font-serif italic text-base sm:text-lg text-ya-ocean border-l-2 border-ya-bronze pl-4 py-1">
+                        "Nacida en Tijuana, de las entrañas de la tierra, camina a tientas en busca de su luz."
+                    </blockquote>
+
+                    <div class="pt-2 flex items-center gap-3">
+                        <a href="#narrativa-visual" class="text-xs font-semibold text-ya-bronze hover:text-ya-ocean underline flex items-center gap-1">
+                            <span>Explorar episodios y bocetos del proyecto</span> <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- SECCIÓN 2: EVIDENCIA DE CAMPO & ENFOQUE TÉCNICO ACTUAL  -->
+    <!-- ======================================================= -->
+    <section id="enfoque" class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-6xl mx-auto space-y-12">
+
+            <div class="text-center space-y-3 max-w-3xl mx-auto">
+                <span class="text-xs font-bold uppercase tracking-widest text-ya-bronze px-3 py-1 rounded-full bg-ya-warm">
+                    Rigor de Campo · Estado Real 2026
+                </span>
+                <h2 class="font-serif text-3xl sm:text-5xl text-ya-ocean font-bold">
+                    Lo Que Hemos Medido y Hacia Dónde Vamos
+                </h2>
+                <p class="text-sm sm:text-base text-ya-slate">
+                    Separamos con honestidad lo ya comprobado en campo de lo que está en fase de diseño y validación experimental. Esta transparencia es la base para invitar a especialistas y aliados.
+                </p>
+            </div>
+
+            <!-- 4 PILARES DEL ENFOQUE ACTUAL -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-left">
+
+                <!-- PILAR 1 -->
+                <div class="p-6 rounded-2xl bg-ya-bg border border-ya-sand hover:border-ya-bronze transition shadow-sm space-y-3 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-ya-ocean text-white font-serif font-bold text-lg flex items-center justify-center">1</div>
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Medido</span>
+                        </div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-ya-bronze">Pozo Piloto 01</span>
+                        <h3 class="font-bold text-base text-ya-ocean mt-1">Acuífero Somero Costero</h3>
+                        <p class="text-xs text-ya-slate mt-2 leading-relaxed">
+                            Nivel estático registrado a 6.10 m y profundidad de 7.15 m en Playas de Tijuana. Aforo continuo de ~23 L/h (0.38 L/min) con bomba 12V sin abatimiento aparente.
+                        </p>
+                    </div>
+                    <span class="text-[11px] text-ya-slate font-medium pt-3 border-t border-ya-sand">Base real: ~3,221 ppm TDS</span>
+                </div>
+
+                <!-- PILAR 2 -->
+                <div class="p-6 rounded-2xl bg-ya-bg border border-ya-sand hover:border-ya-bronze transition shadow-sm space-y-3 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-ya-ocean text-white font-serif font-bold text-lg flex items-center justify-center">2</div>
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Documentado</span>
+                        </div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-ya-bronze">Hidrogeoquímica</span>
+                        <h3 class="font-bold text-base text-ya-ocean mt-1">Paleoagua y Recarga</h3>
+                        <p class="text-xs text-ya-slate mt-2 leading-relaxed">
+                            Correlación con estudios del USGS (Anders et al., 2013) y CICESE (Cabrera Sillas, 2023): agua salobre con dureza cálcica por intercambio catiónico y recarga meteórica activa en los primeros metros.
+                        </p>
+                    </div>
+                    <span class="text-[11px] text-ya-slate font-medium pt-3 border-t border-ya-sand">Sustentabilidad estacional</span>
+                </div>
+
+                <!-- PILAR 3 -->
+                <div class="p-6 rounded-2xl bg-ya-bg border border-ya-sand hover:border-ya-bronze transition shadow-sm space-y-3 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-ya-ocean text-white font-serif font-bold text-lg flex items-center justify-center">3</div>
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">En Diseño</span>
+                        </div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-ya-bronze">Tratamiento Modular</span>
+                        <h3 class="font-bold text-base text-ya-ocean mt-1">RO + Bypass Blending</h3>
+                        <p class="text-xs text-ya-slate mt-2 leading-relaxed">
+                            Pretratamiento (aireación/reposo + filtración fina 5 µm + carbón CTO) seguido de ósmosis inversa con puente de mezcla controlada (blending) para reducir sarro y sales sin químicos agresivos.
+                        </p>
+                    </div>
+                    <span class="text-[11px] text-ya-slate font-medium pt-3 border-t border-ya-sand">Meta de diseño: 800 ppm / mesa</span>
+                </div>
+
+                <!-- PILAR 4 -->
+                <div class="p-6 rounded-2xl bg-ya-ocean text-white shadow-md space-y-3 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-ya-bronze text-white font-serif font-bold text-lg flex items-center justify-center">4</div>
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-white/20 text-amber-200">Abierto</span>
+                        </div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">Ciclo Completo</span>
+                        <h3 class="font-bold text-base text-white mt-1">Permacultura &amp; Comunidad</h3>
+                        <p class="text-xs text-neutral-200 mt-2 leading-relaxed">
+                            Integración del patio productivo biosalino (olivo, higo, vid, nopal, granada) con el ciclo estacional de lluvia, construyendo un tejido técnico y vecinal de largo plazo.
+                        </p>
+                    </div>
+                    <span class="text-[11px] text-amber-300 font-medium pt-3 border-t border-white/20">Red abierta de colaboradores</span>
+                </div>
+
+            </div>
+
+            <!-- VISIÓN CONCEPTUAL EN HOGAR -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left pt-4">
+
+                <div class="glass-card rounded-2xl overflow-hidden p-4 space-y-3">
+                    <div class="aspect-[4/3] rounded-xl overflow-hidden bg-ya-sand">
+                        <img src="assets/casa_1.jpg" alt="Visión agua de uso doméstico" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-sm text-ya-ocean">1. Uso doméstico con control de dureza</h4>
+                    <p class="text-xs text-ya-slate">Ingeniería proyectada para entregar agua doméstica con menor dureza que la red municipal, cuidando tuberías y piel ante los tandeos.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl overflow-hidden p-4 space-y-3">
+                    <div class="aspect-[4/3] rounded-xl overflow-hidden bg-ya-sand">
+                        <img src="assets/casa_2.jpg" alt="Módulo compacto en patio" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-sm text-ya-ocean">2. Tren compacto de patio en validación</h4>
+                    <p class="text-xs text-ya-slate">Prototipo modular orientado a ocupar el menor espacio posible en patio o traspatio, con mantenimiento accesible y control eléctrico seguro.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl overflow-hidden p-4 space-y-3">
+                    <div class="aspect-[4/3] rounded-xl overflow-hidden bg-ya-sand">
+                        <img src="assets/casa_3.jpg" alt="Agua de mesa en terraza" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-sm text-ya-ocean">3. Toma independiente para agua de mesa</h4>
+                    <p class="text-xs text-ya-slate">Derivación de permeado pulido con post-filtro mineralizador y esterilización UV, sujeta a validación de laboratorio bajo NOM-127-SSA1-2021.</p>
+                </div>
+
+            </div>
+
+            <!-- BOTÓN MODAL BITÁCORA Y COLABORACIÓN TÉCNICA -->
+            <div class="text-center pt-2">
+                <button onclick="toggleModal('modal-bitacora', true)" class="inline-flex items-center gap-2 text-xs font-semibold text-ya-ocean hover:text-ya-bronze border-b border-ya-bronze pb-0.5 transition">
+                    <span>🔬 Consultar Resumen de Bitácora Técnica y Frentes Abiertos de Validación</span>
+                    <span>→</span>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- SECCIÓN 3: NARRATIVA VISUAL & SHORTS DEL PROYECTO       -->
+    <!-- ======================================================= -->
+    <section id="narrativa-visual" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-ya-bg via-ya-sand/40 to-ya-bg border-t border-ya-sand/70">
+        <div class="max-w-7xl mx-auto space-y-12">
+
+            <div class="text-center space-y-3 max-w-3xl mx-auto">
+                <span class="text-xs font-bold uppercase tracking-widest text-ya-bronze px-3 py-1 rounded-full bg-ya-warm">
+                    Relato Audiovisual &amp; Tejido Social
+                </span>
+                <h2 class="font-serif text-3xl sm:text-5xl text-ya-ocean font-bold">
+                    El Pulso Narrativo de Agua de Gía
+                </h2>
+                <p class="text-sm sm:text-base text-ya-slate">
+                    Cápsulas breves que explican la filosofía del proyecto, la historia del Río Tijuana y por qué estamos construyendo una red de personas dispuestas a resolver desde lo local.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- REPRODUCTOR VERTICAL DE SHORTS -->
+                <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col items-center text-center">
+
+                    <div class="flex items-center justify-between w-full pb-4 border-b border-ya-sand">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-ya-bronze"></span>
+                            <span class="font-bold text-sm text-ya-coal">Cápsulas de Concepto</span>
+                        </div>
+                        <span class="text-xs font-semibold text-ya-bronze bg-ya-warm px-3 py-1 rounded-full">
+                            Serie Tijuana
+                        </span>
+                    </div>
+
+                    <div class="phone-mockup w-full max-w-[290px] my-6 aspect-[9/16] overflow-hidden bg-black relative shadow-2xl">
+                        <video id="tiktok-player" src="assets/shorts/short_01_langostinos_tijuana.mp4" playsinline loop muted autoplay class="w-full h-full object-cover"></video>
+
+                        <div class="absolute inset-0 pointer-events-none flex flex-col justify-between p-4 bg-gradient-to-b from-black/40 via-transparent to-black/75 text-white text-left">
+                            <div class="flex justify-between items-center text-[10px] text-white/80">
+                                <span>Agua de Gía · Relatos</span>
+                                <span class="bg-black/40 px-2 py-0.5 rounded">Tijuana</span>
+                            </div>
+
+                            <div class="pointer-events-auto space-y-2">
+                                <p id="tiktok-caption" class="text-xs font-medium text-white drop-shadow">
+                                    ¿Por qué un langostino explica la resiliencia del agua en Tijuana?
+                                </p>
+                                <div class="flex items-center justify-between pt-1">
+                                    <button onclick="toggleVideoSound('tiktok-player', this)" class="bg-white/30 backdrop-blur px-2.5 py-1 rounded-lg text-[11px] font-bold text-white hover:bg-white/50 transition">
+                                        🔊 Audio
+                                    </button>
+                                    <a href="#colaborar" class="bg-ya-bronze hover:bg-ya-ocean text-white text-[11px] font-bold px-3 py-1 rounded-full transition">
+                                        Conectar
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-full space-y-2 text-left">
+                        <span class="text-xs font-semibold text-ya-slate uppercase tracking-wider block">Elige un episodio:</span>
+
+                        <button onclick="changeShort('assets/shorts/short_01_langostinos_tijuana.mp4', '¿Por qué un langostino explica la resiliencia del agua en Tijuana?', this)" class="short-btn w-full p-2.5 rounded-xl bg-ya-warm/60 border border-ya-bronze/40 text-xs font-medium text-ya-ocean flex items-center justify-between hover:bg-ya-warm transition">
+                            <span class="font-semibold">1. Los Langostinos del Río Tijuana</span>
+                            <span class="text-[10px] text-ya-bronze font-bold">61s ▶</span>
+                        </button>
+
+                        <button onclick="changeShort('assets/shorts/short_02_ciudadano_comun.mp4', '¿Hasta dónde llega un ciudadano común para transformar su entorno?', this)" class="short-btn w-full p-2.5 rounded-xl bg-white border border-ya-sand text-xs font-medium text-ya-coal flex items-center justify-between hover:bg-ya-warm transition">
+                            <span class="font-semibold">2. El Ciudadano y la Solución</span>
+                            <span class="text-[10px] text-ya-bronze font-bold">59s ▶</span>
+                        </button>
+
+                        <button onclick="changeShort('assets/shorts/short_02_ciudadano_comun_71s.mp4', 'Versión extendida: ingenio fronterizo y el pozo del patio en Tijuana.', this)" class="short-btn w-full p-2.5 rounded-xl bg-white border border-ya-sand text-xs font-medium text-ya-coal flex items-center justify-between hover:bg-ya-warm transition">
+                            <span class="font-semibold">3. La Decisión de Quedarse (Extendido)</span>
+                            <span class="text-[10px] text-ya-bronze font-bold">71s ▶</span>
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- COLUMNA DERECHA: MOSAICO VISUAL + ÁREAS DE COLABORACIÓN -->
+                <div class="lg:col-span-7 space-y-8">
+
+                    <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-xl text-left space-y-4">
+                        <div class="flex items-center justify-between border-b border-ya-sand pb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-ya-warm border border-ya-bronze/30 flex items-center justify-center p-1.5">
+                                    <img src="assets/img/logo_nina_charco_transparente.png" alt="Agua de Gía" class="w-full h-full object-contain">
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-ya-ocean">Cuaderno Gráfico · Identidad y Territorio</h4>
+                                    <p class="text-xs text-ya-slate">Ilustraciones conceptuales que acompañan el manifiesto</p>
+                                </div>
+                            </div>
+                            <a href="#galeria" class="text-xs font-semibold text-ya-bronze hover:text-ya-ocean underline">
+                                Ver colección →
+                            </a>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-3">
+                            <div class="aspect-square rounded-xl overflow-hidden bg-ya-sand group relative cursor-pointer" onclick="openLightbox('assets/img/boceto_anciano_playa_islas_coronado_atardecer.png', 'El anciano mirando las Islas Coronado al atardecer')">
+                                <img src="assets/img/boceto_anciano_playa_islas_coronado_atardecer.png" alt="Anciano Playas" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-bold">
+                                    Ampliar
+                                </div>
+                            </div>
+                            <div class="aspect-square rounded-xl overflow-hidden bg-ya-sand group relative cursor-pointer" onclick="openLightbox('assets/img/boceto_langostino_resiliencia_rio_tijuana.png', 'Langostino del Río Tijuana: símbolo de resiliencia')">
+                                <img src="assets/img/boceto_langostino_resiliencia_rio_tijuana.png" alt="Langostino Tijuana" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-bold">
+                                    Ampliar
+                                </div>
+                            </div>
+                            <div class="aspect-square rounded-xl overflow-hidden bg-ya-sand group relative cursor-pointer" onclick="openLightbox('assets/img/boceto_gambusino_moderno_construyendo_pozo.png', 'El Gambusino Moderno: ingenio de patio')">
+                                <img src="assets/img/boceto_gambusino_moderno_construyendo_pozo.png" alt="Gambusino Moderno" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-bold">
+                                    Ampliar
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-ya-slate italic">
+                            Expediente conceptual y manifiesto presentados en el Premio El Futuro del Agua en México (2026).
+                        </p>
+                    </div>
+
+                    <!-- FRENTES ABIERTOS PARA COLABORADORES -->
+                    <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-xl text-left space-y-4">
+                        <div class="flex items-center justify-between border-b border-ya-sand pb-4">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-ya-bronze">Tejido Social &amp; Técnico</span>
+                                <h4 class="font-serif text-xl font-bold text-ya-ocean">¿En qué frentes buscamos colaboradores?</h4>
+                            </div>
+                            <a href="#colaborar" class="text-xs font-semibold px-4 py-1.5 rounded-full bg-ya-ocean hover:bg-ya-oceanLight text-white shadow-sm transition">
+                                Escribirnos →
+                            </a>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                            <div class="p-3.5 rounded-xl bg-white border border-ya-sand space-y-1">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-ya-ocean">Química &amp; Laboratorio</span>
+                                <h5 class="text-xs font-bold text-ya-coal">Caracterización y Pretratamiento</h5>
+                                <p class="text-xs text-ya-slate">Análisis certificado de dureza, cloruros, hierro y pruebas controladas de clarificación antes de membrana.</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-white border border-ya-sand space-y-1">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-ya-bronze">Hidráulica &amp; Membranas</span>
+                                <h5 class="text-xs font-bold text-ya-coal">Ósmosis Salobre y Blending</h5>
+                                <p class="text-xs text-ya-slate">Ensamble, aforo de permeado/rechazo y calibración de mezcla controlada para uso doméstico y agua de mesa.</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-white border border-ya-sand space-y-1">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Electrónica Segura &amp; IoT</span>
+                                <h5 class="text-xs font-bold text-ya-coal">Control DC y Telemetría</h5>
+                                <p class="text-xs text-ya-slate">Tablero de control seguro en baja tensión (24V/12V DC), protecciones y registro limpio de sensores.</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-white border border-ya-sand space-y-1">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-ya-oceanLight">Marco Legal &amp; Comunidad</span>
+                                <h5 class="text-xs font-bold text-ya-coal">Vinculación e Incidencia Local</h5>
+                                <p class="text-xs text-ya-slate">Acompañamiento normativo (CONAGUA / NOM-127), investigación académica y articulación vecinal.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- SECCIÓN 4: GALERÍA DE ARTE, BOCETOS & MEMORIA VIVA      -->
+    <!-- ======================================================= -->
+    <section id="galeria" class="py-20 px-4 sm:px-6 lg:px-8 bg-ya-bg border-t border-ya-sand">
+        <div class="max-w-7xl mx-auto space-y-8">
+
+            <div class="text-center space-y-3 max-w-3xl mx-auto">
+                <span class="text-xs font-bold uppercase tracking-widest text-ya-bronze px-3 py-1 rounded-full bg-ya-warm">
+                    Colección Artística &amp; Memoria
+                </span>
+                <h2 class="font-serif text-3xl sm:text-5xl text-ya-ocean font-bold">
+                    El Legado Gráfico de Agua de Gía
+                </h2>
+                <p class="text-sm sm:text-base text-ya-slate">
+                    Cada trazo captura la resistencia de nuestra gente: los migrantes, los ancianos, el río de los 1940s y las manos que siembran la sombra para las próximas generaciones.
+                </p>
+            </div>
+
+            <!-- GRID DE BOCETOS CON LIGHTBOX -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+                <div class="rounded-2xl overflow-hidden bg-ya-sand shadow-sm hover:shadow-md cursor-pointer group" onclick="openLightbox('assets/img/boceto_este_sueno_comienza_futuro_tijuana.png', 'Este sueño comienza en un futuro no muy lejano')">
+                    <div class="aspect-square overflow-hidden relative">
+                        <img src="assets/img/boceto_este_sueno_comienza_futuro_tijuana.png" alt="Sueño Futuro" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-bold p-2 text-center">
+                            Ampliar boceto
+                        </div>
+                    </div>
+                    <div class="p-3 bg-white text-left text-xs font-semibold text-ya-ocean truncate">
+                        1. El Sueño del Futuro
+                    </div>
+                </div>
+
+                <div class="rounded-2xl overflow-hidden bg-ya-sand shadow-sm hover:shadow-md cursor-pointer group" onclick="openLightbox('assets/img/boceto_familias_pescando_langostinos_rio_tijuana_1940s.png', 'Familias pescando langostinos en el Río Tijuana (1940s)')">
+                    <div class="aspect-square overflow-hidden relative">
+                        <img src="assets/img/boceto_familias_pescando_langostinos_rio_tijuana_1940s.png" alt="Río Tijuana 1940" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-bold p-2 text-center">
+                            Ampliar boceto
+                        </div>
+                    </div>
+                    <div class="p-3 bg-white text-left text-xs font-semibold text-ya-ocean truncate">
+                        2. El Río Tijuana en 1940
+                    </div>
+                </div>
+
+                <div class="rounded-2xl overflow-hidden bg-ya-sand shadow-sm hover:shadow-md cursor-pointer group" onclick="openLightbox('assets/img/boceto_hombre_playa_farallon_agua.png', 'El hilito de agua dulce en el Farallón de roca')">
+                    <div class="aspect-square overflow-hidden relative">
+                        <img src="assets/img/boceto_hombre_playa_farallon_agua.png" alt="Farallón de Agua" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-bold p-2 text-center">
+                            Ampliar boceto
+                        </div>
+                    </div>
+                    <div class="p-3 bg-white text-left text-xs font-semibold text-ya-ocean truncate">
+                        3. El Agua del Farallón
+                    </div>
+                </div>
+
+                <div class="rounded-2xl overflow-hidden bg-ya-sand shadow-sm hover:shadow-md cursor-pointer group" onclick="openLightbox('assets/img/boceto_sembrar_la_sombra_cierre.png', 'Sembrar la sombra para el futuro de Tijuana')">
+                    <div class="aspect-square overflow-hidden relative">
+                        <img src="assets/img/boceto_sembrar_la_sombra_cierre.png" alt="Sembrar la sombra" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-bold p-2 text-center">
+                            Ampliar boceto
+                        </div>
+                    </div>
+                    <div class="p-3 bg-white text-left text-xs font-semibold text-ya-ocean truncate">
+                        4. Sembrar la Sombra
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- SECCIÓN 5: CONTACTO PARA COLABORADORES Y ALIADOS        -->
+    <!-- ======================================================= -->
+    <section id="colaborar" class="py-20 px-4 sm:px-6 lg:px-8 bg-white border-t border-ya-sand">
+        <div class="max-w-4xl mx-auto space-y-8">
+
+            <div class="text-center space-y-3">
+                <span class="text-xs font-bold uppercase tracking-widest text-ya-bronze px-3 py-1 rounded-full bg-ya-warm">
+                    Colaboración Abierta · Tijuana
+                </span>
+                <h2 class="font-serif text-3xl sm:text-5xl text-ya-ocean font-bold">
+                    ¿Te Sumas a Construir Este Paso?
+                </h2>
+                <p class="text-sm sm:text-base text-ya-slate max-w-2xl mx-auto">
+                    Esta página es una presentación conceptual del proyecto. Si eres investigador, ingeniero, laboratorista, abogado ambiental, diseñador o vecino interesado en colaborar en la validación técnica, escríbenos directo.
+                </p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-10 shadow-2xl text-left border border-ya-sand">
+                <form id="colaborador-form" onsubmit="enviarColaboracionWhatsApp(event)" class="space-y-5">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="colab-nombre" class="block text-xs font-bold text-ya-ocean uppercase tracking-wide mb-1.5">Nombre / Institución</label>
+                            <input type="text" id="colab-nombre" required placeholder="Ej. Ing. Laura Gómez / CICESE / Vecino Playas" class="w-full px-4 py-3 rounded-xl bg-white border border-ya-sand focus:border-ya-ocean focus:outline-none text-sm text-ya-coal">
+                        </div>
+
+                        <div>
+                            <label for="colab-area" class="block text-xs font-bold text-ya-ocean uppercase tracking-wide mb-1.5">Área de interés o colaboración</label>
+                            <select id="colab-area" required class="w-full px-4 py-3 rounded-xl bg-white border border-ya-sand focus:border-ya-ocean focus:outline-none text-sm text-ya-coal">
+                                <option value="">Selecciona un frente...</option>
+                                <option value="Química del agua / Laboratorio">Química del agua / Laboratorio</option>
+                                <option value="Ingeniería hidráulica / Ósmosis Inversa">Ingeniería hidráulica / Ósmosis Inversa</option>
+                                <option value="Electrónica segura DC / Telemetría">Electrónica segura DC / Telemetría</option>
+                                <option value="Marco legal / CONAGUA / Normatividad">Marco legal / CONAGUA / Normatividad</option>
+                                <option value="Permacultura biosalina / Comunidad">Permacultura biosalina / Comunidad</option>
+                                <option value="Alianza institucional / Difusión">Alianza institucional / Difusión</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="colab-mensaje" class="block text-xs font-bold text-ya-ocean uppercase tracking-wide mb-1.5">¿Cómo te gustaría conversar o colaborar?</label>
+                        <textarea id="colab-mensaje" rows="3" required placeholder="Cuéntanos brevemente tu enfoque, duda o en qué frente podríamos sumar esfuerzos..." class="w-full px-4 py-3 rounded-xl bg-white border border-ya-sand focus:border-ya-ocean focus:outline-none text-sm text-ya-coal"></textarea>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit" class="w-full bg-gradient-to-r from-ya-ocean via-ya-oceanLight to-ya-ocean hover:opacity-95 text-white font-bold py-4 px-6 rounded-xl text-sm sm:text-base shadow-lg transition-all flex items-center justify-center gap-2">
+                            <span>📲 Conversar directo por WhatsApp con Pablo Campos</span>
+                            <span>→</span>
+                        </button>
+                        <p class="text-[11px] text-center text-ya-slate mt-2">
+                            Contacto directo del proyecto en Tijuana, B.C. · Sin compromisos comerciales en esta etapa conceptual.
+                        </p>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- FOOTER                                                  -->
+    <!-- ======================================================= -->
+    <footer class="bg-ya-ocean text-white pt-16 pb-12 px-4 sm:px-6 lg:px-8 border-t border-ya-oceanLight/30">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10 text-left">
+
+            <div class="md:col-span-5 space-y-4">
+                <div class="flex items-center gap-3">
+                    <img src="assets/img/logo_nina_charco_transparente.png" alt="Logo Niña Agua de Gía" class="w-10 h-10 object-contain brightness-200">
+                    <div class="flex flex-col">
+                        <span class="font-serif text-2xl font-bold tracking-tight text-white leading-none">Agua de Gía</span>
+                        <span class="text-[10px] uppercase tracking-widest text-amber-300 font-semibold mt-0.5">Nacida en Tijuana · Edición Conceptual</span>
+                    </div>
+                </div>
+                <p class="text-xs text-neutral-300 leading-relaxed max-w-sm">
+                    Iniciativa de investigación ciudadana, ingeniería aplicada y rescate de la memoria del agua en la frontera norte. Porque donde está el veneno, ahí mismo está el antídoto.
+                </p>
+            </div>
+
+            <div class="md:col-span-3 space-y-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Secciones</span>
+                <ul class="text-xs text-neutral-300 space-y-2">
+                    <li><a href="#historia" class="hover:text-white transition">La Historia en 4 Actos</a></li>
+                    <li><a href="#enfoque" class="hover:text-white transition">Evidencia &amp; Enfoque Técnico</a></li>
+                    <li><a href="#narrativa-visual" class="hover:text-white transition">Cápsulas y Frentes Abiertos</a></li>
+                    <li><a href="#galeria" class="hover:text-white transition">Galería Gráfica de Bocetos</a></li>
+                    <li><a href="#colaborar" class="hover:text-white transition">Sumarse como Colaborador</a></li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-4 space-y-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Contacto del Proyecto</span>
+                <p class="text-xs text-neutral-300 leading-relaxed">
+                    Sitio conceptual para colaboradores y aliados técnicos. Pozo piloto en documentación en Playas de Tijuana.
+                </p>
+                <div class="pt-2 text-xs text-neutral-300 space-y-1">
+                    <div>📱 WhatsApp Directo: <a href="https://wa.me/526646802560" target="_blank" rel="noopener" class="font-bold text-white hover:underline">+52 (664) 680-2560</a></div>
+                    <div>📍 Tijuana, Baja California, México</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-400 gap-4">
+            <p>© 2026 Agua de Gía · Edición Conceptual para Colaboradores. Nacida en Tijuana.</p>
+            <p class="italic text-[11px]">"Mis ancianos son tus ancianos, hoy nos toca sembrar la sombra."</p>
+        </div>
+    </footer>
+
+    <!-- ======================================================= -->
+    <!-- BOTÓN FLOTANTE DE WHATSAPP DIRECTO                      -->
+    <!-- ======================================================= -->
+    <a href="https://wa.me/526646802560?text=Hola%20Pablo,%20vi%20la%20p%C3%A1gina%20conceptual%20de%20Agua%20de%20G%C3%ADa%20y%20me%20gustar%C3%ADa%20platicar%20para%20colaborar." target="_blank" rel="noopener" class="fixed bottom-6 right-6 z-50 bg-emerald-600 hover:bg-emerald-500 text-white p-3.5 rounded-full shadow-2xl flex items-center gap-2 group transition-all duration-300 hover:scale-105" title="Escribir por WhatsApp">
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.303-.058.116-.087.188-.173.289l-.26.303c-.087.087-.177.182-.076.356.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.073.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.203c.043.072.043.419-.101.824z"/>
+        </svg>
+        <span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-300 text-xs font-bold">
+            Colaborar por WhatsApp
+        </span>
+    </a>
+
+    <!-- ======================================================= -->
+    <!-- MODAL BITÁCORA TÉCNICA VERIFICADA VS EN VALIDACIÓN      -->
+    <!-- ======================================================= -->
+    <div id="modal-bitacora" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="toggleModal('modal-bitacora', false)">
+        <div class="glass-card max-w-2xl w-full rounded-3xl p-6 sm:p-8 max-h-[85vh] overflow-y-auto text-left shadow-2xl space-y-4" onclick="event.stopPropagation()">
+
+            <div class="flex justify-between items-center border-b border-ya-sand pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-ya-ocean">Bitácora de Verdad: Medido vs. En Validación</h3>
+                </div>
+                <button onclick="toggleModal('modal-bitacora', false)" class="text-ya-slate hover:text-ya-coal text-2xl font-bold px-2 py-0.5">✕</button>
+            </div>
+
+            <p class="text-xs text-ya-slate leading-relaxed">
+                En Agua de Gía trabajamos bajo una política estricta de evidencia primaria: ningún parámetro se presenta como certificado hasta contar con medición verificada en campo o laboratorio acreditado.
+            </p>
+
+            <div class="border border-ya-sand rounded-xl overflow-hidden text-xs">
+                <table class="w-full text-left">
+                    <thead class="bg-ya-warm text-ya-ocean uppercase tracking-wider font-bold text-[10px]">
+                        <tr>
+                            <th class="p-2.5">Frente</th>
+                            <th class="p-2.5">Dato / Diseño Actual</th>
+                            <th class="p-2.5">Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-ya-sand">
+                        <tr>
+                            <td class="p-2.5 font-semibold">Pozo Piloto 01</td>
+                            <td class="p-2.5 text-ya-slate">6.10 m nivel estático / 7.15 m total · Aforo ~23 L/h continuo sin abatimiento</td>
+                            <td class="p-2.5 font-bold text-emerald-700">Medido en campo (pend. marea baja)</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2.5 font-semibold">Agua Cruda</td>
+                            <td class="p-2.5 text-ya-slate">TDS ~2,700–3,221 ppm estable en pleamar; correlación USGS (2013) y CICESE (2023)</td>
+                            <td class="p-2.5 font-bold text-emerald-700">Línea base en curso (+ lab)</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2.5 font-semibold">Pretratamiento</td>
+                            <td class="p-2.5 text-ya-slate">Aireación/deshierrizado + sedimentación + filtración 5 µm + carbón CTO</td>
+                            <td class="p-2.5 font-bold text-amber-700">Pruebas controladas pendientes</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2.5 font-semibold">RO + Blending</td>
+                            <td class="p-2.5 text-ya-slate">Diseño objetivo ~800 ppm uso general (menor dureza que red) + permeado mesa NOM-127</td>
+                            <td class="p-2.5 font-bold text-amber-700">En fase de diseño y montaje</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2.5 font-semibold">Control &amp; Marco Legal</td>
+                            <td class="p-2.5 text-ya-slate">Auditoría eléctrica en frío (baja tensión DC) + verificación normativa DOF / CONAGUA</td>
+                            <td class="p-2.5 font-bold text-ya-ocean">Abiertos a especialistas</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="text-right pt-2">
+                <button onclick="toggleModal('modal-bitacora', false)" class="bg-ya-ocean text-white px-5 py-2 rounded-xl text-xs font-semibold hover:bg-ya-oceanLight transition">
+                    Entendido, Cerrar
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- MODAL LIGHTBOX PARA ARTE & BOCETOS                      -->
+    <!-- ======================================================= -->
+    <div id="modal-lightbox" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4" onclick="closeLightbox()">
+        <div class="max-w-4xl w-full text-center space-y-3" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center text-white pb-2">
+                <span id="lightbox-caption" class="text-sm font-semibold tracking-wide">Ilustración</span>
+                <button onclick="closeLightbox()" class="text-white hover:text-amber-300 text-2xl font-bold px-3 py-1">✕</button>
+            </div>
+            <div class="rounded-2xl overflow-hidden bg-black max-h-[75vh] flex items-center justify-center shadow-2xl">
+                <img id="lightbox-img" src="" alt="Arte Agua de Gía" class="w-full h-auto max-h-[75vh] object-contain">
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- JAVASCRIPT DE INTERACCIÓN                               -->
+    <!-- ======================================================= -->
+    <script>
+        const actsData = [
+            {
+                tag: "Acto 1 · El Sueño del Futuro",
+                title: "¿Te has preguntado si vivimos de los sueños?",
+                paragraph: "Este sueño comienza en un futuro no muy lejano, bajo un árbol de frutas y el canto del agua que corre tranquilamente. Un lugar donde el problema del agua por fin ha cedido su lugar a otros detalles. Pero para que esa niña hoy descanse bajo esa sombra fresca, hizo falta que alguien antes no pudiera hacerlo.",
+                quote: "\"Nacida en Tijuana, de las entrañas de la tierra, camina a tientas en busca de su luz.\"",
+                video: "assets/acto_1.mp4"
+            },
+            {
+                tag: "Acto 2 · Playas de Tijuana y los Langostinos",
+                title: "Donde está el veneno, ahí mismo está el antídoto",
+                paragraph: "Pienso en ese viejo sentado en la arena de Playas con las Islas Coronado al atardecer, con sed, mirando el mar salado sin darse cuenta que a sus espaldas escurría por el Farallón un hilito de agua dulce. En los 40s la gente pescaba langostinos en el Río Tijuana: colonizadores natos, de las especies más resilientes de la tierra. Tijuana nos exige hacer lo que hay que hacer con lo que se tiene.",
+                quote: "\"El agua de pozo en Tijuana tiene sus sales, pero ya está aquí abajo. Lo mejor será sacarle provecho y aprender a vivir.\"",
+                video: "assets/acto_2.mp4"
+            },
+            {
+                tag: "Acto 3 · El Ingenio Gambusino",
+                title: "Escarbar en el propio patio",
+                paragraph: "Cuando aquel anciano llegó a enseñarles el suelo y decirles que abajo estaba el agua, lo tiraron de a loco. Pero con el espíritu de los gambusinos y migrantes que no tenían nada seguro más que sus ganas, se puso a escarbar en su patio. De ahí surge Agua de Gía: no como una solución mesiánica, sino como un paso real de adaptación.",
+                quote: "\"Hacer con lo que se tiene: ingenio fronterizo que no espera a que otros vengan a resolver la sed.\"",
+                video: "assets/acto_3.mp4"
+            },
+            {
+                tag: "Acto 4 · Sembrar la Sombra",
+                title: "Mis ancianos son tus ancianos",
+                paragraph: "Esto que parece una historia en la que una niña en el futuro honra al anciano que lo volvió posible, es en realidad mi forma de agradecerles a mis propios ancianos. Y aquí nos encontramos con algo que todos tenemos en común: mis ancianos son tus ancianos, tus ancianos también son los míos. Heredamos su sed, sus manos, y hoy nos toca sembrar la sombra.",
+                quote: "\"Heredamos su sed y sus manos. Hoy nos toca sembrar la sombra para los que vienen detrás.\"",
+                video: "assets/acto_4.mp4"
+            }
+        ];
+
+        function selectAct(index) {
+            const data = actsData[index];
+            const videoPlayer = document.getElementById('act-video-player');
+
+            document.getElementById('act-tag-badge').textContent = data.tag;
+            document.getElementById('act-title-text').textContent = data.title;
+            document.getElementById('act-paragraph').textContent = data.paragraph;
+            document.getElementById('act-quote-text').textContent = data.quote;
+
+            if (videoPlayer.getAttribute('src') !== data.video) {
+                videoPlayer.src = data.video;
+                videoPlayer.play().catch(() => {});
+            }
+
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`btn-act-${i}`);
+                if (i === index) {
+                    btn.className = "act-nav-btn p-3.5 rounded-2xl border-2 border-ya-ocean bg-ya-ocean text-white shadow-md transition-all text-xs font-semibold";
+                    btn.querySelector('span:first-child').className = "block text-[10px] text-amber-300 font-bold uppercase tracking-wider";
+                } else {
+                    btn.className = "act-nav-btn p-3.5 rounded-2xl border border-ya-sand bg-white text-ya-ocean hover:bg-ya-warm/60 transition-all text-xs font-semibold";
+                    btn.querySelector('span:first-child').className = "block text-[10px] text-ya-bronze font-bold uppercase tracking-wider";
+                }
+            }
+        }
+
+        function toggleVideoSound(videoId, btn) {
+            const vid = document.getElementById(videoId);
+            if (!vid) return;
+            vid.muted = !vid.muted;
+            if (btn) {
+                btn.innerHTML = vid.muted ? '🔇 Sin Audio' : '🔊 Con Audio';
+            }
+        }
+
+        function changeShort(videoUrl, captionText, btnElement) {
+            const player = document.getElementById('tiktok-player');
+            const caption = document.getElementById('tiktok-caption');
+
+            player.src = videoUrl;
+            player.play().catch(() => {});
+            caption.textContent = captionText;
+
+            document.querySelectorAll('.short-btn').forEach(b => {
+                b.className = "short-btn w-full p-2.5 rounded-xl bg-white border border-ya-sand text-xs font-medium text-ya-coal flex items-center justify-between hover:bg-ya-warm transition";
+            });
+            btnElement.className = "short-btn w-full p-2.5 rounded-xl bg-ya-warm/60 border border-ya-bronze/40 text-xs font-medium text-ya-ocean flex items-center justify-between hover:bg-ya-warm transition";
+        }
+
+        function enviarColaboracionWhatsApp(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('colab-nombre').value.trim();
+            const area = document.getElementById('colab-area').value;
+            const mensaje = document.getElementById('colab-mensaje').value.trim();
+
+            const texto = `Hola Pablo, vi la página conceptual de Agua de Gía y me gustaría conectar para colaborar.\n\n• Nombre / Perfil: ${nombre}\n• Frente de interés: ${area}\n• Mensaje: ${mensaje}`;
+            const url = `https://wa.me/526646802560?text=${encodeURIComponent(texto)}`;
+            window.open(url, '_blank');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function toggleModal(modalId, show) {
+            const m = document.getElementById(modalId);
+            if (m) {
+                if (show) m.classList.remove('hidden');
+                else m.classList.add('hidden');
+            }
+        }
+
+        function openLightbox(imgSrc, caption) {
+            const modal = document.getElementById('modal-lightbox');
+            document.getElementById('lightbox-img').src = imgSrc;
+            document.getElementById('lightbox-caption').textContent = caption;
+            modal.classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('modal-lightbox').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
