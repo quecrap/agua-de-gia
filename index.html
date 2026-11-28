@@ -2,18 +2,18 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <title>Agua de Gía · Nacida en Tijuana</title>
-    <meta name="description" content="Agua de Gía en Tijuana, B.C. Recorrido conceptual interactivo: memoria del agua, laboratorio ciudadano en Playas de Tijuana y colaboración abierta.">
-    <meta name="theme-color" content="#FBF9F5">
+    <meta name="description" content="Agua de Gía en Tijuana, B.C. Experiencia visual inmersiva: memoria del agua, laboratorio ciudadano en Playas de Tijuana y colaboración abierta.">
+    <meta name="theme-color" content="#07151F">
     <link rel="canonical" href="https://quecrap.github.io/agua-de-gia/">
 
     <!-- OPEN GRAPH -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://quecrap.github.io/agua-de-gia/">
     <meta property="og:title" content="Agua de Gía · Nacida en Tijuana">
-    <meta property="og:description" content="¿Qué es Agua de Gía? Un recorrido breve y visual sobre el agua bajo Tijuana y cómo colaborar.">
+    <meta property="og:description" content="Entra al recorrido visual de Agua de Gía en Tijuana.">
     <meta property="og:image" content="https://quecrap.github.io/agua-de-gia/assets/img/boceto_este_sueno_comienza_futuro_tijuana.png">
     <meta property="og:locale" content="es_MX">
 
@@ -22,7 +22,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <script>
         tailwind.config = {
@@ -34,15 +34,12 @@
                     },
                     colors: {
                         gia: {
-                            bg: '#FBF9F5',
-                            sand: '#F3EDE2',
-                            warm: '#EFE7DA',
-                            ocean: '#0E3A52',
-                            oceanLight: '#196187',
-                            bronze: '#8C6D46',
-                            coal: '#15191C',
-                            slate: '#3F4950',
-                            mist: '#E8F1F5'
+                            ink: '#07151F',
+                            deep: '#0E3A52',
+                            cream: '#FBF9F5',
+                            sand: '#EFE7DA',
+                            gold: '#D4B07A',
+                            bronze: '#8C6D46'
                         }
                     }
                 }
@@ -51,721 +48,998 @@
     </script>
 
     <style>
-        body {
-            background: linear-gradient(180deg, #FBF9F5 0%, #EFF5F7 55%, #F3EDE2 100%);
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: #07151F;
+            color: #FBF9F5;
             min-height: 100dvh;
+            overflow-x: hidden;
             -webkit-tap-highlight-color: transparent;
         }
-        .card-clean {
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(220, 210, 195, 0.85);
-        }
-        .screen {
+
+        .view {
             display: none;
-            animation: screenIn 0.28s ease-out;
+            min-height: 100dvh;
+            width: 100%;
+            position: relative;
         }
-        .screen.active {
-            display: block;
+        .view.active {
+            display: flex;
+            animation: viewFade 0.28s ease-out;
         }
-        @keyframes screenIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        @keyframes viewFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
-        .phone-mockup {
-            border: 10px solid #1C2126;
-            border-radius: 34px;
-            box-shadow: 0 22px 44px -12px rgba(14, 58, 82, 0.28);
+
+        /* Barra inferior flotante cinematográfica (auto-ocultable) */
+        .cinema-dock {
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+        }
+        .cinema-dock.dock-hidden {
+            transform: translateY(115%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .cinema-top {
+            transition: transform 0.32s ease, opacity 0.28s ease;
+        }
+        .cinema-top.dock-hidden {
+            transform: translateY(-115%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Vidrio cinematográfico limpio (sin marcos Web 1.0) */
+        .cine-glass {
+            background: rgba(8, 22, 33, 0.72);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .cine-row {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: background 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+        }
+        .cine-row:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(212, 176, 122, 0.55);
+        }
+        .cine-row:active {
+            transform: scale(0.985);
+        }
+
+        /* Safe area para celulares modernos */
+        .pb-safe {
+            padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+        }
+        .pt-safe {
+            padding-top: max(1rem, env(safe-area-inset-top));
         }
     </style>
 </head>
-<body class="text-gia-coal font-sans antialiased flex flex-col">
+<body class="font-sans antialiased select-none">
 
-    <!-- =========================================================== -->
-    <!-- BARRA SUPERIOR MINIMALISTA (SIEMPRE LIMPIA Y TÁCTIL)        -->
-    <!-- =========================================================== -->
-    <header class="sticky top-0 z-40 bg-gia-bg/92 backdrop-blur-md border-b border-gia-sand">
-        <div class="max-w-2xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-            <!-- Marca / Volver al inicio -->
-            <button onclick="goTo('hero')" class="flex items-center gap-2.5 text-left group">
-                <img src="assets/img/logo_nina_charco_transparente.png" alt="Agua de Gía" class="w-9 h-9 object-contain">
+    <!-- ================================================================= -->
+    <!-- VIDEO AMBIENTAL COMPARTIDO PARA HERO Y MENÚ DE PUERTAS            -->
+    <!-- ================================================================= -->
+    <div id="ambient-bg" class="fixed inset-0 z-0 overflow-hidden bg-black">
+        <video id="ambient-video" src="assets/portada.mp4" poster="assets/vitrolero_gia_playas.jpg" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
+        <div id="ambient-scrim" class="absolute inset-0 bg-gradient-to-t from-[#051018]/92 via-[#07151F]/35 to-[#051018]/55 transition-all duration-500"></div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- VISTA 0 · HERO REAL A PANTALLA COMPLETA (ENTRAS AL VIDEO)         -->
+    <!-- ================================================================= -->
+    <section id="view-hero" class="view active fixed inset-0 z-10 flex-col justify-between px-6 sm:px-10 pt-safe pb-safe">
+
+        <!-- Cabecera minimalista flotante sin caja -->
+        <header class="w-full max-w-4xl mx-auto flex items-center justify-between pt-2">
+            <div class="flex items-center gap-3">
+                <img src="assets/img/logo_nina_charco_transparente.png" alt="Agua de Gía" class="w-10 h-10 object-contain brightness-200 drop-shadow">
                 <div>
-                    <div class="font-serif text-2xl font-bold text-gia-ocean leading-none">Agua de Gía</div>
-                    <div class="text-[11px] uppercase tracking-widest text-gia-bronze font-semibold">Tijuana</div>
+                    <div class="font-serif text-2xl sm:text-3xl font-bold tracking-wide text-white leading-none drop-shadow">Agua de Gía</div>
+                    <div class="text-[11px] uppercase tracking-[0.22em] text-gia-gold font-semibold">Tijuana</div>
                 </div>
+            </div>
+
+            <button onclick="toggleHeroAudio(this)" class="cine-glass px-4 py-2.5 rounded-full text-sm font-bold text-white hover:bg-white/20 transition">
+                🔊 Audio
             </button>
+        </header>
 
-            <!-- Botón contextual Volver a Puertas (oculto en Hero) -->
-            <div class="flex items-center gap-2">
-                <button id="btn-back-doors" onclick="goTo('puertas')" class="hidden px-4 py-2 rounded-xl bg-gia-warm text-gia-ocean text-sm font-bold hover:bg-gia-sand transition">
-                    ☰ Puertas
-                </button>
-                <a href="https://wa.me/526646802560?text=Hola%20Pablo,%20vi%20Agua%20de%20G%C3%ADa%20y%20quiero%20platicar." target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold shadow-sm transition">
-                    WhatsApp
-                </a>
-            </div>
-        </div>
-    </header>
-
-    <!-- =========================================================== -->
-    <!-- CONTENEDOR CENTRAL DE ESTACIONES (1 SOLA IDEA POR PANTALLA) -->
-    <!-- =========================================================== -->
-    <main class="flex-1 w-full max-w-2xl mx-auto px-5 py-7 sm:py-10 flex flex-col justify-center">
-
-        <!-- ======================================================= -->
-        <!-- ESTACIÓN 0 · EL HERO REAL (LIMPIO, GRANDE, SIN RUIDO)   -->
-        <!-- ======================================================= -->
-        <section id="screen-hero" class="screen active space-y-6 text-center">
-
-            <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/4] sm:aspect-[16/10] bg-gia-ocean max-h-[46vh] mx-auto">
-                <video id="hero-video" src="assets/portada.mp4" poster="assets/vitrolero_gia_playas.jpg" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
-                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent flex items-end justify-between p-5 text-white">
-                    <span class="text-xs sm:text-sm font-semibold tracking-wide text-amber-200">Playas de Tijuana</span>
-                    <button onclick="toggleSound('hero-video', this)" class="px-3.5 py-2 rounded-xl bg-black/55 hover:bg-black/75 backdrop-blur text-white text-sm font-bold">
-                        🔊 Audio
-                    </button>
-                </div>
-            </div>
-
-            <div class="space-y-3 pt-1">
-                <h1 class="font-serif text-4xl sm:text-6xl font-bold text-gia-ocean leading-[1.08]">
+        <!-- Mensaje único protagonista en la parte baja, enorme y legible -->
+        <div class="w-full max-w-2xl mx-auto text-center space-y-6 pb-4 sm:pb-8">
+            <div class="space-y-3">
+                <h1 class="font-serif text-5xl sm:text-7xl font-bold text-white leading-[1.04] drop-shadow-lg">
                     El agua corre bajo Tijuana.
                 </h1>
-                <p class="text-lg sm:text-xl text-gia-slate leading-relaxed max-w-lg mx-auto">
+                <p class="text-lg sm:text-2xl text-white/90 font-normal leading-relaxed drop-shadow">
                     Donde está el veneno, ahí mismo está el antídoto.
                 </p>
             </div>
 
-            <!-- ÚNICA PUERTA PRINCIPAL -->
+            <!-- ÚNICA PUERTA DE ENTRADA -->
             <div class="pt-2">
-                <button onclick="goTo('puertas')" class="w-full sm:w-auto min-h-[60px] px-9 py-4 rounded-2xl bg-gia-ocean hover:bg-gia-oceanLight text-white text-lg sm:text-xl font-bold shadow-xl transition-all active:scale-[0.98] inline-flex items-center justify-center gap-3">
+                <button onclick="navigate('puertas')" class="w-full sm:w-auto min-h-[64px] px-10 py-4 rounded-full bg-white text-gia-deep hover:bg-gia-sand text-xl font-extrabold shadow-2xl transition active:scale-[0.98] inline-flex items-center justify-center gap-3">
                     <span>¿Qué es Agua de Gía?</span>
-                    <span class="text-amber-300 text-2xl leading-none">→</span>
+                    <span class="text-2xl leading-none">→</span>
                 </button>
             </div>
+        </div>
 
-        </section>
+    </section>
 
-        <!-- ======================================================= -->
-        <!-- ESTACIÓN 1 · LA IDEA + LAS 5 PUERTAS (CURIOSIDAD)       -->
-        <!-- ======================================================= -->
-        <section id="screen-puertas" class="screen space-y-7">
+    <!-- ================================================================= -->
+    <!-- VISTA 1 · LA IDEA EN UNA FRASE + LAS 5 PUERTAS                    -->
+    <!-- ================================================================= -->
+    <section id="view-puertas" class="view relative z-10 flex-col justify-between px-5 sm:px-8 pt-safe pb-safe">
 
-            <div class="card-clean rounded-3xl p-6 sm:p-8 shadow-lg space-y-4">
-                <span class="text-xs font-extrabold uppercase tracking-widest text-gia-bronze">En una frase</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gia-ocean leading-tight">
-                    Un proyecto ciudadano que estudia el acuífero bajo nuestros pies para acercar la independencia hídrica a Tijuana.
-                </h2>
-                <p class="text-base sm:text-lg text-gia-slate leading-relaxed">
-                    Sin promesas mágicas: ciencia aplicada, memoria local y una red abierta de personas sumando talento.
-                </p>
-            </div>
+        <div class="w-full max-w-xl mx-auto flex-1 flex flex-col justify-center py-6 space-y-7">
 
+            <!-- Frase guía -->
             <div class="space-y-3">
-                <p class="text-sm font-extrabold uppercase tracking-widest text-gia-bronze px-1">
-                    ¿Qué te interesa descubrir?
+                <button onclick="goBack()" class="inline-flex items-center gap-2 text-sm font-bold text-gia-gold hover:text-white transition mb-1">
+                    ← Inicio
+                </button>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white leading-[1.12]">
+                    Un proyecto ciudadano para acercar la independencia hídrica a Tijuana.
+                </h2>
+                <p class="text-base sm:text-lg text-white/80 leading-relaxed">
+                    Estudiamos el agua bajo nuestros pies con ciencia real y comunidad. Elige qué puerta quieres abrir:
                 </p>
-
-                <button onclick="goTo('historia')" class="w-full card-clean hover:border-gia-ocean rounded-2xl p-5 text-left shadow-sm hover:shadow-md transition flex items-center justify-between gap-4 active:scale-[0.99]">
-                    <div class="flex items-center gap-4">
-                        <span class="w-12 h-12 rounded-2xl bg-gia-warm flex items-center justify-center text-2xl flex-shrink-0">🌊</span>
-                        <div>
-                            <div class="text-lg sm:text-xl font-bold text-gia-ocean">La Historia</div>
-                            <div class="text-sm sm:text-base text-gia-slate">El origen en 4 actos breves con video</div>
-                        </div>
-                    </div>
-                    <span class="text-2xl text-gia-bronze font-bold">→</span>
-                </button>
-
-                <button onclick="goTo('funciona')" class="w-full card-clean hover:border-gia-ocean rounded-2xl p-5 text-left shadow-sm hover:shadow-md transition flex items-center justify-between gap-4 active:scale-[0.99]">
-                    <div class="flex items-center gap-4">
-                        <span class="w-12 h-12 rounded-2xl bg-gia-mist flex items-center justify-center text-2xl flex-shrink-0">💧</span>
-                        <div>
-                            <div class="text-lg sm:text-xl font-bold text-gia-ocean">Cómo funciona hoy</div>
-                            <div class="text-sm sm:text-base text-gia-slate">Lo medido en el pozo y cómo se limpia el agua</div>
-                        </div>
-                    </div>
-                    <span class="text-2xl text-gia-bronze font-bold">→</span>
-                </button>
-
-                <button onclick="goTo('videos')" class="w-full card-clean hover:border-gia-ocean rounded-2xl p-5 text-left shadow-sm hover:shadow-md transition flex items-center justify-between gap-4 active:scale-[0.99]">
-                    <div class="flex items-center gap-4">
-                        <span class="w-12 h-12 rounded-2xl bg-gia-warm flex items-center justify-center text-2xl flex-shrink-0">🎬</span>
-                        <div>
-                            <div class="text-lg sm:text-xl font-bold text-gia-ocean">Videos cortos y Arte</div>
-                            <div class="text-sm sm:text-base text-gia-slate">Cápsulas de 1 minuto y bocetos de Tijuana</div>
-                        </div>
-                    </div>
-                    <span class="text-2xl text-gia-bronze font-bold">→</span>
-                </button>
-
-                <button onclick="goTo('colaborar')" class="w-full bg-gia-ocean hover:bg-gia-oceanLight text-white rounded-2xl p-5 text-left shadow-md transition flex items-center justify-between gap-4 active:scale-[0.99]">
-                    <div class="flex items-center gap-4">
-                        <span class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center text-2xl flex-shrink-0">🤝</span>
-                        <div>
-                            <div class="text-lg sm:text-xl font-bold text-white">Cómo colaborar</div>
-                            <div class="text-sm sm:text-base text-neutral-200">Frentes abiertos y contacto directo</div>
-                        </div>
-                    </div>
-                    <span class="text-2xl text-amber-300 font-bold">→</span>
-                </button>
-
-                <button onclick="goTo('dudas')" class="w-full card-clean hover:border-gia-ocean rounded-2xl p-5 text-left shadow-sm hover:shadow-md transition flex items-center justify-between gap-4 active:scale-[0.99]">
-                    <div class="flex items-center gap-4">
-                        <span class="w-12 h-12 rounded-2xl bg-gia-sand flex items-center justify-center text-2xl flex-shrink-0">❓</span>
-                        <div>
-                            <div class="text-lg sm:text-xl font-bold text-gia-ocean">Dudas rápidas</div>
-                            <div class="text-sm sm:text-base text-gia-slate">¿Tener uno en casa? ¿Aspecto legal?</div>
-                        </div>
-                    </div>
-                    <span class="text-2xl text-gia-bronze font-bold">→</span>
-                </button>
             </div>
 
-        </section>
+            <!-- 5 PUERTAS LIMPIAS Y TÁCTILES -->
+            <div class="space-y-3">
 
-        <!-- ======================================================= -->
-        <!-- PUERTA 1 · LA HISTORIA (TREN DE 4 ACTOS, 1 A LA VEZ)    -->
-        <!-- ======================================================= -->
-        <section id="screen-historia" class="screen space-y-6">
+                <button onclick="openCinema('shorts', 0)" class="cine-row w-full rounded-2xl p-5 text-left flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <span class="w-12 h-12 rounded-full bg-white text-gia-deep flex items-center justify-center text-xl font-black flex-shrink-0">▶</span>
+                        <div>
+                            <div class="text-lg sm:text-xl font-bold text-white">Ver Videos</div>
+                            <div class="text-sm sm:text-base text-white/75">Cápsulas de 1 min a pantalla completa</div>
+                        </div>
+                    </div>
+                    <span class="text-2xl text-gia-gold">→</span>
+                </button>
 
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold uppercase tracking-widest text-gia-bronze">Puerta 1 · La Historia</span>
-                <span id="act-counter" class="text-sm font-bold text-gia-ocean bg-gia-warm px-3 py-1 rounded-full">Acto 1 de 4</span>
+                <button onclick="openCinema('historia', 0)" class="cine-row w-full rounded-2xl p-5 text-left flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <span class="w-12 h-12 rounded-full bg-white/15 text-white flex items-center justify-center text-xl flex-shrink-0">🌊</span>
+                        <div>
+                            <div class="text-lg sm:text-xl font-bold text-white">La Historia en 4 Actos</div>
+                            <div class="text-sm sm:text-base text-white/75">De los langostinos a sembrar la sombra</div>
+                        </div>
+                    </div>
+                    <span class="text-2xl text-gia-gold">→</span>
+                </button>
+
+                <button onclick="navigate('funciona')" class="cine-row w-full rounded-2xl p-5 text-left flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <span class="w-12 h-12 rounded-full bg-white/15 text-white flex items-center justify-center text-xl flex-shrink-0">💧</span>
+                        <div>
+                            <div class="text-lg sm:text-xl font-bold text-white">Cómo funciona hoy</div>
+                            <div class="text-sm sm:text-base text-white/75">El pozo piloto, la limpieza y datos reales</div>
+                        </div>
+                    </div>
+                    <span class="text-2xl text-gia-gold">→</span>
+                </button>
+
+                <button onclick="openGallery(0)" class="cine-row w-full rounded-2xl p-5 text-left flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <span class="w-12 h-12 rounded-full bg-white/15 text-white flex items-center justify-center text-xl flex-shrink-0">🎨</span>
+                        <div>
+                            <div class="text-lg sm:text-xl font-bold text-white">Arte y Memoria</div>
+                            <div class="text-sm sm:text-base text-white/75">Bocetos de Tijuana a pantalla completa</div>
+                        </div>
+                    </div>
+                    <span class="text-2xl text-gia-gold">→</span>
+                </button>
+
+                <button onclick="navigate('colaborar')" class="w-full rounded-2xl p-5 text-left flex items-center justify-between gap-4 bg-emerald-700/90 hover:bg-emerald-600 transition active:scale-[0.985] shadow-lg">
+                    <div class="flex items-center gap-4">
+                        <span class="w-12 h-12 rounded-full bg-white/20 text-white flex items-center justify-center text-xl flex-shrink-0">🤝</span>
+                        <div>
+                            <div class="text-lg sm:text-xl font-bold text-white">Colaborar y Dudas</div>
+                            <div class="text-sm sm:text-base text-emerald-100">Frentes abiertos, marco legal y WhatsApp</div>
+                        </div>
+                    </div>
+                    <span class="text-2xl text-white">→</span>
+                </button>
+
             </div>
 
-            <!-- Selector rápido 1 2 3 4 -->
-            <div class="grid grid-cols-4 gap-2">
-                <button onclick="selectAct(0)" id="act-pill-0" class="py-3 rounded-xl font-bold text-base bg-gia-ocean text-white shadow-sm">1</button>
-                <button onclick="selectAct(1)" id="act-pill-1" class="py-3 rounded-xl font-bold text-base bg-white border border-gia-sand text-gia-ocean">2</button>
-                <button onclick="selectAct(2)" id="act-pill-2" class="py-3 rounded-xl font-bold text-base bg-white border border-gia-sand text-gia-ocean">3</button>
-                <button onclick="selectAct(3)" id="act-pill-3" class="py-3 rounded-xl font-bold text-base bg-white border border-gia-sand text-gia-ocean">4</button>
-            </div>
+        </div>
 
-            <div class="card-clean rounded-3xl p-5 sm:p-7 shadow-xl space-y-5">
-                <div class="relative rounded-2xl overflow-hidden aspect-video bg-black">
-                    <video id="act-video" src="assets/acto_1.mp4" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
-                    <button onclick="toggleSound('act-video', this)" class="absolute bottom-3 right-3 px-3.5 py-2 rounded-xl bg-black/65 text-white text-sm font-bold">
-                        🔊 Audio
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- VISTA 2 · MODO CINE PURO A PANTALLA COMPLETA ("ENTRAS AL VIDEO")  -->
+    <!-- Sin marcos, sin cabecera fija: 100% video + barra flotante abajo  -->
+    <!-- ================================================================= -->
+    <section id="view-cinema" class="view fixed inset-0 z-30 bg-black flex-col justify-between overflow-hidden">
+
+        <!-- VIDEO FULL-BLEED 100vw x 100dvh -->
+        <video id="cinema-video" playsinline loop class="fixed inset-0 w-full h-full bg-black"></video>
+
+        <!-- CAPA INTERACTIVA DE TOQUE / MOUSE SOBRE EL VIDEO -->
+        <div id="cinema-stage" onclick="onCinemaTap()" class="fixed inset-0 z-10 cursor-pointer"></div>
+
+        <!-- AVISO CENTRAL DE UN SOLO TOQUE PARA AUDIO (SOLO SI EL NAVEGADOR LO MUTEÓ) -->
+        <div id="cinema-tap-sound" onclick="activateCinemaSound(event)" class="hidden fixed inset-0 z-20 flex items-center justify-center bg-black/25 cursor-pointer">
+            <div class="cine-glass px-7 py-5 rounded-full text-white text-lg sm:text-xl font-extrabold shadow-2xl flex items-center gap-3 animate-pulse">
+                <span class="text-2xl">🔊</span>
+                <span>Toca para escuchar con audio</span>
+            </div>
+        </div>
+
+        <!-- TOAST SUTIL AL ENTRAR (DESAPARECE SOLO A LOS 2.5s) -->
+        <div id="cinema-hint" class="pointer-events-none fixed top-6 left-1/2 -translate-x-1/2 z-20 opacity-0 transition-opacity duration-500">
+            <div class="cine-glass px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-white/90 whitespace-nowrap">
+                Toca o mueve el cursor para ver el menú
+            </div>
+        </div>
+
+        <!-- SUBTÍTULO POÉTICO (SOLO EN MODO HISTORIA 4 ACTOS, SIN ESTORBAR) -->
+        <div id="cinema-story-overlay" class="hidden pointer-events-none fixed inset-x-0 bottom-28 sm:bottom-32 z-20 px-6">
+            <div class="max-w-2xl mx-auto text-center space-y-2 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+                <span id="story-eyebrow" class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.2em] text-gia-gold">Acto 1 de 4</span>
+                <h2 id="story-title" class="font-serif text-3xl sm:text-5xl font-bold text-white leading-tight">El Sueño del Futuro</h2>
+                <p id="story-desc" class="text-base sm:text-xl text-white/95 leading-snug max-w-xl mx-auto"></p>
+            </div>
+        </div>
+
+        <!-- BARRA SUPERIOR FLOTANTE MÍNIMA (APARECE CON EL DOCK) -->
+        <div id="cinema-top" class="cinema-top fixed top-0 inset-x-0 z-20 px-4 sm:px-6 pt-safe flex items-center justify-between bg-gradient-to-b from-black/75 to-transparent pb-6">
+            <button onclick="goBack()" class="cine-glass px-4 py-2.5 rounded-full text-sm sm:text-base font-bold text-white hover:bg-white/20 transition">
+                ← Volver
+            </button>
+            <span id="cinema-badge" class="cine-glass px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-gia-gold">
+                1 / 3
+            </span>
+        </div>
+
+        <!-- BARRA INFERIOR FLOTANTE (APARECE AL MOVER MOUSE O TOCAR PANTALLA) -->
+        <div id="cinema-dock" class="cinema-dock fixed bottom-0 inset-x-0 z-20 px-4 sm:px-6 pb-safe pt-8 bg-gradient-to-t from-black/90 via-black/60 to-transparent" onmouseenter="holdDock(true)" onmouseleave="holdDock(false)">
+            <div class="max-w-2xl mx-auto cine-glass rounded-3xl p-4 sm:p-5 space-y-3.5 shadow-2xl">
+
+                <!-- Título + barra de progreso real -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-3">
+                        <div id="cinema-title" class="text-base sm:text-lg font-bold text-white truncate">Los Langostinos del Río</div>
+                        <button id="cinema-sound-btn" onclick="toggleCinemaSound()" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-sm font-bold flex-shrink-0">
+                            🔊 Audio
+                        </button>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-white/20 overflow-hidden cursor-pointer" onclick="seekCinema(event)">
+                        <div id="cinema-progress" class="h-full bg-gia-gold w-0 transition-[width] duration-150"></div>
+                    </div>
+                </div>
+
+                <!-- Controles grandes de navegación -->
+                <div class="grid grid-cols-4 gap-2">
+                    <button onclick="prevCinemaItem()" class="min-h-[48px] rounded-2xl bg-white/12 hover:bg-white/22 text-white text-sm sm:text-base font-bold transition">
+                        ⏮ Ant.
+                    </button>
+                    <button id="cinema-play-btn" onclick="toggleCinemaPlay()" class="min-h-[48px] rounded-2xl bg-white/12 hover:bg-white/22 text-white text-sm sm:text-base font-bold transition">
+                        ⏸ Pausa
+                    </button>
+                    <button onclick="nextCinemaItem()" class="min-h-[48px] rounded-2xl bg-white text-gia-deep hover:bg-gia-sand text-sm sm:text-base font-extrabold transition">
+                        Sig. ⏭
+                    </button>
+                    <button onclick="toggleDrawer(true)" class="min-h-[48px] rounded-2xl bg-gia-bronze hover:bg-gia-gold hover:text-gia-ink text-white text-sm sm:text-base font-bold transition">
+                        ☰ Menú
                     </button>
                 </div>
 
-                <div class="space-y-3">
-                    <h2 id="act-title" class="font-serif text-3xl sm:text-4xl font-bold text-gia-ocean leading-tight">
-                        El Sueño del Futuro
-                    </h2>
-                    <p id="act-body" class="text-base sm:text-lg text-gia-slate leading-relaxed">
-                        Un futuro cercano bajo un árbol de frutas y el canto del agua tranquila. Para que esa niña descanse bajo esa sombra, hoy nos toca sembrarla.
-                    </p>
-                    <blockquote id="act-quote" class="font-serif italic text-xl text-gia-ocean border-l-4 border-gia-bronze pl-4 py-1">
-                        "Nacida en Tijuana, de las entrañas de la tierra, camina en busca de su luz."
-                    </blockquote>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- VISTA 3 · GALERÍA DE ARTE A PANTALLA COMPLETA (SIN MARCOS)        -->
+    <!-- ================================================================= -->
+    <section id="view-arte" class="view fixed inset-0 z-30 bg-[#050C12] flex-col justify-between overflow-hidden">
+
+        <div onclick="toggleArtDock()" class="fixed inset-0 z-10 flex items-center justify-center p-2 sm:p-6 cursor-pointer">
+            <img id="art-image" src="assets/img/boceto_este_sueno_comienza_futuro_tijuana.png" alt="Boceto Agua de Gía" class="max-w-full max-h-full object-contain transition-opacity duration-300">
+        </div>
+
+        <div id="art-top" class="cinema-top fixed top-0 inset-x-0 z-20 px-4 sm:px-6 pt-safe pb-6 bg-gradient-to-b from-black/75 to-transparent flex items-center justify-between">
+            <button onclick="goBack()" class="cine-glass px-4 py-2.5 rounded-full text-sm sm:text-base font-bold text-white">
+                ← Volver
+            </button>
+            <span id="art-counter" class="cine-glass px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-gia-gold">
+                1 / 7
+            </span>
+        </div>
+
+        <div id="art-dock" class="cinema-dock fixed bottom-0 inset-x-0 z-20 px-4 sm:px-6 pb-safe pt-8 bg-gradient-to-t from-black/90 to-transparent">
+            <div class="max-w-2xl mx-auto cine-glass rounded-3xl p-4 sm:p-5 space-y-3 shadow-2xl">
+                <div id="art-caption" class="font-serif text-2xl sm:text-3xl font-bold text-white text-center">
+                    El Sueño del Futuro
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <button onclick="stepArt(-1)" class="min-h-[48px] rounded-2xl bg-white/12 hover:bg-white/22 text-white text-base font-bold">
+                        ← Anterior
+                    </button>
+                    <button onclick="stepArt(1)" class="min-h-[48px] rounded-2xl bg-white text-gia-deep text-base font-extrabold">
+                        Siguiente →
+                    </button>
+                    <button onclick="toggleDrawer(true)" class="min-h-[48px] rounded-2xl bg-gia-bronze text-white text-base font-bold">
+                        ☰ Menú
+                    </button>
                 </div>
             </div>
+        </div>
 
-            <!-- Controles tipo tren -->
-            <div class="grid grid-cols-2 gap-3 pt-1">
-                <button onclick="goTo('puertas')" class="min-h-[56px] rounded-2xl bg-white border border-gia-sand text-gia-ocean text-base font-bold hover:bg-gia-warm transition">
-                    ← Puertas
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- VISTA 4 · CÓMO FUNCIONA HOY (LECTURA LIMPIA, LETRA GRANDE)        -->
+    <!-- ================================================================= -->
+    <section id="view-funciona" class="view relative z-10 flex-col px-5 sm:px-8 pt-safe pb-safe">
+        <div class="w-full max-w-xl mx-auto py-5 space-y-6">
+
+            <div class="flex items-center justify-between">
+                <button onclick="goBack()" class="cine-glass px-4 py-2.5 rounded-full text-sm sm:text-base font-bold text-white">
+                    ← Volver
                 </button>
-                <button id="btn-next-act" onclick="nextAct()" class="min-h-[56px] rounded-2xl bg-gia-ocean hover:bg-gia-oceanLight text-white text-base font-bold shadow-md transition">
-                    Siguiente acto →
+                <button onclick="toggleDrawer(true)" class="cine-glass px-4 py-2.5 rounded-full text-sm sm:text-base font-bold text-gia-gold">
+                    ☰ Menú
                 </button>
             </div>
 
-        </section>
-
-        <!-- ======================================================= -->
-        <!-- PUERTA 2 · CÓMO FUNCIONA HOY (SIMPLE + PUERTA TÉCNICA)  -->
-        <!-- ======================================================= -->
-        <section id="screen-funciona" class="screen space-y-6">
-
-            <div class="space-y-1">
-                <span class="text-xs font-extrabold uppercase tracking-widest text-gia-bronze">Puerta 2 · En palabras simples</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gia-ocean leading-tight">
-                    Cómo funciona hoy el proyecto
+            <div class="space-y-2">
+                <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-gia-gold">En palabras simples</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-bold text-white leading-tight">
+                    Cómo funciona hoy
                 </h2>
             </div>
 
             <div class="space-y-4">
-                <div class="card-clean rounded-2xl p-6 shadow-sm space-y-2">
+                <div class="cine-row rounded-2xl p-6 space-y-2">
                     <div class="flex items-center justify-between">
-                        <span class="text-sm font-extrabold uppercase text-gia-bronze">Paso 1 · El Pozo Piloto</span>
-                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">Medido</span>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-gia-gold">1. El Pozo Piloto</span>
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">Medido</span>
                     </div>
-                    <p class="text-base sm:text-lg text-gia-coal leading-relaxed">
-                        En Playas de Tijuana ya medimos agua a <strong>6 metros bajo el patio</strong>, con flujo constante y recarga natural de lluvia.
+                    <p class="text-lg text-white/95 leading-relaxed">
+                        En Playas de Tijuana ya medimos agua a <strong>6 metros bajo el patio</strong>, con flujo continuo y recarga natural de lluvia.
                     </p>
                 </div>
 
-                <div class="card-clean rounded-2xl p-6 shadow-sm space-y-2">
+                <div class="cine-row rounded-2xl p-6 space-y-2">
                     <div class="flex items-center justify-between">
-                        <span class="text-sm font-extrabold uppercase text-gia-bronze">Paso 2 · Limpieza del Agua</span>
-                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">En diseño</span>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-gia-gold">2. Limpieza Real</span>
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200">En diseño</span>
                     </div>
-                    <p class="text-base sm:text-lg text-gia-coal leading-relaxed">
-                        El agua costera trae sal y minerales. Estamos diseñando un tren compacto de <strong>filtración fina y ósmosis inversa con mezcla controlada</strong>.
+                    <p class="text-lg text-white/95 leading-relaxed">
+                        El agua costera trae sal y minerales. Diseñamos un tren compacto de <strong>filtración fina y ósmosis inversa con mezcla controlada</strong>.
                     </p>
                 </div>
 
-                <div class="card-clean rounded-2xl p-6 shadow-sm space-y-2">
+                <div class="cine-row rounded-2xl p-6 space-y-2">
                     <div class="flex items-center justify-between">
-                        <span class="text-sm font-extrabold uppercase text-gia-bronze">Paso 3 · Casa y Jardín Vivo</span>
-                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-gia-mist text-gia-ocean">Visión</span>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-gia-gold">3. Casa y Jardín Vivo</span>
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/15 text-white/80">Visión</span>
                     </div>
-                    <p class="text-base sm:text-lg text-gia-coal leading-relaxed">
-                        Agua suave para el hogar, agua ligera para beber y aprovechamiento responsable en plantas resistentes a la sal como olivo, higo y nopal.
+                    <p class="text-lg text-white/95 leading-relaxed">
+                        Agua suave para el hogar, agua ligera para beber y aprovechamiento en plantas resistentes a la sal como olivo, higo y nopal.
                     </p>
                 </div>
             </div>
 
-            <!-- Puerta profunda OPCIONAL (solo para perfil técnico) -->
-            <button onclick="goTo('tecnico')" class="w-full min-h-[58px] rounded-2xl bg-gia-warm hover:bg-gia-sand border border-gia-bronze/40 text-gia-ocean text-base sm:text-lg font-bold px-5 py-3.5 transition flex items-center justify-between">
-                <span>🔬 Quiero ver los datos técnicos reales</span>
-                <span class="text-xl">→</span>
+            <!-- Puerta profunda opcional para técnicos -->
+            <button onclick="navigate('tecnico')" class="w-full min-h-[60px] rounded-2xl bg-white text-gia-deep hover:bg-gia-sand px-6 py-4 text-lg font-extrabold flex items-center justify-between shadow-lg transition">
+                <span>🔬 Ver ficha técnica y datos reales</span>
+                <span>→</span>
             </button>
 
-            <div class="grid grid-cols-2 gap-3 pt-1">
-                <button onclick="goTo('puertas')" class="min-h-[56px] rounded-2xl bg-white border border-gia-sand text-gia-ocean text-base font-bold">
-                    ← Puertas
+            <button onclick="openCinema('shorts', 0)" class="cine-row w-full min-h-[56px] rounded-2xl px-6 py-3.5 text-base font-bold text-white flex items-center justify-between">
+                <span>▶ Entrar a los videos cortos</span>
+                <span class="text-gia-gold">→</span>
+            </button>
+
+        </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- VISTA 5 · FICHA TÉCNICA (SOLO SI EL USUARIO LA ABRE)              -->
+    <!-- ================================================================= -->
+    <section id="view-tecnico" class="view relative z-10 flex-col px-5 sm:px-8 pt-safe pb-safe">
+        <div class="w-full max-w-xl mx-auto py-5 space-y-6">
+
+            <div class="flex items-center justify-between">
+                <button onclick="goBack()" class="cine-glass px-4 py-2.5 rounded-full text-sm sm:text-base font-bold text-white">
+                    ← Volver
                 </button>
-                <button onclick="goTo('videos')" class="min-h-[56px] rounded-2xl bg-gia-ocean text-white text-base font-bold shadow-md">
-                    Videos y Arte →
-                </button>
-            </div>
-
-        </section>
-
-        <!-- ======================================================= -->
-        <!-- SUB-PUERTA TÉCNICA (SOLO SI EL USUARIO LA ABRE)         -->
-        <!-- ======================================================= -->
-        <section id="screen-tecnico" class="screen space-y-6">
-
-            <div class="space-y-1">
-                <span class="text-xs font-extrabold uppercase tracking-widest text-gia-bronze">Nivel Técnico · Evidencia de Campo</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gia-ocean leading-tight">
-                    Datos medidos vs. en validación
-                </h2>
-            </div>
-
-            <div class="card-clean rounded-3xl p-6 shadow-md space-y-5 text-base leading-relaxed">
-                <div class="pb-4 border-b border-gia-sand">
-                    <div class="text-xs font-extrabold uppercase text-emerald-700 mb-1">Verificado en Pozo 01</div>
-                    <ul class="space-y-1.5 text-gia-coal">
-                        <li>• <strong>Nivel estático:</strong> 6.10 m / Profundidad: 7.15 m</li>
-                        <li>• <strong>Aforo continuo:</strong> ~23 L/h (0.38 L/min) sin abatimiento</li>
-                        <li>• <strong>Salinidad base:</strong> ~2,700–3,221 ppm TDS (estable en pleamar)</li>
-                        <li>• <strong>Respaldo científico:</strong> USGS (Anders et al., 2013) y CICESE (Cabrera Sillas, 2023)</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <div class="text-xs font-extrabold uppercase text-amber-700 mb-1">En fase de diseño y pruebas</div>
-                    <ul class="space-y-1.5 text-gia-slate">
-                        <li>• <strong>Pretratamiento:</strong> aireación, sedimentación, 5 µm y carbón CTO (pruebas de hierro en curso)</li>
-                        <li>• <strong>Membrana:</strong> RO salobre + Bypass Blending objetivo ~800 ppm uso doméstico y toma NOM-127 para beber</li>
-                        <li>• <strong>Pendiente validar:</strong> laboratorio certificado, auditoría eléctrica en frío DC y cierre documental legal</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-                <button onclick="goTo('funciona')" class="min-h-[56px] rounded-2xl bg-white border border-gia-sand text-gia-ocean text-base font-bold">
-                    ← Regresar
-                </button>
-                <button onclick="goTo('colaborar')" class="min-h-[56px] rounded-2xl bg-gia-ocean text-white text-base font-bold shadow-md">
-                    Sumarme →
+                <button onclick="toggleDrawer(true)" class="cine-glass px-4 py-2.5 rounded-full text-sm sm:text-base font-bold text-gia-gold">
+                    ☰ Menú
                 </button>
             </div>
-
-        </section>
-
-        <!-- ======================================================= -->
-        <!-- PUERTA 3 · VIDEOS CORTOS Y ARTE (2 PESTAÑAS LIMPIAS)    -->
-        <!-- ======================================================= -->
-        <section id="screen-videos" class="screen space-y-6">
-
-            <div class="space-y-1">
-                <span class="text-xs font-extrabold uppercase tracking-widest text-gia-bronze">Puerta 3 · Relato Visual</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gia-ocean">Videos cortos y Arte</h2>
-            </div>
-
-            <!-- Pestañas grandes -->
-            <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-gia-sand">
-                <button onclick="switchMediaTab('shorts')" id="tab-shorts" class="py-3 rounded-xl font-bold text-base bg-gia-ocean text-white shadow-sm transition">
-                    🎬 Videos (3)
-                </button>
-                <button onclick="switchMediaTab('arte')" id="tab-arte" class="py-3 rounded-xl font-bold text-base text-gia-ocean transition">
-                    🎨 Bocetos (7)
-                </button>
-            </div>
-
-            <!-- PANEL SHORTS -->
-            <div id="panel-shorts" class="card-clean rounded-3xl p-5 sm:p-7 shadow-lg flex flex-col items-center space-y-5">
-                <div class="phone-mockup w-full max-w-[280px] aspect-[9/16] overflow-hidden bg-black relative">
-                    <video id="short-player" src="assets/shorts/short_01_langostinos_tijuana.mp4" playsinline loop muted class="w-full h-full object-cover"></video>
-                    <div class="absolute inset-0 pointer-events-none flex flex-col justify-end p-4 bg-gradient-to-t from-black/75 via-transparent to-transparent text-white">
-                        <p id="short-caption" class="text-sm font-semibold leading-snug mb-3">
-                            ¿Por qué un langostino explica la resiliencia del agua en Tijuana?
-                        </p>
-                        <div class="pointer-events-auto flex items-center justify-between">
-                            <button onclick="toggleSound('short-player', this)" class="px-3.5 py-2 rounded-xl bg-white/25 backdrop-blur text-white text-sm font-bold">
-                                🔊 Audio
-                            </button>
-                            <button onclick="goTo('colaborar')" class="px-3.5 py-2 rounded-xl bg-gia-bronze text-white text-sm font-bold">
-                                Conectar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="w-full space-y-2.5">
-                    <button onclick="selectShort('assets/shorts/short_01_langostinos_tijuana.mp4', '¿Por qué un langostino explica la resiliencia del agua en Tijuana?', this)" class="short-choice w-full p-4 rounded-xl bg-gia-warm border-2 border-gia-ocean text-left text-base font-bold text-gia-ocean flex justify-between items-center">
-                        <span>1. Los Langostinos del Río</span>
-                        <span class="text-sm text-gia-bronze">61s ▶</span>
-                    </button>
-                    <button onclick="selectShort('assets/shorts/short_02_ciudadano_comun.mp4', '¿Hasta dónde llega un ciudadano común para transformar su entorno?', this)" class="short-choice w-full p-4 rounded-xl bg-white border border-gia-sand text-left text-base font-semibold text-gia-coal flex justify-between items-center">
-                        <span>2. El Ciudadano y la Solución</span>
-                        <span class="text-sm text-gia-bronze">59s ▶</span>
-                    </button>
-                    <button onclick="selectShort('assets/shorts/short_02_ciudadano_comun_71s.mp4', 'Ingenio fronterizo y el pozo del patio en Tijuana.', this)" class="short-choice w-full p-4 rounded-xl bg-white border border-gia-sand text-left text-base font-semibold text-gia-coal flex justify-between items-center">
-                        <span>3. Quedarse a Sembrar (Ext.)</span>
-                        <span class="text-sm text-gia-bronze">71s ▶</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- PANEL ARTE / BOCETOS -->
-            <div id="panel-arte" class="hidden space-y-4">
-                <p class="text-base text-gia-slate">Toca cualquier ilustración para verla en pantalla completa:</p>
-                <div class="grid grid-cols-2 gap-3">
-                    <button onclick="openLightbox('assets/img/boceto_este_sueno_comienza_futuro_tijuana.png', 'El Sueño del Futuro')" class="rounded-2xl overflow-hidden bg-white border border-gia-sand shadow-sm text-left">
-                        <img src="assets/img/boceto_este_sueno_comienza_futuro_tijuana.png" alt="El Sueño del Futuro" class="w-full aspect-square object-cover">
-                        <div class="p-3 text-sm font-bold text-gia-ocean">El Sueño del Futuro</div>
-                    </button>
-                    <button onclick="openLightbox('assets/img/boceto_familias_pescando_langostinos_rio_tijuana_1940s.png', 'Río Tijuana en 1940')" class="rounded-2xl overflow-hidden bg-white border border-gia-sand shadow-sm text-left">
-                        <img src="assets/img/boceto_familias_pescando_langostinos_rio_tijuana_1940s.png" alt="Río Tijuana 1940" class="w-full aspect-square object-cover">
-                        <div class="p-3 text-sm font-bold text-gia-ocean">Río Tijuana 1940</div>
-                    </button>
-                    <button onclick="openLightbox('assets/img/boceto_hombre_playa_farallon_agua.png', 'El Agua del Farallón')" class="rounded-2xl overflow-hidden bg-white border border-gia-sand shadow-sm text-left">
-                        <img src="assets/img/boceto_hombre_playa_farallon_agua.png" alt="Farallón" class="w-full aspect-square object-cover">
-                        <div class="p-3 text-sm font-bold text-gia-ocean">El Agua del Farallón</div>
-                    </button>
-                    <button onclick="openLightbox('assets/img/boceto_langostino_resiliencia_rio_tijuana.png', 'Langostino: Resiliencia')" class="rounded-2xl overflow-hidden bg-white border border-gia-sand shadow-sm text-left">
-                        <img src="assets/img/boceto_langostino_resiliencia_rio_tijuana.png" alt="Langostino" class="w-full aspect-square object-cover">
-                        <div class="p-3 text-sm font-bold text-gia-ocean">El Langostino</div>
-                    </button>
-                    <button onclick="openLightbox('assets/img/boceto_gambusino_moderno_construyendo_pozo.png', 'El Gambusino Moderno')" class="rounded-2xl overflow-hidden bg-white border border-gia-sand shadow-sm text-left">
-                        <img src="assets/img/boceto_gambusino_moderno_construyendo_pozo.png" alt="Gambusino" class="w-full aspect-square object-cover">
-                        <div class="p-3 text-sm font-bold text-gia-ocean">Ingenio Gambusino</div>
-                    </button>
-                    <button onclick="openLightbox('assets/img/boceto_anciano_playa_islas_coronado_atardecer.png', 'Playas y las Islas Coronado')" class="rounded-2xl overflow-hidden bg-white border border-gia-sand shadow-sm text-left">
-                        <img src="assets/img/boceto_anciano_playa_islas_coronado_atardecer.png" alt="Playas" class="w-full aspect-square object-cover">
-                        <div class="p-3 text-sm font-bold text-gia-ocean">Islas Coronado</div>
-                    </button>
-                    <button onclick="openLightbox('assets/img/boceto_sembrar_la_sombra_cierre.png', 'Sembrar la Sombra')" class="col-span-2 rounded-2xl overflow-hidden bg-white border border-gia-sand shadow-sm text-left">
-                        <img src="assets/img/boceto_sembrar_la_sombra_cierre.png" alt="Sembrar la Sombra" class="w-full aspect-[16/9] object-cover">
-                        <div class="p-3 text-sm font-bold text-gia-ocean">Sembrar la Sombra para el Futuro</div>
-                    </button>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3 pt-1">
-                <button onclick="goTo('puertas')" class="min-h-[56px] rounded-2xl bg-white border border-gia-sand text-gia-ocean text-base font-bold">
-                    ← Puertas
-                </button>
-                <button onclick="goTo('colaborar')" class="min-h-[56px] rounded-2xl bg-gia-ocean text-white text-base font-bold shadow-md">
-                    Colaborar →
-                </button>
-            </div>
-
-        </section>
-
-        <!-- ======================================================= -->
-        <!-- PUERTA 4 · CÓMO COLABORAR (1 TOQUE A WHATSAPP REAL)     -->
-        <!-- ======================================================= -->
-        <section id="screen-colaborar" class="screen space-y-6">
 
             <div class="space-y-2">
-                <span class="text-xs font-extrabold uppercase tracking-widest text-gia-bronze">Puerta 4 · Tejido Social y Técnico</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gia-ocean leading-tight">
-                    Elige en qué frente te gustaría sumar
+                <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-gia-gold">Bitácora de Campo</span>
+                <h2 class="font-serif text-4xl font-bold text-white leading-tight">
+                    Medido vs. en validación
                 </h2>
-                <p class="text-base sm:text-lg text-gia-slate">
-                    Toca una opción y te abre WhatsApp directo con Pablo Campos en Tijuana:
+            </div>
+
+            <div class="cine-row rounded-2xl p-6 space-y-4 text-base sm:text-lg leading-relaxed">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Verificado en Pozo 01</div>
+                <ul class="space-y-2 text-white/95">
+                    <li>• <strong>Nivel estático:</strong> 6.10 m / Profundidad: 7.15 m</li>
+                    <li>• <strong>Aforo continuo:</strong> ~23 L/h (0.38 L/min) sin abatimiento</li>
+                    <li>• <strong>Salinidad base:</strong> ~2,700–3,221 ppm TDS (estable en pleamar)</li>
+                    <li>• <strong>Respaldo:</strong> USGS (Anders et al., 2013) y CICESE (Cabrera Sillas, 2023)</li>
+                </ul>
+            </div>
+
+            <div class="cine-row rounded-2xl p-6 space-y-4 text-base sm:text-lg leading-relaxed">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-amber-200">En diseño y validación</div>
+                <ul class="space-y-2 text-white/85">
+                    <li>• <strong>Pretratamiento:</strong> aireación, sedimentación, 5 µm y carbón CTO (pruebas de hierro en curso)</li>
+                    <li>• <strong>Membrana:</strong> RO salobre + Bypass Blending objetivo ~800 ppm uso doméstico y toma NOM-127 para beber</li>
+                    <li>• <strong>Pendiente cerrar:</strong> laboratorio certificado, auditoría eléctrica en frío DC y cierre documental legal</li>
+                </ul>
+            </div>
+
+            <button onclick="navigate('colaborar')" class="w-full min-h-[60px] rounded-2xl bg-emerald-700 hover:bg-emerald-600 text-white text-lg font-extrabold shadow-lg transition">
+                🤝 Quiero colaborar en un frente →
+            </button>
+
+        </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- VISTA 6 · COLABORAR Y DUDAS RÁPIDAS                               -->
+    <!-- ================================================================= -->
+    <section id="view-colaborar" class="view relative z-10 flex-col px-5 sm:px-8 pt-safe pb-safe">
+        <div class="w-full max-w-xl mx-auto py-5 space-y-6">
+
+            <div class="flex items-center justify-between">
+                <button onclick="goBack()" class="cine-glass px-4 py-2.5 rounded-full text-sm sm:text-base font-bold text-white">
+                    ← Volver
+                </button>
+                <button onclick="toggleDrawer(true)" class="cine-glass px-4 py-2.5 rounded-full text-sm sm:text-base font-bold text-gia-gold">
+                    ☰ Menú
+                </button>
+            </div>
+
+            <div class="space-y-2">
+                <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-gia-gold">Tejido Social y Técnico</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-bold text-white leading-tight">
+                    Súmate en un toque
+                </h2>
+                <p class="text-base sm:text-lg text-white/80">
+                    Toca el área que te interese y se abre WhatsApp directo con Pablo Campos:
                 </p>
             </div>
 
             <div class="space-y-3">
-                <button onclick="openColabWA('Química del agua y pruebas de laboratorio')" class="w-full card-clean hover:border-gia-ocean rounded-2xl p-5 text-left shadow-sm flex items-center justify-between gap-4">
+                <button onclick="openWA('Química del agua y laboratorio')" class="cine-row w-full rounded-2xl p-5 text-left flex items-center justify-between gap-4">
                     <div class="flex items-center gap-4">
                         <span class="text-2xl">🧪</span>
                         <div>
-                            <div class="text-lg font-bold text-gia-ocean">Química y Laboratorio</div>
-                            <div class="text-sm sm:text-base text-gia-slate">Análisis de agua y pretratamiento</div>
+                            <div class="text-lg font-bold text-white">Química y Laboratorio</div>
+                            <div class="text-sm text-white/75">Análisis certificado y clarificación</div>
                         </div>
                     </div>
-                    <span class="text-emerald-700 font-bold text-lg">→</span>
+                    <span class="text-emerald-300 font-bold text-xl">→</span>
                 </button>
 
-                <button onclick="openColabWA('Ingeniería hidráulica y ósmosis inversa')" class="w-full card-clean hover:border-gia-ocean rounded-2xl p-5 text-left shadow-sm flex items-center justify-between gap-4">
+                <button onclick="openWA('Ingeniería hidráulica y ósmosis inversa')" class="cine-row w-full rounded-2xl p-5 text-left flex items-center justify-between gap-4">
                     <div class="flex items-center gap-4">
                         <span class="text-2xl">⚙️</span>
                         <div>
-                            <div class="text-lg font-bold text-gia-ocean">Hidráulica y Ósmosis</div>
-                            <div class="text-sm sm:text-base text-gia-slate">Membranas, bombas y mezcla</div>
+                            <div class="text-lg font-bold text-white">Hidráulica y Ósmosis</div>
+                            <div class="text-sm text-white/75">Membranas, bombas y blending</div>
                         </div>
                     </div>
-                    <span class="text-emerald-700 font-bold text-lg">→</span>
+                    <span class="text-emerald-300 font-bold text-xl">→</span>
                 </button>
 
-                <button onclick="openColabWA('Electrónica segura DC y sensores')" class="w-full card-clean hover:border-gia-ocean rounded-2xl p-5 text-left shadow-sm flex items-center justify-between gap-4">
+                <button onclick="openWA('Electrónica segura DC y telemetría')" class="cine-row w-full rounded-2xl p-5 text-left flex items-center justify-between gap-4">
                     <div class="flex items-center gap-4">
                         <span class="text-2xl">⚡</span>
                         <div>
-                            <div class="text-lg font-bold text-gia-ocean">Electrónica y Sensores</div>
-                            <div class="text-sm sm:text-base text-gia-slate">Control seguro en baja tensión</div>
+                            <div class="text-lg font-bold text-white">Electrónica y Sensores</div>
+                            <div class="text-sm text-white/75">Control seguro en baja tensión</div>
                         </div>
                     </div>
-                    <span class="text-emerald-700 font-bold text-lg">→</span>
+                    <span class="text-emerald-300 font-bold text-xl">→</span>
                 </button>
 
-                <button onclick="openColabWA('Marco legal, permacultura o difusión comunitaria')" class="w-full card-clean hover:border-gia-ocean rounded-2xl p-5 text-left shadow-sm flex items-center justify-between gap-4">
+                <button onclick="openWA('Marco legal, permacultura o comunidad')" class="cine-row w-full rounded-2xl p-5 text-left flex items-center justify-between gap-4">
                     <div class="flex items-center gap-4">
                         <span class="text-2xl">🌱</span>
                         <div>
-                            <div class="text-lg font-bold text-gia-ocean">Legal, Comunidad y Difusión</div>
-                            <div class="text-sm sm:text-base text-gia-slate">Normatividad, alianzas y tejido local</div>
+                            <div class="text-lg font-bold text-white">Legal, Comunidad y Difusión</div>
+                            <div class="text-sm text-white/75">Normatividad, alianzas y tejido local</div>
                         </div>
                     </div>
-                    <span class="text-emerald-700 font-bold text-lg">→</span>
+                    <span class="text-emerald-300 font-bold text-xl">→</span>
                 </button>
             </div>
 
-            <a href="https://wa.me/526646802560?text=Hola%20Pablo,%20revis%C3%A9%20la%20p%C3%A1gina%20conceptual%20de%20Agua%20de%20G%C3%ADa%20y%20me%20gustar%C3%ADa%20platicar." target="_blank" rel="noopener" class="w-full min-h-[60px] rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white text-lg font-bold shadow-lg transition flex items-center justify-center gap-2">
-                <span>📲 Escribir directo (+52 664 680-2560)</span>
+            <!-- 2 dudas rápidas integradas limpiamente -->
+            <div class="pt-2 space-y-3">
+                <div class="cine-row rounded-2xl p-5 space-y-1.5">
+                    <div class="text-base font-bold text-gia-gold">¿Ya se instala en casas?</div>
+                    <p class="text-base text-white/85">Aún estamos en fase conceptual y validación piloto. Cuando cerremos pruebas técnicas y de laboratorio abriremos la versión residencial.</p>
+                </div>
+                <div class="cine-row rounded-2xl p-5 space-y-1.5">
+                    <div class="text-base font-bold text-gia-gold">¿Cómo va el aspecto legal?</div>
+                    <p class="text-base text-white/85">Documentando la verificación normativa aplicable (CONAGUA / acuífero costero) junto a especialistas antes de cualquier oferta comercial.</p>
+                </div>
+            </div>
+
+            <a href="https://wa.me/526646802560?text=Hola%20Pablo,%20vi%20Agua%20de%20G%C3%ADa%20y%20quiero%20platicar." target="_blank" rel="noopener" class="w-full min-h-[60px] rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-lg font-extrabold shadow-xl transition flex items-center justify-center">
+                📲 WhatsApp directo (+52 664 680-2560)
             </a>
 
-            <button onclick="goTo('puertas')" class="w-full min-h-[54px] rounded-2xl bg-white border border-gia-sand text-gia-ocean text-base font-bold">
-                ← Volver a las puertas
-            </button>
+        </div>
+    </section>
 
-        </section>
-
-        <!-- ======================================================= -->
-        <!-- PUERTA 5 · DUDAS RÁPIDAS (BREVE Y HONESTO)              -->
-        <!-- ======================================================= -->
-        <section id="screen-dudas" class="screen space-y-6">
-
-            <div class="space-y-1">
-                <span class="text-xs font-extrabold uppercase tracking-widest text-gia-bronze">Puerta 5 · Claridad</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gia-ocean">Dudas rápidas</h2>
+    <!-- ================================================================= -->
+    <!-- CAJÓN INFERIOR DE NAVEGACIÓN GLOBAL (SE ABRE DESDE "☰ MENÚ")      -->
+    <!-- ================================================================= -->
+    <div id="nav-drawer" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end justify-center" onclick="toggleDrawer(false)">
+        <div class="w-full max-w-xl cine-glass rounded-t-3xl p-6 pb-safe space-y-4" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between pb-2 border-b border-white/15">
+                <span class="font-serif text-2xl font-bold text-white">Ir a otra puerta</span>
+                <button onclick="toggleDrawer(false)" class="px-4 py-2 rounded-full bg-white/15 text-white text-sm font-bold">✕ Cerrar</button>
             </div>
-
-            <div class="space-y-4">
-                <div class="card-clean rounded-2xl p-6 shadow-sm space-y-2">
-                    <h3 class="text-lg sm:text-xl font-bold text-gia-ocean">¿Ya se puede instalar en mi casa?</h3>
-                    <p class="text-base sm:text-lg text-gia-slate leading-relaxed">
-                        Todavía no. Esta es la etapa conceptual y de validación en patio piloto. Cuando cerremos pruebas técnicas y de laboratorio abriremos la versión residencial.
-                    </p>
-                </div>
-
-                <div class="card-clean rounded-2xl p-6 shadow-sm space-y-2">
-                    <h3 class="text-lg sm:text-xl font-bold text-gia-ocean">¿Cómo está el aspecto legal?</h3>
-                    <p class="text-base sm:text-lg text-gia-slate leading-relaxed">
-                        Estamos cerrando la verificación documental del marco aplicable (CONAGUA y acuífero costero de Tijuana) antes de hacer cualquier oferta comercial.
-                    </p>
-                </div>
-
-                <div class="card-clean rounded-2xl p-6 shadow-sm space-y-2">
-                    <h3 class="text-lg sm:text-xl font-bold text-gia-ocean">¿Por qué compartirlo así de abierto?</h3>
-                    <p class="text-base sm:text-lg text-gia-slate leading-relaxed">
-                        Porque resolver el agua en Tijuana requiere sumar especialistas, vecinos y aliados reales desde el inicio.
-                    </p>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-                <button onclick="goTo('puertas')" class="min-h-[56px] rounded-2xl bg-white border border-gia-sand text-gia-ocean text-base font-bold">
-                    ← Puertas
+            <div class="grid grid-cols-1 gap-2.5">
+                <button onclick="jumpFromDrawer(() => openCinema('shorts', 0))" class="cine-row w-full p-4 rounded-2xl text-left text-base font-bold text-white flex justify-between">
+                    <span>▶ Videos cortos (3)</span><span class="text-gia-gold">→</span>
                 </button>
-                <button onclick="goTo('colaborar')" class="min-h-[56px] rounded-2xl bg-gia-ocean text-white text-base font-bold shadow-md">
-                    Quiero colaborar →
+                <button onclick="jumpFromDrawer(() => openCinema('historia', 0))" class="cine-row w-full p-4 rounded-2xl text-left text-base font-bold text-white flex justify-between">
+                    <span>🌊 La Historia (4 actos)</span><span class="text-gia-gold">→</span>
+                </button>
+                <button onclick="jumpFromDrawer(() => navigate('funciona'))" class="cine-row w-full p-4 rounded-2xl text-left text-base font-bold text-white flex justify-between">
+                    <span>💧 Cómo funciona hoy</span><span class="text-gia-gold">→</span>
+                </button>
+                <button onclick="jumpFromDrawer(() => openGallery(0))" class="cine-row w-full p-4 rounded-2xl text-left text-base font-bold text-white flex justify-between">
+                    <span>🎨 Arte y Memoria (7)</span><span class="text-gia-gold">→</span>
+                </button>
+                <button onclick="jumpFromDrawer(() => navigate('colaborar'))" class="cine-row w-full p-4 rounded-2xl text-left text-base font-bold text-emerald-300 flex justify-between">
+                    <span>🤝 Colaborar y WhatsApp</span><span>→</span>
+                </button>
+                <button onclick="jumpFromDrawer(() => navigate('hero'))" class="cine-row w-full p-4 rounded-2xl text-left text-base font-semibold text-white/75 flex justify-between">
+                    <span>🏠 Volver al inicio</span><span>→</span>
                 </button>
             </div>
-
-        </section>
-
-    </main>
-
-    <!-- PIE DE PÁGINA DISCRETO -->
-    <footer class="py-5 px-5 text-center text-sm text-gia-slate border-t border-gia-sand/70">
-        Agua de Gía · Nacida en Tijuana · Edición Conceptual
-    </footer>
-
-    <!-- LIGHTBOX DE BOCETOS -->
-    <div id="modal-lightbox" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4" onclick="closeLightbox()">
-        <div class="max-w-3xl w-full space-y-3" onclick="event.stopPropagation()">
-            <div class="flex justify-between items-center text-white">
-                <span id="lightbox-caption" class="text-base font-bold">Ilustración</span>
-                <button onclick="closeLightbox()" class="px-4 py-2 rounded-xl bg-white/15 text-white text-lg font-bold">✕ Cerrar</button>
-            </div>
-            <img id="lightbox-img" src="" alt="Boceto Agua de Gía" class="w-full max-h-[78vh] object-contain rounded-2xl bg-black">
         </div>
     </div>
 
     <script>
-        const acts = [
-            {
-                title: "El Sueño del Futuro",
-                body: "Un futuro cercano bajo un árbol de frutas y el canto del agua tranquila. Para que esa niña descanse bajo esa sombra, hoy nos toca sembrarla.",
-                quote: "\"Nacida en Tijuana, de las entrañas de la tierra, camina en busca de su luz.\"",
-                video: "assets/acto_1.mp4"
-            },
-            {
-                title: "El Viejo y el Langostino",
-                body: "Frente al mar salado, a sus espaldas escurría un hilito de agua dulce por el Farallón. En los 40s se pescaban langostinos en el Río Tijuana: pura resiliencia.",
-                quote: "\"El agua de pozo tiene sus sales, pero ya está aquí abajo. Hay que aprender a vivir con ella.\"",
-                video: "assets/acto_2.mp4"
-            },
-            {
-                title: "El Ingenio Gambusino",
-                body: "Lo tiraron de a loco cuando señaló el suelo. Pero con el ingenio fronterizo de hacer con lo que se tiene, se puso a escarbar en su propio patio.",
-                quote: "\"No es una solución mesiánica, sino un paso real de adaptación.\"",
-                video: "assets/acto_3.mp4"
-            },
-            {
-                title: "Sembrar la Sombra",
-                body: "Esta historia es una forma de agradecer a nuestros ancianos. Heredamos su sed y sus manos; hoy nos toca sembrar la sombra para quienes vienen detrás.",
-                quote: "\"Mis ancianos son tus ancianos, tus ancianos también son los míos.\"",
-                video: "assets/acto_4.mp4"
-            }
+        /* ============================================================== */
+        /* DATOS DE VIDEOS Y GALERÍA                                      */
+        /* ============================================================== */
+        const playlists = {
+            shorts: [
+                {
+                    title: "Los Langostinos del Río Tijuana",
+                    src: "assets/shorts/short_01_langostinos_tijuana.mp4",
+                    vertical: true
+                },
+                {
+                    title: "El Ciudadano y la Solución",
+                    src: "assets/shorts/short_02_ciudadano_comun.mp4",
+                    vertical: true
+                },
+                {
+                    title: "Quedarse a Sembrar (Extendido)",
+                    src: "assets/shorts/short_02_ciudadano_comun_71s.mp4",
+                    vertical: true
+                }
+            ],
+            historia: [
+                {
+                    eyebrow: "Acto 1 de 4",
+                    title: "El Sueño del Futuro",
+                    desc: "Un futuro cercano bajo un árbol de frutas y el canto del agua tranquila. Hoy nos toca sembrar esa sombra.",
+                    src: "assets/acto_1.mp4",
+                    vertical: false
+                },
+                {
+                    eyebrow: "Acto 2 de 4",
+                    title: "El Viejo y el Langostino",
+                    desc: "Frente al mar salado escurría un hilito de agua dulce por el Farallón. Resiliencia pura de Tijuana.",
+                    src: "assets/acto_2.mp4",
+                    vertical: false
+                },
+                {
+                    eyebrow: "Acto 3 de 4",
+                    title: "El Ingenio Gambusino",
+                    desc: "Hacer con lo que se tiene: no una solución mesiánica, sino un paso real de adaptación en el propio patio.",
+                    src: "assets/acto_3.mp4",
+                    vertical: false
+                },
+                {
+                    eyebrow: "Acto 4 de 4",
+                    title: "Sembrar la Sombra",
+                    desc: "Mis ancianos son tus ancianos. Heredamos su sed y sus manos; hoy nos toca sembrar la sombra.",
+                    src: "assets/acto_4.mp4",
+                    vertical: false
+                }
+            ]
+        };
+
+        const gallery = [
+            { src: "assets/img/boceto_este_sueno_comienza_futuro_tijuana.png", caption: "El Sueño del Futuro" },
+            { src: "assets/img/boceto_familias_pescando_langostinos_rio_tijuana_1940s.png", caption: "Familias pescando langostinos (1940s)" },
+            { src: "assets/img/boceto_hombre_playa_farallon_agua.png", caption: "El hilito de agua en el Farallón" },
+            { src: "assets/img/boceto_langostino_resiliencia_rio_tijuana.png", caption: "El Langostino: Símbolo de Resiliencia" },
+            { src: "assets/img/boceto_gambusino_moderno_construyendo_pozo.png", caption: "El Ingenio Gambusino" },
+            { src: "assets/img/boceto_anciano_playa_islas_coronado_atardecer.png", caption: "Playas de Tijuana y las Islas Coronado" },
+            { src: "assets/img/boceto_sembrar_la_sombra_cierre.png", caption: "Sembrar la Sombra" }
         ];
 
-        let currentAct = 0;
+        /* ============================================================== */
+        /* ESTADO GLOBAL E HISTORIAL REAL DEL NAVEGADOR (BOTÓN ATRÁS!)    */
+        /* ============================================================== */
+        let currentState = { view: 'hero', mode: null, idx: 0 };
+        let dockTimer = null;
+        let dockHeld = false;
+        let dockVisible = false;
+        let artDockVisible = true;
+        let drawerOpen = false;
 
-        function pauseAllVideos() {
-            document.querySelectorAll('video').forEach(v => {
-                v.pause();
-            });
+        const cinemaVideo = document.getElementById('cinema-video');
+        const ambientVideo = document.getElementById('ambient-video');
+        const ambientBg = document.getElementById('ambient-bg');
+        const ambientScrim = document.getElementById('ambient-scrim');
+
+        function pushStateObj(state) {
+            const hash = state.view === 'cinema'
+                ? `#${state.mode}-${state.idx + 1}`
+                : (state.view === 'arte' ? `#arte-${state.idx + 1}` : `#${state.view}`);
+            window.history.pushState(state, '', hash);
         }
 
-        function goTo(screenName) {
-            pauseAllVideos();
+        function navigate(viewName, push = true) {
+            const next = { view: viewName, mode: null, idx: 0 };
+            if (push) pushStateObj(next);
+            applyState(next);
+        }
 
-            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-            const target = document.getElementById('screen-' + screenName);
-            if (target) target.classList.add('active');
+        function openCinema(mode, idx = 0, push = true) {
+            const next = { view: 'cinema', mode, idx };
+            if (push) pushStateObj(next);
+            applyState(next);
+        }
 
-            const backBtn = document.getElementById('btn-back-doors');
-            if (screenName === 'hero' || screenName === 'puertas') {
-                backBtn.classList.add('hidden');
+        function openGallery(idx = 0, push = true) {
+            const next = { view: 'arte', mode: null, idx };
+            if (push) pushStateObj(next);
+            applyState(next);
+        }
+
+        function goBack() {
+            if (drawerOpen) {
+                toggleDrawer(false);
+                return;
+            }
+            if (window.history.length > 1 && currentState.view !== 'hero') {
+                window.history.back();
             } else {
-                backBtn.classList.remove('hidden');
+                navigate('puertas', false);
             }
-
-            if (screenName === 'hero') {
-                document.getElementById('hero-video').play().catch(() => {});
-            } else if (screenName === 'historia') {
-                document.getElementById('act-video').play().catch(() => {});
-            } else if (screenName === 'videos') {
-                const shortsVisible = !document.getElementById('panel-shorts').classList.contains('hidden');
-                if (shortsVisible) document.getElementById('short-player').play().catch(() => {});
-            }
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function selectAct(idx) {
-            currentAct = idx;
-            const d = acts[idx];
-            document.getElementById('act-counter').textContent = `Acto ${idx + 1} de 4`;
-            document.getElementById('act-title').textContent = d.title;
-            document.getElementById('act-body').textContent = d.body;
-            document.getElementById('act-quote').textContent = d.quote;
-
-            const vid = document.getElementById('act-video');
-            if (vid.getAttribute('src') !== d.video) {
-                vid.src = d.video;
+        window.addEventListener('popstate', (event) => {
+            if (drawerOpen) {
+                toggleDrawer(false);
             }
-            vid.play().catch(() => {});
+            const st = event.state || { view: 'hero', mode: null, idx: 0 };
+            applyState(st);
+        });
 
-            for (let i = 0; i < 4; i++) {
-                const p = document.getElementById('act-pill-' + i);
-                p.className = i === idx
-                    ? "py-3 rounded-xl font-bold text-base bg-gia-ocean text-white shadow-sm"
-                    : "py-3 rounded-xl font-bold text-base bg-white border border-gia-sand text-gia-ocean";
-            }
+        function applyState(st) {
+            currentState = st;
+            toggleDrawer(false, false);
 
-            const nextBtn = document.getElementById('btn-next-act');
-            nextBtn.textContent = idx < 3 ? "Siguiente acto →" : "Cómo funciona →";
-        }
+            // Ocultar todas las vistas
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            const el = document.getElementById('view-' + st.view);
+            if (el) el.classList.add('active');
 
-        function nextAct() {
-            if (currentAct < 3) {
-                selectAct(currentAct + 1);
+            // Control del fondo ambiental vs cine/arte
+            if (st.view === 'cinema' || st.view === 'arte') {
+                ambientVideo.pause();
+                ambientBg.classList.add('hidden');
             } else {
-                goTo('funciona');
+                cinemaVideo.pause();
+                ambientBg.classList.remove('hidden');
+                ambientVideo.play().catch(() => {});
+                if (st.view === 'hero') {
+                    ambientScrim.className = "absolute inset-0 bg-gradient-to-t from-[#051018]/90 via-[#07151F]/30 to-[#051018]/50 transition-all duration-500";
+                } else {
+                    ambientScrim.className = "absolute inset-0 bg-[#07151F]/84 backdrop-blur-md transition-all duration-500";
+                }
             }
+
+            if (st.view === 'cinema') {
+                loadCinemaItem(st.mode, st.idx);
+            } else if (st.view === 'arte') {
+                loadArtItem(st.idx);
+            }
+
+            window.scrollTo(0, 0);
         }
 
-        function toggleSound(videoId, btn) {
-            const v = document.getElementById(videoId);
-            if (!v) return;
-            v.muted = !v.muted;
-            v.play().catch(() => {});
-            btn.textContent = v.muted ? '🔇 Silencio' : '🔊 Con Audio';
-        }
+        /* ============================================================== */
+        /* MODO CINE FULL-SCREEN (SIN MARCOS + BARRA AL TOCAR / MOUSE)    */
+        /* ============================================================== */
+        function loadCinemaItem(mode, idx) {
+            const list = playlists[mode] || playlists.shorts;
+            const item = list[idx] || list[0];
 
-        function switchMediaTab(tab) {
-            const pShorts = document.getElementById('panel-shorts');
-            const pArte = document.getElementById('panel-arte');
-            const tShorts = document.getElementById('tab-shorts');
-            const tArte = document.getElementById('tab-arte');
-            const player = document.getElementById('short-player');
-
-            if (tab === 'shorts') {
-                pShorts.classList.remove('hidden');
-                pArte.classList.add('hidden');
-                tShorts.className = "py-3 rounded-xl font-bold text-base bg-gia-ocean text-white shadow-sm transition";
-                tArte.className = "py-3 rounded-xl font-bold text-base text-gia-ocean transition";
-                player.play().catch(() => {});
+            // Ajuste inteligente de aspecto: vertical llena celular edge-to-edge y en PC no corta subtítulos
+            if (item.vertical) {
+                cinemaVideo.className = "fixed inset-0 w-full h-full bg-black object-cover md:object-contain";
             } else {
-                player.pause();
-                pShorts.classList.add('hidden');
-                pArte.classList.remove('hidden');
-                tArte.className = "py-3 rounded-xl font-bold text-base bg-gia-ocean text-white shadow-sm transition";
-                tShorts.className = "py-3 rounded-xl font-bold text-base text-gia-ocean transition";
+                cinemaVideo.className = "fixed inset-0 w-full h-full bg-black object-cover";
+            }
+
+            cinemaVideo.src = item.src;
+            cinemaVideo.currentTime = 0;
+
+            document.getElementById('cinema-title').textContent = item.title;
+            document.getElementById('cinema-badge').textContent = `${idx + 1} / ${list.length}`;
+            document.getElementById('cinema-progress').style.width = '0%';
+
+            const storyOverlay = document.getElementById('cinema-story-overlay');
+            if (mode === 'historia') {
+                storyOverlay.classList.remove('hidden');
+                document.getElementById('story-eyebrow').textContent = item.eyebrow;
+                document.getElementById('story-title').textContent = item.title;
+                document.getElementById('story-desc').textContent = item.desc;
+            } else {
+                storyOverlay.classList.add('hidden');
+            }
+
+            // Intentar arrancar con audio desde el clic del usuario; si el navegador bloquea, pedir 1 solo toque
+            const tapSound = document.getElementById('cinema-tap-sound');
+            tapSound.classList.add('hidden');
+            cinemaVideo.muted = false;
+
+            const playPromise = cinemaVideo.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    updateSoundBtn();
+                    updatePlayBtn();
+                    // Arranca en cine puro (barra oculta) y muestra pista sutil de 2.5s
+                    setDockVisible(false);
+                    flashHint();
+                }).catch(() => {
+                    cinemaVideo.muted = true;
+                    cinemaVideo.play().catch(() => {});
+                    updateSoundBtn();
+                    updatePlayBtn();
+                    setDockVisible(false);
+                    tapSound.classList.remove('hidden');
+                });
             }
         }
 
-        function selectShort(url, caption, btn) {
-            const player = document.getElementById('short-player');
-            player.src = url;
-            player.play().catch(() => {});
-            document.getElementById('short-caption').textContent = caption;
-
-            document.querySelectorAll('.short-choice').forEach(b => {
-                b.className = "short-choice w-full p-4 rounded-xl bg-white border border-gia-sand text-left text-base font-semibold text-gia-coal flex justify-between items-center";
-            });
-            btn.className = "short-choice w-full p-4 rounded-xl bg-gia-warm border-2 border-gia-ocean text-left text-base font-bold text-gia-ocean flex justify-between items-center";
+        function activateCinemaSound(e) {
+            if (e) e.stopPropagation();
+            cinemaVideo.muted = false;
+            cinemaVideo.play().catch(() => {});
+            document.getElementById('cinema-tap-sound').classList.add('hidden');
+            updateSoundBtn();
+            updatePlayBtn();
+            setDockVisible(false);
+            flashHint();
         }
 
-        function openColabWA(frente) {
-            const msg = `Hola Pablo, vi la página conceptual de Agua de Gía y me gustaría platicar para colaborar en: ${frente}.`;
+        function flashHint() {
+            const hint = document.getElementById('cinema-hint');
+            hint.style.opacity = '1';
+            setTimeout(() => { hint.style.opacity = '0'; }, 2400);
+        }
+
+        function setDockVisible(show) {
+            dockVisible = show;
+            const dock = document.getElementById('cinema-dock');
+            const top = document.getElementById('cinema-top');
+            clearTimeout(dockTimer);
+
+            if (show) {
+                dock.classList.remove('dock-hidden');
+                top.classList.remove('dock-hidden');
+                if (!dockHeld) {
+                    dockTimer = setTimeout(() => {
+                        if (!dockHeld && !drawerOpen) setDockVisible(false);
+                    }, 3400);
+                }
+            } else {
+                dock.classList.add('dock-hidden');
+                top.classList.add('dock-hidden');
+            }
+        }
+
+        function holdDock(isHolding) {
+            dockHeld = isHolding;
+            if (isHolding) {
+                clearTimeout(dockTimer);
+            } else if (dockVisible) {
+                dockTimer = setTimeout(() => {
+                    if (!dockHeld && !drawerOpen) setDockVisible(false);
+                }, 2200);
+            }
+        }
+
+        function onCinemaTap() {
+            // Si aún estaba muteado, el primer clic activa el audio
+            if (cinemaVideo.muted) {
+                activateCinemaSound();
+                return;
+            }
+            // Si ya tiene audio, tocar la pantalla alterna la barra inferior
+            setDockVisible(!dockVisible);
+        }
+
+        // En PC (mouse real): mover el cursor sobre el video revela la barra inferior automáticamente
+        let lastMoveReveal = 0;
+        document.getElementById('view-cinema').addEventListener('pointermove', (e) => {
+            if (currentState.view !== 'cinema' || e.pointerType !== 'mouse') return;
+            const now = Date.now();
+            if (now - lastMoveReveal > 180) {
+                lastMoveReveal = now;
+                setDockVisible(true);
+            }
+        });
+
+        // Gestos táctiles (swipe horizontal o vertical en cine para pasar al siguiente video)
+        let touchStartX = 0, touchStartY = 0;
+        document.getElementById('cinema-stage').addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            touchStartY = e.changedTouches[0].screenY;
+        }, { passive: true });
+        document.getElementById('cinema-stage').addEventListener('touchend', (e) => {
+            const dx = e.changedTouches[0].screenX - touchStartX;
+            const dy = e.changedTouches[0].screenY - touchStartY;
+            if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) {
+                if (dx < 0) nextCinemaItem();
+                else prevCinemaItem();
+            } else if (Math.abs(dy) > 70 && Math.abs(dy) > Math.abs(dx)) {
+                if (dy < 0) nextCinemaItem();
+                else prevCinemaItem();
+            }
+        }, { passive: true });
+
+        function nextCinemaItem() {
+            const list = playlists[currentState.mode] || playlists.shorts;
+            const nextIdx = (currentState.idx + 1) % list.length;
+            currentState.idx = nextIdx;
+            window.history.replaceState(currentState, '', `#${currentState.mode}-${nextIdx + 1}`);
+            loadCinemaItem(currentState.mode, nextIdx);
+        }
+
+        function prevCinemaItem() {
+            const list = playlists[currentState.mode] || playlists.shorts;
+            const prevIdx = (currentState.idx - 1 + list.length) % list.length;
+            currentState.idx = prevIdx;
+            window.history.replaceState(currentState, '', `#${currentState.mode}-${prevIdx + 1}`);
+            loadCinemaItem(currentState.mode, prevIdx);
+        }
+
+        function toggleCinemaSound() {
+            cinemaVideo.muted = !cinemaVideo.muted;
+            updateSoundBtn();
+            setDockVisible(true);
+        }
+
+        function toggleCinemaPlay() {
+            if (cinemaVideo.paused) cinemaVideo.play().catch(() => {});
+            else cinemaVideo.pause();
+            updatePlayBtn();
+            setDockVisible(true);
+        }
+
+        function updateSoundBtn() {
+            document.getElementById('cinema-sound-btn').textContent = cinemaVideo.muted ? '🔇 Silencio' : '🔊 Audio';
+        }
+
+        function updatePlayBtn() {
+            document.getElementById('cinema-play-btn').textContent = cinemaVideo.paused ? '▶ Play' : '⏸ Pausa';
+        }
+
+        function seekCinema(e) {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            if (cinemaVideo.duration) cinemaVideo.currentTime = ratio * cinemaVideo.duration;
+        }
+
+        cinemaVideo.addEventListener('timeupdate', () => {
+            if (cinemaVideo.duration) {
+                const pct = (cinemaVideo.currentTime / cinemaVideo.duration) * 100;
+                document.getElementById('cinema-progress').style.width = pct + '%';
+            }
+        });
+
+        /* ============================================================== */
+        /* GALERÍA DE ARTE A PANTALLA COMPLETA                            */
+        /* ============================================================== */
+        function loadArtItem(idx) {
+            const item = gallery[idx] || gallery[0];
+            document.getElementById('art-image').src = item.src;
+            document.getElementById('art-caption').textContent = item.caption;
+            document.getElementById('art-counter').textContent = `${idx + 1} / ${gallery.length}`;
+            artDockVisible = true;
+            document.getElementById('art-dock').classList.remove('dock-hidden');
+            document.getElementById('art-top').classList.remove('dock-hidden');
+        }
+
+        function stepArt(delta) {
+            const nextIdx = (currentState.idx + delta + gallery.length) % gallery.length;
+            currentState.idx = nextIdx;
+            window.history.replaceState(currentState, '', `#arte-${nextIdx + 1}`);
+            loadArtItem(nextIdx);
+        }
+
+        function toggleArtDock() {
+            artDockVisible = !artDockVisible;
+            document.getElementById('art-dock').classList.toggle('dock-hidden', !artDockVisible);
+            document.getElementById('art-top').classList.toggle('dock-hidden', !artDockVisible);
+        }
+
+        // Swipe horizontal en galería de arte
+        let artTouchX = 0;
+        document.getElementById('view-arte').addEventListener('touchstart', (e) => {
+            artTouchX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        document.getElementById('view-arte').addEventListener('touchend', (e) => {
+            const dx = e.changedTouches[0].screenX - artTouchX;
+            if (Math.abs(dx) > 55) stepArt(dx < 0 ? 1 : -1);
+        }, { passive: true });
+
+        /* ============================================================== */
+        /* HERO AUDIO, MENÚ CAJÓN Y WHATSAPP                              */
+        /* ============================================================== */
+        function toggleHeroAudio(btn) {
+            ambientVideo.muted = !ambientVideo.muted;
+            ambientVideo.play().catch(() => {});
+            btn.textContent = ambientVideo.muted ? '🔊 Audio' : '🔊 Activo';
+        }
+
+        function toggleDrawer(show, resumeVideo = true) {
+            drawerOpen = show;
+            const d = document.getElementById('nav-drawer');
+            if (show) {
+                d.classList.remove('hidden');
+                if (currentState.view === 'cinema') cinemaVideo.pause();
+            } else {
+                d.classList.add('hidden');
+                if (resumeVideo && currentState.view === 'cinema' && cinemaVideo.paused) {
+                    cinemaVideo.play().catch(() => {});
+                    updatePlayBtn();
+                }
+            }
+        }
+
+        function jumpFromDrawer(fn) {
+            toggleDrawer(false, false);
+            fn();
+        }
+
+        function openWA(frente) {
+            const msg = `Hola Pablo, vi la página conceptual de Agua de Gía y me gustaría platicar sobre: ${frente}.`;
             window.open(`https://wa.me/526646802560?text=${encodeURIComponent(msg)}`, '_blank');
         }
 
-        function openLightbox(src, caption) {
-            document.getElementById('lightbox-img').src = src;
-            document.getElementById('lightbox-caption').textContent = caption;
-            document.getElementById('modal-lightbox').classList.remove('hidden');
-        }
-
-        function closeLightbox() {
-            document.getElementById('modal-lightbox').classList.add('hidden');
-        }
+        // Inicializar estado raíz en el historial para que el botón Atrás nunca saque por error
+        window.history.replaceState({ view: 'hero', mode: null, idx: 0 }, '', '#inicio');
     </script>
 </body>
 </html>
