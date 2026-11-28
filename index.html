@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <title>Agua de Gía · Nacida en Tijuana</title>
-    <meta name="description" content="Agua de Gía en Tijuana, B.C. Experiencia visual inmersiva: memoria del agua, laboratorio ciudadano en Playas de Tijuana y colaboración abierta.">
+    <meta name="description" content="Agua de Gía en Tijuana, B.C. Experiencia visual inmersiva: agua bajo Tijuana, tecnología en validación y formas reales de participar o colaborar.">
     <meta name="theme-color" content="#07151F">
     <link rel="canonical" href="https://quecrap.github.io/agua-de-gia/">
 
@@ -73,7 +73,6 @@
             to { opacity: 1; }
         }
 
-        /* Barra inferior flotante cinematográfica (auto-ocultable) */
         .cinema-dock {
             transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
         }
@@ -91,9 +90,8 @@
             pointer-events: none;
         }
 
-        /* Vidrio cinematográfico limpio (sin marcos Web 1.0) */
         .cine-glass {
-            background: rgba(8, 22, 33, 0.72);
+            background: rgba(8, 22, 33, 0.74);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.14);
@@ -102,18 +100,17 @@
             background: rgba(255, 255, 255, 0.08);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.13);
             transition: background 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
         }
         .cine-row:hover {
-            background: rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.15);
             border-color: rgba(212, 176, 122, 0.55);
         }
         .cine-row:active {
             transform: scale(0.985);
         }
 
-        /* Safe area para celulares modernos */
         .pb-safe {
             padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
         }
@@ -137,7 +134,6 @@
     <!-- ================================================================= -->
     <section id="view-hero" class="view active fixed inset-0 z-10 flex-col justify-between px-6 sm:px-10 pt-safe pb-safe">
 
-        <!-- Cabecera minimalista flotante sin caja -->
         <header class="w-full max-w-4xl mx-auto flex items-center justify-between pt-2">
             <div class="flex items-center gap-3">
                 <img src="assets/img/logo_nina_charco_transparente.png" alt="Agua de Gía" class="w-10 h-10 object-contain brightness-200 drop-shadow">
@@ -152,7 +148,6 @@
             </button>
         </header>
 
-        <!-- Mensaje único protagonista en la parte baja, enorme y legible -->
         <div class="w-full max-w-2xl mx-auto text-center space-y-6 pb-4 sm:pb-8">
             <div class="space-y-3">
                 <h1 class="font-serif text-5xl sm:text-7xl font-bold text-white leading-[1.04] drop-shadow-lg">
@@ -163,7 +158,6 @@
                 </p>
             </div>
 
-            <!-- ÚNICA PUERTA DE ENTRADA -->
             <div class="pt-2">
                 <button onclick="navigate('puertas')" class="w-full sm:w-auto min-h-[64px] px-10 py-4 rounded-full bg-white text-gia-deep hover:bg-gia-sand text-xl font-extrabold shadow-2xl transition active:scale-[0.98] inline-flex items-center justify-center gap-3">
                     <span>¿Qué es Agua de Gía?</span>
@@ -175,27 +169,26 @@
     </section>
 
     <!-- ================================================================= -->
-    <!-- VISTA 1 · LA IDEA EN UNA FRASE + LAS 5 PUERTAS                    -->
+    <!-- VISTA 1 · LA IDEA + 4 PUERTAS LIMPIAS                             -->
     <!-- ================================================================= -->
     <section id="view-puertas" class="view relative z-10 flex-col justify-between px-5 sm:px-8 pt-safe pb-safe">
 
         <div class="w-full max-w-xl mx-auto flex-1 flex flex-col justify-center py-6 space-y-7">
 
-            <!-- Frase guía -->
             <div class="space-y-3">
                 <button onclick="goBack()" class="inline-flex items-center gap-2 text-sm font-bold text-gia-gold hover:text-white transition mb-1">
                     ← Inicio
                 </button>
                 <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white leading-[1.12]">
-                    Un proyecto ciudadano para acercar la independencia hídrica a Tijuana.
+                    Un sistema para aprovechar el acuífero bajo nuestros pies y acercar la independencia hídrica a Tijuana.
                 </h2>
                 <p class="text-base sm:text-lg text-white/80 leading-relaxed">
-                    Estudiamos el agua bajo nuestros pies con ciencia real y comunidad. Elige qué puerta quieres abrir:
+                    ¿Por dónde quieres empezar?
                 </p>
             </div>
 
-            <!-- 5 PUERTAS LIMPIAS Y TÁCTILES -->
-            <div class="space-y-3">
+            <!-- 4 PUERTAS CLARAS Y DIRECTAS -->
+            <div class="space-y-3.5">
 
                 <button onclick="openCinema('shorts', 0)" class="cine-row w-full rounded-2xl p-5 text-left flex items-center justify-between gap-4">
                     <div class="flex items-center gap-4">
@@ -213,7 +206,7 @@
                         <span class="w-12 h-12 rounded-full bg-white/15 text-white flex items-center justify-center text-xl flex-shrink-0">🌊</span>
                         <div>
                             <div class="text-lg sm:text-xl font-bold text-white">La Historia en 4 Actos</div>
-                            <div class="text-sm sm:text-base text-white/75">De los langostinos a sembrar la sombra</div>
+                            <div class="text-sm sm:text-base text-white/75">El origen del proyecto en Tijuana</div>
                         </div>
                     </div>
                     <span class="text-2xl text-gia-gold">→</span>
@@ -224,29 +217,18 @@
                         <span class="w-12 h-12 rounded-full bg-white/15 text-white flex items-center justify-center text-xl flex-shrink-0">💧</span>
                         <div>
                             <div class="text-lg sm:text-xl font-bold text-white">Cómo funciona hoy</div>
-                            <div class="text-sm sm:text-base text-white/75">El pozo piloto, la limpieza y datos reales</div>
+                            <div class="text-sm sm:text-base text-white/75">Pozo piloto, purificación y datos reales</div>
                         </div>
                     </div>
                     <span class="text-2xl text-gia-gold">→</span>
                 </button>
 
-                <button onclick="openGallery(0)" class="cine-row w-full rounded-2xl p-5 text-left flex items-center justify-between gap-4">
-                    <div class="flex items-center gap-4">
-                        <span class="w-12 h-12 rounded-full bg-white/15 text-white flex items-center justify-center text-xl flex-shrink-0">🎨</span>
-                        <div>
-                            <div class="text-lg sm:text-xl font-bold text-white">Arte y Memoria</div>
-                            <div class="text-sm sm:text-base text-white/75">Bocetos de Tijuana a pantalla completa</div>
-                        </div>
-                    </div>
-                    <span class="text-2xl text-gia-gold">→</span>
-                </button>
-
-                <button onclick="navigate('colaborar')" class="w-full rounded-2xl p-5 text-left flex items-center justify-between gap-4 bg-emerald-700/90 hover:bg-emerald-600 transition active:scale-[0.985] shadow-lg">
+                <button onclick="navigate('colaborar')" class="w-full rounded-2xl p-5 text-left flex items-center justify-between gap-4 bg-emerald-700/95 hover:bg-emerald-600 transition active:scale-[0.985] shadow-xl border border-emerald-400/30">
                     <div class="flex items-center gap-4">
                         <span class="w-12 h-12 rounded-full bg-white/20 text-white flex items-center justify-center text-xl flex-shrink-0">🤝</span>
                         <div>
-                            <div class="text-lg sm:text-xl font-bold text-white">Colaborar y Dudas</div>
-                            <div class="text-sm sm:text-base text-emerald-100">Frentes abiertos, marco legal y WhatsApp</div>
+                            <div class="text-lg sm:text-xl font-extrabold text-white">Colaborar</div>
+                            <div class="text-sm sm:text-base text-emerald-100">Tenerlo en casa, referir o sumar talento</div>
                         </div>
                     </div>
                     <span class="text-2xl text-white">→</span>
@@ -260,14 +242,11 @@
 
     <!-- ================================================================= -->
     <!-- VISTA 2 · MODO CINE PURO A PANTALLA COMPLETA ("ENTRAS AL VIDEO")  -->
-    <!-- Sin marcos, sin cabecera fija: 100% video + barra flotante abajo  -->
     <!-- ================================================================= -->
     <section id="view-cinema" class="view fixed inset-0 z-30 bg-black flex-col justify-between overflow-hidden">
 
-        <!-- VIDEO FULL-BLEED 100vw x 100dvh -->
         <video id="cinema-video" playsinline loop class="fixed inset-0 w-full h-full bg-black"></video>
 
-        <!-- CAPA INTERACTIVA DE TOQUE / MOUSE SOBRE EL VIDEO -->
         <div id="cinema-stage" onclick="onCinemaTap()" class="fixed inset-0 z-10 cursor-pointer"></div>
 
         <!-- AVISO CENTRAL DE UN SOLO TOQUE PARA AUDIO (SOLO SI EL NAVEGADOR LO MUTEÓ) -->
@@ -278,14 +257,14 @@
             </div>
         </div>
 
-        <!-- TOAST SUTIL AL ENTRAR (DESAPARECE SOLO A LOS 2.5s) -->
-        <div id="cinema-hint" class="pointer-events-none fixed top-6 left-1/2 -translate-x-1/2 z-20 opacity-0 transition-opacity duration-500">
-            <div class="cine-glass px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-white/90 whitespace-nowrap">
-                Toca o mueve el cursor para ver el menú
+        <!-- PREGUNTA GANCHO ARRIBA EN VIDEOS CORTOS (APARECE AL INICIO Y CON EL DOCK) -->
+        <div id="cinema-hook" class="pointer-events-none fixed top-20 inset-x-0 z-20 px-6 transition-opacity duration-500 opacity-0">
+            <div class="max-w-xl mx-auto text-center">
+                <p id="cinema-hook-text" class="inline-block cine-glass px-5 py-2.5 rounded-2xl text-sm sm:text-base font-bold text-white shadow-lg leading-snug"></p>
             </div>
         </div>
 
-        <!-- SUBTÍTULO POÉTICO (SOLO EN MODO HISTORIA 4 ACTOS, SIN ESTORBAR) -->
+        <!-- SUBTÍTULO POÉTICO (SOLO EN MODO HISTORIA 4 ACTOS) -->
         <div id="cinema-story-overlay" class="hidden pointer-events-none fixed inset-x-0 bottom-28 sm:bottom-32 z-20 px-6">
             <div class="max-w-2xl mx-auto text-center space-y-2 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
                 <span id="story-eyebrow" class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.2em] text-gia-gold">Acto 1 de 4</span>
@@ -294,7 +273,7 @@
             </div>
         </div>
 
-        <!-- BARRA SUPERIOR FLOTANTE MÍNIMA (APARECE CON EL DOCK) -->
+        <!-- BARRA SUPERIOR FLOTANTE MÍNIMA -->
         <div id="cinema-top" class="cinema-top fixed top-0 inset-x-0 z-20 px-4 sm:px-6 pt-safe flex items-center justify-between bg-gradient-to-b from-black/75 to-transparent pb-6">
             <button onclick="goBack()" class="cine-glass px-4 py-2.5 rounded-full text-sm sm:text-base font-bold text-white hover:bg-white/20 transition">
                 ← Volver
@@ -308,7 +287,6 @@
         <div id="cinema-dock" class="cinema-dock fixed bottom-0 inset-x-0 z-20 px-4 sm:px-6 pb-safe pt-8 bg-gradient-to-t from-black/90 via-black/60 to-transparent" onmouseenter="holdDock(true)" onmouseleave="holdDock(false)">
             <div class="max-w-2xl mx-auto cine-glass rounded-3xl p-4 sm:p-5 space-y-3.5 shadow-2xl">
 
-                <!-- Título + barra de progreso real -->
                 <div class="space-y-2">
                     <div class="flex items-center justify-between gap-3">
                         <div id="cinema-title" class="text-base sm:text-lg font-bold text-white truncate">Los Langostinos del Río</div>
@@ -321,13 +299,12 @@
                     </div>
                 </div>
 
-                <!-- Controles grandes de navegación -->
                 <div class="grid grid-cols-4 gap-2">
                     <button onclick="prevCinemaItem()" class="min-h-[48px] rounded-2xl bg-white/12 hover:bg-white/22 text-white text-sm sm:text-base font-bold transition">
                         ⏮ Ant.
                     </button>
-                    <button id="cinema-play-btn" onclick="toggleCinemaPlay()" class="min-h-[48px] rounded-2xl bg-white/12 hover:bg-white/22 text-white text-sm sm:text-base font-bold transition">
-                        ⏸ Pausa
+                    <button onclick="navigate('colaborar')" class="min-h-[48px] rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm sm:text-base font-extrabold transition">
+                        🤝 Sumar
                     </button>
                     <button onclick="nextCinemaItem()" class="min-h-[48px] rounded-2xl bg-white text-gia-deep hover:bg-gia-sand text-sm sm:text-base font-extrabold transition">
                         Sig. ⏭
@@ -343,46 +320,7 @@
     </section>
 
     <!-- ================================================================= -->
-    <!-- VISTA 3 · GALERÍA DE ARTE A PANTALLA COMPLETA (SIN MARCOS)        -->
-    <!-- ================================================================= -->
-    <section id="view-arte" class="view fixed inset-0 z-30 bg-[#050C12] flex-col justify-between overflow-hidden">
-
-        <div onclick="toggleArtDock()" class="fixed inset-0 z-10 flex items-center justify-center p-2 sm:p-6 cursor-pointer">
-            <img id="art-image" src="assets/img/boceto_este_sueno_comienza_futuro_tijuana.png" alt="Boceto Agua de Gía" class="max-w-full max-h-full object-contain transition-opacity duration-300">
-        </div>
-
-        <div id="art-top" class="cinema-top fixed top-0 inset-x-0 z-20 px-4 sm:px-6 pt-safe pb-6 bg-gradient-to-b from-black/75 to-transparent flex items-center justify-between">
-            <button onclick="goBack()" class="cine-glass px-4 py-2.5 rounded-full text-sm sm:text-base font-bold text-white">
-                ← Volver
-            </button>
-            <span id="art-counter" class="cine-glass px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-gia-gold">
-                1 / 7
-            </span>
-        </div>
-
-        <div id="art-dock" class="cinema-dock fixed bottom-0 inset-x-0 z-20 px-4 sm:px-6 pb-safe pt-8 bg-gradient-to-t from-black/90 to-transparent">
-            <div class="max-w-2xl mx-auto cine-glass rounded-3xl p-4 sm:p-5 space-y-3 shadow-2xl">
-                <div id="art-caption" class="font-serif text-2xl sm:text-3xl font-bold text-white text-center">
-                    El Sueño del Futuro
-                </div>
-                <div class="grid grid-cols-3 gap-2">
-                    <button onclick="stepArt(-1)" class="min-h-[48px] rounded-2xl bg-white/12 hover:bg-white/22 text-white text-base font-bold">
-                        ← Anterior
-                    </button>
-                    <button onclick="stepArt(1)" class="min-h-[48px] rounded-2xl bg-white text-gia-deep text-base font-extrabold">
-                        Siguiente →
-                    </button>
-                    <button onclick="toggleDrawer(true)" class="min-h-[48px] rounded-2xl bg-gia-bronze text-white text-base font-bold">
-                        ☰ Menú
-                    </button>
-                </div>
-            </div>
-        </div>
-
-    </section>
-
-    <!-- ================================================================= -->
-    <!-- VISTA 4 · CÓMO FUNCIONA HOY (LECTURA LIMPIA, LETRA GRANDE)        -->
+    <!-- VISTA 3 · CÓMO FUNCIONA HOY (LECTURA LIMPIA, LETRA GRANDE)        -->
     <!-- ================================================================= -->
     <section id="view-funciona" class="view relative z-10 flex-col px-5 sm:px-8 pt-safe pb-safe">
         <div class="w-full max-w-xl mx-auto py-5 space-y-6">
@@ -435,22 +373,21 @@
                 </div>
             </div>
 
-            <!-- Puerta profunda opcional para técnicos -->
             <button onclick="navigate('tecnico')" class="w-full min-h-[60px] rounded-2xl bg-white text-gia-deep hover:bg-gia-sand px-6 py-4 text-lg font-extrabold flex items-center justify-between shadow-lg transition">
                 <span>🔬 Ver ficha técnica y datos reales</span>
                 <span>→</span>
             </button>
 
-            <button onclick="openCinema('shorts', 0)" class="cine-row w-full min-h-[56px] rounded-2xl px-6 py-3.5 text-base font-bold text-white flex items-center justify-between">
-                <span>▶ Entrar a los videos cortos</span>
-                <span class="text-gia-gold">→</span>
+            <button onclick="navigate('colaborar')" class="w-full min-h-[60px] rounded-2xl bg-emerald-700 hover:bg-emerald-600 text-white px-6 py-4 text-lg font-extrabold flex items-center justify-between shadow-lg transition">
+                <span>🤝 Colaborar o pedirlo para mi casa</span>
+                <span>→</span>
             </button>
 
         </div>
     </section>
 
     <!-- ================================================================= -->
-    <!-- VISTA 5 · FICHA TÉCNICA (SOLO SI EL USUARIO LA ABRE)              -->
+    <!-- VISTA 4 · FICHA TÉCNICA (SOLO SI EL USUARIO LA ABRE)              -->
     <!-- ================================================================= -->
     <section id="view-tecnico" class="view relative z-10 flex-col px-5 sm:px-8 pt-safe pb-safe">
         <div class="w-full max-w-xl mx-auto py-5 space-y-6">
@@ -491,14 +428,14 @@
             </div>
 
             <button onclick="navigate('colaborar')" class="w-full min-h-[60px] rounded-2xl bg-emerald-700 hover:bg-emerald-600 text-white text-lg font-extrabold shadow-lg transition">
-                🤝 Quiero colaborar en un frente →
+                🤝 Colaborar / Participar →
             </button>
 
         </div>
     </section>
 
     <!-- ================================================================= -->
-    <!-- VISTA 6 · COLABORAR Y DUDAS RÁPIDAS                               -->
+    <!-- VISTA 5 · COLABORAR (LIBERTAD CONDICIONADA: VENTA + RED + TALENTO)-->
     <!-- ================================================================= -->
     <section id="view-colaborar" class="view relative z-10 flex-col px-5 sm:px-8 pt-safe pb-safe">
         <div class="w-full max-w-xl mx-auto py-5 space-y-6">
@@ -513,76 +450,77 @@
             </div>
 
             <div class="space-y-2">
-                <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-gia-gold">Tejido Social y Técnico</span>
+                <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-gia-gold">Colaborar con Agua de Gía</span>
                 <h2 class="font-serif text-4xl sm:text-5xl font-bold text-white leading-tight">
-                    Súmate en un toque
+                    ¿Cómo quieres dar el siguiente paso?
                 </h2>
                 <p class="text-base sm:text-lg text-white/80">
-                    Toca el área que te interese y se abre WhatsApp directo con Pablo Campos:
+                    Elige la opción que mejor va contigo y platicamos directo:
                 </p>
             </div>
 
-            <div class="space-y-3">
-                <button onclick="openWA('Química del agua y laboratorio')" class="cine-row w-full rounded-2xl p-5 text-left flex items-center justify-between gap-4">
+            <!-- 4 OPCIONES DE LIBERTAD CONDICIONADA -->
+            <div class="space-y-3.5">
+
+                <!-- 1. INTERÉS DE COMPRA / CASA -->
+                <button onclick="openWA('Quiero tener Agua de Gía en mi casa. Me gustaría conocer las opciones disponibles (ósmosis residencial o evaluación para mi predio en Tijuana).')" class="w-full rounded-2xl p-5 text-left flex items-center justify-between gap-4 bg-white text-gia-deep hover:bg-gia-sand shadow-xl transition active:scale-[0.985]">
                     <div class="flex items-center gap-4">
-                        <span class="text-2xl">🧪</span>
+                        <span class="w-12 h-12 rounded-full bg-gia-deep/10 flex items-center justify-center text-2xl flex-shrink-0">💧</span>
                         <div>
-                            <div class="text-lg font-bold text-white">Química y Laboratorio</div>
-                            <div class="text-sm text-white/75">Análisis certificado y clarificación</div>
+                            <div class="text-lg sm:text-xl font-extrabold text-gia-deep">Quiero tener Agua de Gía en mi casa</div>
+                            <div class="text-sm sm:text-base text-gia-deep/75">Conocer soluciones para mi hogar o apartar diagnóstico</div>
                         </div>
                     </div>
-                    <span class="text-emerald-300 font-bold text-xl">→</span>
+                    <span class="text-2xl font-black text-gia-deep">→</span>
                 </button>
 
-                <button onclick="openWA('Ingeniería hidráulica y ósmosis inversa')" class="cine-row w-full rounded-2xl p-5 text-left flex items-center justify-between gap-4">
+                <!-- 2. REFERIDO / RED SOCIAL -->
+                <button onclick="openWA('Conozco a alguien a quien Agua de Gía le puede servir mucho. Me gustaría presentárselos o pasarles el contacto.')" class="cine-row w-full rounded-2xl p-5 text-left flex items-center justify-between gap-4">
                     <div class="flex items-center gap-4">
-                        <span class="text-2xl">⚙️</span>
+                        <span class="w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center text-2xl flex-shrink-0">🔗</span>
                         <div>
-                            <div class="text-lg font-bold text-white">Hidráulica y Ósmosis</div>
-                            <div class="text-sm text-white/75">Membranas, bombas y blending</div>
+                            <div class="text-lg sm:text-xl font-bold text-white">Conozco a alguien a quien esto le sirve</div>
+                            <div class="text-sm sm:text-base text-white/75">Conectar a un familiar, vecino o contacto clave</div>
                         </div>
                     </div>
-                    <span class="text-emerald-300 font-bold text-xl">→</span>
+                    <span class="text-2xl text-emerald-300">→</span>
                 </button>
 
-                <button onclick="openWA('Electrónica segura DC y telemetría')" class="cine-row w-full rounded-2xl p-5 text-left flex items-center justify-between gap-4">
+                <!-- 3. TALENTO TÉCNICO / ALIADO -->
+                <button onclick="openWA('Quiero colaborar con mi experiencia técnica o profesional (química, laboratorio, hidráulica, electrónica o marco legal) para cerrar etapas del proyecto.')" class="cine-row w-full rounded-2xl p-5 text-left flex items-center justify-between gap-4">
                     <div class="flex items-center gap-4">
-                        <span class="text-2xl">⚡</span>
+                        <span class="w-12 h-12 rounded-full bg-gia-gold/20 flex items-center justify-center text-2xl flex-shrink-0">🧠</span>
                         <div>
-                            <div class="text-lg font-bold text-white">Electrónica y Sensores</div>
-                            <div class="text-sm text-white/75">Control seguro en baja tensión</div>
+                            <div class="text-lg sm:text-xl font-bold text-white">Quiero sumar mi talento o especialidad</div>
+                            <div class="text-sm sm:text-base text-white/75">Química, hidráulica, electrónica, legal o laboratorio</div>
                         </div>
                     </div>
-                    <span class="text-emerald-300 font-bold text-xl">→</span>
+                    <span class="text-2xl text-gia-gold">→</span>
                 </button>
 
-                <button onclick="openWA('Marco legal, permacultura o comunidad')" class="cine-row w-full rounded-2xl p-5 text-left flex items-center justify-between gap-4">
+                <!-- 4. ALIANZA / TERRENO / PROYECTO -->
+                <button onclick="openWA('Tengo un proyecto, terreno, negocio o comunidad en Tijuana y me gustaría explorar una alianza con Agua de Gía.')" class="cine-row w-full rounded-2xl p-5 text-left flex items-center justify-between gap-4">
                     <div class="flex items-center gap-4">
-                        <span class="text-2xl">🌱</span>
+                        <span class="w-12 h-12 rounded-full bg-white/15 flex items-center justify-center text-2xl flex-shrink-0">🌱</span>
                         <div>
-                            <div class="text-lg font-bold text-white">Legal, Comunidad y Difusión</div>
-                            <div class="text-sm text-white/75">Normatividad, alianzas y tejido local</div>
+                            <div class="text-lg sm:text-xl font-bold text-white">Proponer una alianza o proyecto</div>
+                            <div class="text-sm sm:text-base text-white/75">Negocio, terreno, comunidad o colaboración institucional</div>
                         </div>
                     </div>
-                    <span class="text-emerald-300 font-bold text-xl">→</span>
+                    <span class="text-2xl text-gia-gold">→</span>
                 </button>
+
             </div>
 
-            <!-- 2 dudas rápidas integradas limpiamente -->
-            <div class="pt-2 space-y-3">
-                <div class="cine-row rounded-2xl p-5 space-y-1.5">
-                    <div class="text-base font-bold text-gia-gold">¿Ya se instala en casas?</div>
-                    <p class="text-base text-white/85">Aún estamos en fase conceptual y validación piloto. Cuando cerremos pruebas técnicas y de laboratorio abriremos la versión residencial.</p>
-                </div>
-                <div class="cine-row rounded-2xl p-5 space-y-1.5">
-                    <div class="text-base font-bold text-gia-gold">¿Cómo va el aspecto legal?</div>
-                    <p class="text-base text-white/85">Documentando la verificación normativa aplicable (CONAGUA / acuífero costero) junto a especialistas antes de cualquier oferta comercial.</p>
-                </div>
-            </div>
+            <!-- BOTÓN COMPARTIR LIGA RÁPIDO -->
+            <button id="btn-share-link" onclick="shareSite()" class="cine-row w-full min-h-[54px] rounded-2xl px-5 py-3 text-base font-bold text-gia-gold flex items-center justify-center gap-2">
+                <span>📤 Compartir esta página con alguien</span>
+            </button>
 
-            <a href="https://wa.me/526646802560?text=Hola%20Pablo,%20vi%20Agua%20de%20G%C3%ADa%20y%20quiero%20platicar." target="_blank" rel="noopener" class="w-full min-h-[60px] rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-lg font-extrabold shadow-xl transition flex items-center justify-center">
-                📲 WhatsApp directo (+52 664 680-2560)
-            </a>
+            <!-- NOTA DISCRETA DE TRANSPARENCIA -->
+            <p class="text-xs sm:text-sm text-white/60 text-center leading-relaxed pt-1">
+                Contacto directo con Pablo Campos en Tijuana (+52 664 680-2560). Soluciones de pozo en validación técnica y documental; sistemas residenciales de ósmosis en evaluación personalizada.
+            </p>
 
         </div>
     </section>
@@ -598,7 +536,7 @@
             </div>
             <div class="grid grid-cols-1 gap-2.5">
                 <button onclick="jumpFromDrawer(() => openCinema('shorts', 0))" class="cine-row w-full p-4 rounded-2xl text-left text-base font-bold text-white flex justify-between">
-                    <span>▶ Videos cortos (3)</span><span class="text-gia-gold">→</span>
+                    <span>▶ Ver Videos (3)</span><span class="text-gia-gold">→</span>
                 </button>
                 <button onclick="jumpFromDrawer(() => openCinema('historia', 0))" class="cine-row w-full p-4 rounded-2xl text-left text-base font-bold text-white flex justify-between">
                     <span>🌊 La Historia (4 actos)</span><span class="text-gia-gold">→</span>
@@ -606,11 +544,8 @@
                 <button onclick="jumpFromDrawer(() => navigate('funciona'))" class="cine-row w-full p-4 rounded-2xl text-left text-base font-bold text-white flex justify-between">
                     <span>💧 Cómo funciona hoy</span><span class="text-gia-gold">→</span>
                 </button>
-                <button onclick="jumpFromDrawer(() => openGallery(0))" class="cine-row w-full p-4 rounded-2xl text-left text-base font-bold text-white flex justify-between">
-                    <span>🎨 Arte y Memoria (7)</span><span class="text-gia-gold">→</span>
-                </button>
-                <button onclick="jumpFromDrawer(() => navigate('colaborar'))" class="cine-row w-full p-4 rounded-2xl text-left text-base font-bold text-emerald-300 flex justify-between">
-                    <span>🤝 Colaborar y WhatsApp</span><span>→</span>
+                <button onclick="jumpFromDrawer(() => navigate('colaborar'))" class="w-full p-4 rounded-2xl text-left text-base font-extrabold text-white bg-emerald-700 hover:bg-emerald-600 flex justify-between">
+                    <span>🤝 Colaborar / Tenerlo en casa</span><span>→</span>
                 </button>
                 <button onclick="jumpFromDrawer(() => navigate('hero'))" class="cine-row w-full p-4 rounded-2xl text-left text-base font-semibold text-white/75 flex justify-between">
                     <span>🏠 Volver al inicio</span><span>→</span>
@@ -620,23 +555,23 @@
     </div>
 
     <script>
-        /* ============================================================== */
-        /* DATOS DE VIDEOS Y GALERÍA                                      */
-        /* ============================================================== */
         const playlists = {
             shorts: [
                 {
                     title: "Los Langostinos del Río Tijuana",
+                    hook: "¿Por qué los langostinos explican la situación del agua en Tijuana?",
                     src: "assets/shorts/short_01_langostinos_tijuana.mp4",
                     vertical: true
                 },
                 {
                     title: "El Ciudadano y la Solución",
+                    hook: "¿Hasta dónde llega un ciudadano común para transformar su entorno?",
                     src: "assets/shorts/short_02_ciudadano_comun.mp4",
                     vertical: true
                 },
                 {
                     title: "Quedarse a Sembrar (Extendido)",
+                    hook: "¿Cómo se construye agua propia desde el patio en Tijuana?",
                     src: "assets/shorts/short_02_ciudadano_comun_71s.mp4",
                     vertical: true
                 }
@@ -673,24 +608,11 @@
             ]
         };
 
-        const gallery = [
-            { src: "assets/img/boceto_este_sueno_comienza_futuro_tijuana.png", caption: "El Sueño del Futuro" },
-            { src: "assets/img/boceto_familias_pescando_langostinos_rio_tijuana_1940s.png", caption: "Familias pescando langostinos (1940s)" },
-            { src: "assets/img/boceto_hombre_playa_farallon_agua.png", caption: "El hilito de agua en el Farallón" },
-            { src: "assets/img/boceto_langostino_resiliencia_rio_tijuana.png", caption: "El Langostino: Símbolo de Resiliencia" },
-            { src: "assets/img/boceto_gambusino_moderno_construyendo_pozo.png", caption: "El Ingenio Gambusino" },
-            { src: "assets/img/boceto_anciano_playa_islas_coronado_atardecer.png", caption: "Playas de Tijuana y las Islas Coronado" },
-            { src: "assets/img/boceto_sembrar_la_sombra_cierre.png", caption: "Sembrar la Sombra" }
-        ];
-
-        /* ============================================================== */
-        /* ESTADO GLOBAL E HISTORIAL REAL DEL NAVEGADOR (BOTÓN ATRÁS!)    */
-        /* ============================================================== */
         let currentState = { view: 'hero', mode: null, idx: 0 };
         let dockTimer = null;
+        let hookTimer = null;
         let dockHeld = false;
         let dockVisible = false;
-        let artDockVisible = true;
         let drawerOpen = false;
 
         const cinemaVideo = document.getElementById('cinema-video');
@@ -701,7 +623,7 @@
         function pushStateObj(state) {
             const hash = state.view === 'cinema'
                 ? `#${state.mode}-${state.idx + 1}`
-                : (state.view === 'arte' ? `#arte-${state.idx + 1}` : `#${state.view}`);
+                : `#${state.view}`;
             window.history.pushState(state, '', hash);
         }
 
@@ -713,12 +635,6 @@
 
         function openCinema(mode, idx = 0, push = true) {
             const next = { view: 'cinema', mode, idx };
-            if (push) pushStateObj(next);
-            applyState(next);
-        }
-
-        function openGallery(idx = 0, push = true) {
-            const next = { view: 'arte', mode: null, idx };
             if (push) pushStateObj(next);
             applyState(next);
         }
@@ -736,9 +652,7 @@
         }
 
         window.addEventListener('popstate', (event) => {
-            if (drawerOpen) {
-                toggleDrawer(false);
-            }
+            if (drawerOpen) toggleDrawer(false, false);
             const st = event.state || { view: 'hero', mode: null, idx: 0 };
             applyState(st);
         });
@@ -747,15 +661,14 @@
             currentState = st;
             toggleDrawer(false, false);
 
-            // Ocultar todas las vistas
             document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
             const el = document.getElementById('view-' + st.view);
             if (el) el.classList.add('active');
 
-            // Control del fondo ambiental vs cine/arte
-            if (st.view === 'cinema' || st.view === 'arte') {
+            if (st.view === 'cinema') {
                 ambientVideo.pause();
                 ambientBg.classList.add('hidden');
+                loadCinemaItem(st.mode, st.idx);
             } else {
                 cinemaVideo.pause();
                 ambientBg.classList.remove('hidden');
@@ -767,23 +680,13 @@
                 }
             }
 
-            if (st.view === 'cinema') {
-                loadCinemaItem(st.mode, st.idx);
-            } else if (st.view === 'arte') {
-                loadArtItem(st.idx);
-            }
-
             window.scrollTo(0, 0);
         }
 
-        /* ============================================================== */
-        /* MODO CINE FULL-SCREEN (SIN MARCOS + BARRA AL TOCAR / MOUSE)    */
-        /* ============================================================== */
         function loadCinemaItem(mode, idx) {
             const list = playlists[mode] || playlists.shorts;
             const item = list[idx] || list[0];
 
-            // Ajuste inteligente de aspecto: vertical llena celular edge-to-edge y en PC no corta subtítulos
             if (item.vertical) {
                 cinemaVideo.className = "fixed inset-0 w-full h-full bg-black object-cover md:object-contain";
             } else {
@@ -798,16 +701,26 @@
             document.getElementById('cinema-progress').style.width = '0%';
 
             const storyOverlay = document.getElementById('cinema-story-overlay');
+            const hookEl = document.getElementById('cinema-hook');
+            clearTimeout(hookTimer);
+
             if (mode === 'historia') {
                 storyOverlay.classList.remove('hidden');
+                hookEl.style.opacity = '0';
                 document.getElementById('story-eyebrow').textContent = item.eyebrow;
                 document.getElementById('story-title').textContent = item.title;
                 document.getElementById('story-desc').textContent = item.desc;
             } else {
                 storyOverlay.classList.add('hidden');
+                if (item.hook) {
+                    document.getElementById('cinema-hook-text').textContent = item.hook;
+                    hookEl.style.opacity = '1';
+                    hookTimer = setTimeout(() => {
+                        if (!dockVisible) hookEl.style.opacity = '0';
+                    }, 4200);
+                }
             }
 
-            // Intentar arrancar con audio desde el clic del usuario; si el navegador bloquea, pedir 1 solo toque
             const tapSound = document.getElementById('cinema-tap-sound');
             tapSound.classList.add('hidden');
             cinemaVideo.muted = false;
@@ -816,15 +729,11 @@
             if (playPromise !== undefined) {
                 playPromise.then(() => {
                     updateSoundBtn();
-                    updatePlayBtn();
-                    // Arranca en cine puro (barra oculta) y muestra pista sutil de 2.5s
                     setDockVisible(false);
-                    flashHint();
                 }).catch(() => {
                     cinemaVideo.muted = true;
                     cinemaVideo.play().catch(() => {});
                     updateSoundBtn();
-                    updatePlayBtn();
                     setDockVisible(false);
                     tapSound.classList.remove('hidden');
                 });
@@ -837,26 +746,20 @@
             cinemaVideo.play().catch(() => {});
             document.getElementById('cinema-tap-sound').classList.add('hidden');
             updateSoundBtn();
-            updatePlayBtn();
             setDockVisible(false);
-            flashHint();
-        }
-
-        function flashHint() {
-            const hint = document.getElementById('cinema-hint');
-            hint.style.opacity = '1';
-            setTimeout(() => { hint.style.opacity = '0'; }, 2400);
         }
 
         function setDockVisible(show) {
             dockVisible = show;
             const dock = document.getElementById('cinema-dock');
             const top = document.getElementById('cinema-top');
+            const hookEl = document.getElementById('cinema-hook');
             clearTimeout(dockTimer);
 
             if (show) {
                 dock.classList.remove('dock-hidden');
                 top.classList.remove('dock-hidden');
+                if (currentState.mode === 'shorts') hookEl.style.opacity = '1';
                 if (!dockHeld) {
                     dockTimer = setTimeout(() => {
                         if (!dockHeld && !drawerOpen) setDockVisible(false);
@@ -865,6 +768,7 @@
             } else {
                 dock.classList.add('dock-hidden');
                 top.classList.add('dock-hidden');
+                if (currentState.mode === 'shorts') hookEl.style.opacity = '0';
             }
         }
 
@@ -880,16 +784,13 @@
         }
 
         function onCinemaTap() {
-            // Si aún estaba muteado, el primer clic activa el audio
             if (cinemaVideo.muted) {
                 activateCinemaSound();
                 return;
             }
-            // Si ya tiene audio, tocar la pantalla alterna la barra inferior
             setDockVisible(!dockVisible);
         }
 
-        // En PC (mouse real): mover el cursor sobre el video revela la barra inferior automáticamente
         let lastMoveReveal = 0;
         document.getElementById('view-cinema').addEventListener('pointermove', (e) => {
             if (currentState.view !== 'cinema' || e.pointerType !== 'mouse') return;
@@ -900,7 +801,6 @@
             }
         });
 
-        // Gestos táctiles (swipe horizontal o vertical en cine para pasar al siguiente video)
         let touchStartX = 0, touchStartY = 0;
         document.getElementById('cinema-stage').addEventListener('touchstart', (e) => {
             touchStartX = e.changedTouches[0].screenX;
@@ -940,19 +840,8 @@
             setDockVisible(true);
         }
 
-        function toggleCinemaPlay() {
-            if (cinemaVideo.paused) cinemaVideo.play().catch(() => {});
-            else cinemaVideo.pause();
-            updatePlayBtn();
-            setDockVisible(true);
-        }
-
         function updateSoundBtn() {
             document.getElementById('cinema-sound-btn').textContent = cinemaVideo.muted ? '🔇 Silencio' : '🔊 Audio';
-        }
-
-        function updatePlayBtn() {
-            document.getElementById('cinema-play-btn').textContent = cinemaVideo.paused ? '▶ Play' : '⏸ Pausa';
         }
 
         function seekCinema(e) {
@@ -968,45 +857,6 @@
             }
         });
 
-        /* ============================================================== */
-        /* GALERÍA DE ARTE A PANTALLA COMPLETA                            */
-        /* ============================================================== */
-        function loadArtItem(idx) {
-            const item = gallery[idx] || gallery[0];
-            document.getElementById('art-image').src = item.src;
-            document.getElementById('art-caption').textContent = item.caption;
-            document.getElementById('art-counter').textContent = `${idx + 1} / ${gallery.length}`;
-            artDockVisible = true;
-            document.getElementById('art-dock').classList.remove('dock-hidden');
-            document.getElementById('art-top').classList.remove('dock-hidden');
-        }
-
-        function stepArt(delta) {
-            const nextIdx = (currentState.idx + delta + gallery.length) % gallery.length;
-            currentState.idx = nextIdx;
-            window.history.replaceState(currentState, '', `#arte-${nextIdx + 1}`);
-            loadArtItem(nextIdx);
-        }
-
-        function toggleArtDock() {
-            artDockVisible = !artDockVisible;
-            document.getElementById('art-dock').classList.toggle('dock-hidden', !artDockVisible);
-            document.getElementById('art-top').classList.toggle('dock-hidden', !artDockVisible);
-        }
-
-        // Swipe horizontal en galería de arte
-        let artTouchX = 0;
-        document.getElementById('view-arte').addEventListener('touchstart', (e) => {
-            artTouchX = e.changedTouches[0].screenX;
-        }, { passive: true });
-        document.getElementById('view-arte').addEventListener('touchend', (e) => {
-            const dx = e.changedTouches[0].screenX - artTouchX;
-            if (Math.abs(dx) > 55) stepArt(dx < 0 ? 1 : -1);
-        }, { passive: true });
-
-        /* ============================================================== */
-        /* HERO AUDIO, MENÚ CAJÓN Y WHATSAPP                              */
-        /* ============================================================== */
         function toggleHeroAudio(btn) {
             ambientVideo.muted = !ambientVideo.muted;
             ambientVideo.play().catch(() => {});
@@ -1023,7 +873,6 @@
                 d.classList.add('hidden');
                 if (resumeVideo && currentState.view === 'cinema' && cinemaVideo.paused) {
                     cinemaVideo.play().catch(() => {});
-                    updatePlayBtn();
                 }
             }
         }
@@ -1033,12 +882,28 @@
             fn();
         }
 
-        function openWA(frente) {
-            const msg = `Hola Pablo, vi la página conceptual de Agua de Gía y me gustaría platicar sobre: ${frente}.`;
-            window.open(`https://wa.me/526646802560?text=${encodeURIComponent(msg)}`, '_blank');
+        function openWA(mensaje) {
+            const full = `Hola Pablo, acabo de ver Agua de Gía.\n\n${mensaje}`;
+            window.open(`https://wa.me/526646802560?text=${encodeURIComponent(full)}`, '_blank');
         }
 
-        // Inicializar estado raíz en el historial para que el botón Atrás nunca saque por error
+        function shareSite() {
+            const url = 'https://quecrap.github.io/agua-de-gia/';
+            const btn = document.getElementById('btn-share-link');
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Agua de Gía · Nacida en Tijuana',
+                    text: 'Conoce este proyecto de agua en Tijuana:',
+                    url: url
+                }).catch(() => {});
+            } else if (navigator.clipboard) {
+                navigator.clipboard.writeText(url).then(() => {
+                    btn.textContent = '✅ Enlace copiado para compartir';
+                    setTimeout(() => { btn.textContent = '📤 Compartir esta página con alguien'; }, 2500);
+                });
+            }
+        }
+
         window.history.replaceState({ view: 'hero', mode: null, idx: 0 }, '', '#inicio');
     </script>
 </body>
