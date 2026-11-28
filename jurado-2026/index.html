@@ -151,6 +151,106 @@
       margin-bottom: 18px;
     }
     @media (max-width: 700px) { .compare { grid-template-columns: 1fr; } }
+
+    /* RENDER INTERACTIVO: LA CAPSULA DEL TIEMPO */
+    .capsula-wrap {
+      background: linear-gradient(160deg, #091B28 0%, #0C2536 55%, #0B2A24 100%);
+      border: 1.5px solid rgba(226,192,136,0.40);
+      border-radius: 18px;
+      padding: 22px;
+      margin-top: 8px;
+      scroll-margin-top: 20px;
+    }
+    .capsula-grid {
+      display: grid;
+      grid-template-columns: minmax(290px, 1.08fr) 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 820px) { .capsula-grid { grid-template-columns: 1fr; } }
+    .cap-stage {
+      background: #040E16;
+      border: 1px solid rgba(226,192,136,0.22);
+      border-radius: 14px;
+      padding: 12px;
+      position: relative;
+    }
+    .cap-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: rgba(14,35,51,0.92);
+      border: 1px solid rgba(47,176,121,0.35);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+    .cap-hud-status { color: #79E5B5; font-weight: 700; font-family: ui-monospace, Consolas, monospace; }
+    .cap-btn {
+      background: linear-gradient(135deg, #1B5E43, #0E3A52);
+      color: #FFFFFF;
+      border: 1px solid rgba(226,192,136,0.65);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .cap-btn:hover { filter: brightness(1.15); }
+    .cap-btn:active { transform: scale(0.97); }
+    .cap-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .cap-tab {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .cap-tab:hover { border-color: rgba(226,192,136,0.5); color: #FFFFFF; }
+    .cap-tab.active {
+      background: rgba(226,192,136,0.15);
+      border-color: var(--gold);
+      color: #FFFFFF;
+    }
+    .cap-panel { display: none; }
+    .cap-panel.active { display: block; animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .cap-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0 12px;
+    }
+    .cap-metric {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .cap-metric .v { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 700; color: var(--gold); line-height: 1.05; }
+    .cap-metric .l { font-size: 10.5px; color: var(--muted); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .ion-flow { stroke-dasharray: 6 10; animation: flowUp 1.8s linear infinite; }
+    @keyframes flowUp { from { stroke-dashoffset: 32; } to { stroke-dashoffset: 0; } }
+    .wave-pulse { opacity: 0; transform-origin: 210px 58px; }
+    .wave-pulse.tx { animation: txPulse 1.3s ease-out 2; }
+    @keyframes txPulse { 0% { opacity: 0.95; transform: scale(0.7); } 100% { opacity: 0; transform: scale(1.8); } }
+    .water-shimmer { animation: waterBob 3.4s ease-in-out infinite; }
+    @keyframes waterBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(2.5px); } }
     footer {
       margin-top: 36px;
       padding-top: 18px;
@@ -179,6 +279,7 @@
       <a class="chip" href="#electrofloculacion">▶ 5. Electrofloculación en Lote</a>
       <a class="chip" href="#bioensayo">▶ 6. Bioensayo Langostinos</a>
       <a class="chip" href="#cad3d">📐 Plano 3D CAD y Fotos</a>
+      <a class="chip" href="#capsula" style="border-color:var(--gold);color:var(--gold);">⏳ 7. La Cápsula del Tiempo (Render)</a>
     </div>
   </header>
 
@@ -297,10 +398,251 @@
     </div>
   </div>
 
+  <!-- 5. RENDER INTERACTIVO: LA CAPSULA DEL TIEMPO -->
+  <div id="capsula" class="section-title">Visión de Instrumentación · Render Interactivo: La Cápsula del Tiempo</div>
+  <div class="capsula-wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+      <div>
+        <span class="tag" style="background:rgba(226,192,136,0.18);color:var(--gold);margin-bottom:4px;">Diseño Conceptual en Desarrollo · Fase de Instrumentación (8 Nodos)</span>
+        <h2 style="margin:0;">La Cápsula del Tiempo · Nodo Centinela Subterráneo</h2>
+      </div>
+      <div style="font-size:12px;color:var(--muted);max-width:340px;text-align:right;">
+        Haz clic en las pestañas o presiona <strong>Simular Pulso</strong> para explorar cómo mide, cómo se alimenta del propio suelo y por qué dura de 5 a 10 años.
+      </div>
+    </div>
+
+    <div class="capsula-grid">
+      <!-- DIAGRAMA INTERACTIVO ANIMADO SVG -->
+      <div class="cap-stage">
+        <svg viewBox="0 0 420 430" width="100%" style="display:block;border-radius:10px;" aria-label="Render conceptual interactivo de La Cápsula del Tiempo">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0C2438"/>
+              <stop offset="100%" stop-color="#143A52"/>
+            </linearGradient>
+            <linearGradient id="soilTop" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3E3228"/>
+              <stop offset="100%" stop-color="#2D231B"/>
+            </linearGradient>
+            <linearGradient id="soilMid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2D231B"/>
+              <stop offset="100%" stop-color="#1E1A16"/>
+            </linearGradient>
+            <linearGradient id="aquiferGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0E4B68" stop-opacity="0.88"/>
+              <stop offset="100%" stop-color="#07283A" stop-opacity="0.98"/>
+            </linearGradient>
+            <linearGradient id="capsuleMetal" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#6A8596"/>
+              <stop offset="45%" stop-color="#D7E6EE"/>
+              <stop offset="100%" stop-color="#587182"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Cielo y superficie -->
+          <rect x="0" y="0" width="420" height="82" fill="url(#skyGrad)"/>
+          <!-- Ondas de telemetría (se animan al simular pulso) -->
+          <g id="svg-waves">
+            <path class="wave-pulse" d="M 185 52 Q 210 28 235 52" fill="none" stroke="#79E5B5" stroke-width="2.5" stroke-linecap="round"/>
+            <path class="wave-pulse" d="M 172 44 Q 210 10 248 44" fill="none" stroke="#E2C088" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <text x="14" y="22" fill="#E2C088" font-size="9.5" font-weight="800" letter-spacing="1.2">TELEMETRÍA ABIERTA (1–4 PULSOS/DÍA)</text>
+          <text x="14" y="36" fill="#B6C7D4" font-size="8.5">CICESE · Protección Civil · CONAGUA · Comunidad</text>
+
+          <!-- Estrato 1: Relleno (0 a -2.5m) -->
+          <rect x="0" y="82" width="420" height="96" fill="url(#soilTop)"/>
+          <line x1="0" y1="82" x2="420" y2="82" stroke="#4F8A5B" stroke-width="4"/>
+          <text x="12" y="99" fill="#D5C8B8" font-size="8.5" font-weight="700">0.0 m · Cabezal / Ras de suelo</text>
+
+          <!-- Estrato 2: Limo-arcilloso (-2.5m a -5.8m) -->
+          <rect x="0" y="178" width="420" height="104" fill="url(#soilMid)"/>
+          <line x1="0" y1="178" x2="420" y2="178" stroke="#574739" stroke-dasharray="4 4" stroke-width="1"/>
+          <text x="12" y="194" fill="#A99C8E" font-size="8.5">−2.5 m · Suelo húmedo salobre (electrolito natural)</text>
+
+          <!-- Estrato 3: Acuífero somero (-5.8m a -7.15m) -->
+          <rect x="0" y="282" width="420" height="148" fill="url(#aquiferGrad)"/>
+          <path class="water-shimmer" d="M 0 282 Q 35 277 70 282 T 140 282 T 210 282 T 280 282 T 350 282 T 420 282" fill="none" stroke="#62D0F5" stroke-width="2.5"/>
+          <text x="12" y="300" fill="#8CE2FF" font-size="8.5" font-weight="700">−5.8 a −6.1 m · Nivel estático freático</text>
+          <text x="12" y="416" fill="#8CE2FF" font-size="8.5">−7.15 m · Fondo de ademe ranurado (Pozo Piloto 01)</text>
+
+          <!-- BATERIA DE TIERRA GALVANICA (Electrodos enterrados a izquierda y derecha) -->
+          <g id="svg-earth-battery">
+            <!-- Electrodo Cobre (+) izquierda -->
+            <rect x="74" y="156" width="12" height="92" rx="4" fill="#C87544" stroke="#F5B890" stroke-width="1.2"/>
+            <text x="48" y="264" fill="#F5B890" font-size="8.5" font-weight="800">Cátodo Cu (+)</text>
+            <!-- Electrodo Zinc/Mg (-) derecha -->
+            <rect x="334" y="156" width="12" height="92" rx="4" fill="#7D98A8" stroke="#D3E4EE" stroke-width="1.2"/>
+            <text x="308" y="264" fill="#D3E4EE" font-size="8.5" font-weight="800">Ánodo Zn/Mg (−)</text>
+            <!-- Cables con flujo animado de micro-corriente hacia la Cápsula -->
+            <path d="M 80 156 L 80 128 L 184 128" fill="none" stroke="#E2C088" stroke-width="2" opacity="0.45"/>
+            <path class="ion-flow" d="M 80 156 L 80 128 L 184 128" fill="none" stroke="#FFD788" stroke-width="2.4"/>
+            <path d="M 340 156 L 340 128 L 236 128" fill="none" stroke="#79E5B5" stroke-width="2" opacity="0.45"/>
+            <path class="ion-flow" d="M 340 156 L 340 128 L 236 128" fill="none" stroke="#79E5B5" stroke-width="2.4"/>
+            <text x="275" y="119" fill="#79E5B5" font-size="8.5" font-weight="800">Batería de Tierra</text>
+            <text x="275" y="130" fill="#B6C7D4" font-size="7.5">Micro-vatios continuos</text>
+          </g>
+
+          <!-- ADEME PVC DEL POZO (centro) -->
+          <rect x="180" y="68" width="60" height="338" rx="4" fill="#0A1B27" stroke="#A7BAC6" stroke-width="2.5"/>
+          <!-- Ranuras del ademe en el acuífero -->
+          <g stroke="#62D0F5" stroke-width="2" opacity="0.7">
+            <line x1="181" y1="315" x2="188" y2="315"/><line x1="232" y1="315" x2="239" y2="315"/>
+            <line x1="181" y1="332" x2="188" y2="332"/><line x1="232" y1="332" x2="239" y2="332"/>
+            <line x1="181" y1="349" x2="188" y2="349"/><line x1="232" y1="349" x2="239" y2="349"/>
+            <line x1="181" y1="366" x2="188" y2="366"/><line x1="232" y1="366" x2="239" y2="366"/>
+            <line x1="181" y1="383" x2="188" y2="383"/><line x1="232" y1="383" x2="239" y2="383"/>
+          </g>
+          <!-- Tapón superior protector -->
+          <rect x="172" y="64" width="76" height="14" rx="5" fill="#2A3A46" stroke="#E2C088" stroke-width="1.5"/>
+          <!-- Antena discreta bajo tapa -->
+          <line x1="210" y1="64" x2="210" y2="48" stroke="#79E5B5" stroke-width="2.5"/>
+          <circle id="svg-led" cx="210" cy="46" r="4.5" fill="#2FB079"/>
+
+          <!-- LA CAPSULA DEL TIEMPO (Cilindro hermético IP68 dentro del ademe) -->
+          <g id="svg-capsule">
+            <rect x="188" y="96" width="44" height="114" rx="14" fill="url(#capsuleMetal)" stroke="#FFFFFF" stroke-width="1.5"/>
+            <!-- Bloque 1: Radio / MCU Deep Sleep -->
+            <rect x="194" y="106" width="32" height="26" rx="4" fill="#0B2233" stroke="#79E5B5" stroke-width="1"/>
+            <text x="210" y="117" text-anchor="middle" fill="#79E5B5" font-size="6.8" font-weight="800">MCU</text>
+            <text x="210" y="126" text-anchor="middle" fill="#FFFFFF" font-size="6.2">10 µA</text>
+            <!-- Bloque 2: Harvester + Supercap -->
+            <rect x="194" y="138" width="32" height="28" rx="4" fill="#1F2E1E" stroke="#E2C088" stroke-width="1"/>
+            <text x="210" y="150" text-anchor="middle" fill="#E2C088" font-size="6.5" font-weight="800">HARVEST</text>
+            <text x="210" y="160" text-anchor="middle" fill="#FFFFFF" font-size="6.0">SuperCap</text>
+            <!-- Bloque 3: Memoria / Sello epóxico -->
+            <rect x="194" y="172" width="32" height="26" rx="4" fill="#162838" stroke="#62D0F5" stroke-width="1"/>
+            <text x="210" y="183" text-anchor="middle" fill="#62D0F5" font-size="6.5" font-weight="800">LOG IP68</text>
+            <text x="210" y="193" text-anchor="middle" fill="#FFFFFF" font-size="6.0">5–10 años</text>
+          </g>
+
+          <!-- Cable de sondas hacia el nivel freático -->
+          <line x1="210" y1="210" x2="210" y2="338" stroke="#D7E6EE" stroke-width="2.5"/>
+          <!-- Sonda sumergida (Nivel + EC/ppm + Temp) -->
+          <rect x="198" y="334" width="24" height="38" rx="7" fill="#0E3A52" stroke="#62D0F5" stroke-width="1.8"/>
+          <circle cx="210" cy="347" r="3" fill="#62D0F5"/>
+          <circle cx="210" cy="359" r="3" fill="#79E5B5"/>
+          <text x="252" y="346" fill="#FFFFFF" font-size="8.5" font-weight="800">Sonda Sumergida</text>
+          <text x="252" y="358" fill="#8CE2FF" font-size="7.8">• Nivel freático (m)</text>
+          <text x="252" y="369" fill="#8CE2FF" font-size="7.8">• Conductividad / ppm</text>
+          <text x="252" y="380" fill="#8CE2FF" font-size="7.8">• Temperatura (°C)</text>
+        </svg>
+
+        <div class="cap-hud">
+          <div id="cap-status" class="cap-hud-status">● MODO: DEEP SLEEP · 10 µA (99.8 % en reposo)</div>
+          <button type="button" class="cap-btn" onclick="simularPulsoCapsula()">▶ Simular Pulso de Medición</button>
+        </div>
+      </div>
+
+      <!-- PANEL INTERACTIVO DE 4 EJES -->
+      <div>
+        <div class="cap-tabs">
+          <button type="button" class="cap-tab active" onclick="showCapTab(0, this)">1. ¿Qué hace?</button>
+          <button type="button" class="cap-tab" onclick="showCapTab(1, this)">2. ¿Cómo es?</button>
+          <button type="button" class="cap-tab" onclick="showCapTab(2, this)">3. ¿Cómo obtiene energía?</button>
+          <button type="button" class="cap-tab" onclick="showCapTab(3, this)">4. Tiempo de vida (5–10 años)</button>
+        </div>
+
+        <div id="cap-tab-0" class="cap-panel active">
+          <h3 style="color:var(--gold);margin-bottom:6px;">Guarda el pulso vivo del acuífero durante años</h3>
+          <p style="font-size:14px;color:#E2EEF5;margin-bottom:10px;">Instalada <strong>exclusivamente en los 8 nodos comunitarios y sitios con perforación</strong> (no en purificadores domésticos de red municipal), la Cápsula del Tiempo registra automáticamente la salud del agua subterránea sin depender de visitas diarias.</p>
+          <ul style="color:var(--muted);font-size:13.5px;padding-left:18px;margin:0;">
+            <li><strong>Piezometría continua:</strong> detecta si el manto se recarga con lluvias invernales o si existe riesgo de saturación en laderas.</li>
+            <li><strong>Calidad base (ppm y temperatura):</strong> verifica estabilidad frente a mareas y cambios estacionales.</li>
+            <li><strong>Ciencia abierta (Art. 24 LGA 2025):</strong> centraliza datos comunitarios que costarían millones a instituciones públicas o privadas.</li>
+          </ul>
+        </div>
+
+        <div id="cap-tab-1" class="cap-panel">
+          <h3 style="color:var(--gold);margin-bottom:6px;">Arquitectura hermética IP68 dentro del ademe</h3>
+          <p style="font-size:14px;color:#E2EEF5;margin-bottom:10px;">Diseñada para desaparecer visualmente a ras de suelo —resistiendo vandalismo, humedad costera y salinidad— con hardware abierto y piezas estándar reparables.</p>
+          <ul style="color:var(--muted);font-size:13.5px;padding-left:18px;margin:0;">
+            <li><strong>Carcasa sellada IP68:</strong> cilindro compacto alojado dentro del tubo de ademe (2" a 4") con electrónica protegida en resina/gel dieléctrico.</li>
+            <li><strong>Sondas anticorrosión:</strong> sensores sumergidos a −6 / −7.15 m calibrados para trabajar en agua salobre (~3,000 ppm).</li>
+            <li><strong>Memoria local + radio de bajo consumo:</strong> guarda histórico interno en caso de corte de señal y transmite paquetes ligeros (LoRa / celular).</li>
+          </ul>
+        </div>
+
+        <div id="cap-tab-2" class="cap-panel">
+          <h3 style="color:var(--gold);margin-bottom:6px;">Batería de Tierra Galvánica: «donde está el veneno está el antídoto»</h3>
+          <p style="font-size:14px;color:#E2EEF5;margin-bottom:10px;">En lugar de depender de pilas desechables contaminantes o paneles grandes visibles, la cápsula aprovecha la <strong>conductividad salobre del propio suelo costero</strong> como electrolito natural.</p>
+          <ul style="color:var(--muted);font-size:13.5px;padding-left:18px;margin:0;">
+            <li><strong>Celda galvánica telúrica:</strong> dos electrodos de potencial distinto enterrados en suelo húmedo generan una corriente continua de micro-vatios las 24 horas.</li>
+            <li><strong>Circuito <em>energy-harvesting</em> + Supercapacitor:</strong> acumula esa energía constante durante horas para liberar el breve pico de potencia al medir y transmitir.</li>
+            <li><strong>Híbrido opcional:</strong> en sitios de suelo muy seco o alta frecuencia de envío, admite respaldo con celda LiFePO₄ o micro-celda solar discreta.</li>
+          </ul>
+        </div>
+
+        <div id="cap-tab-3" class="cap-panel">
+          <h3 style="color:var(--gold);margin-bottom:6px;">Proyección operativa: 5 a 10 años de memoria subterránea</h3>
+          <p style="font-size:14px;color:#E2EEF5;margin-bottom:10px;">Su longevidad no viene de una batería gigante, sino de una disciplina energética extrema inspirada en sensores geofísicos de larga duración:</p>
+          <ul style="color:var(--muted);font-size:13.5px;padding-left:18px;margin:0;">
+            <li><strong>99.8 % en <em>Deep Sleep</em> (~10 µA):</strong> despierta solo segundos al día para tomar lectura y emitir el paquete de telemetría.</li>
+            <li><strong>Almacenamiento de larga vida:</strong> supercapacitores (cientos de miles de ciclos de carga sin degradarse como el litio común).</li>
+            <li><strong>Mantenimiento mínimo:</strong> electrodos galvánicos de sacrificio económicos y reemplazables desde superficie, logrando <strong>5 a 10 años de servicio continuo</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="cap-metrics">
+          <div class="cap-metric">
+            <div class="v">5–10 años</div>
+            <div class="l">Vida útil proyectada</div>
+          </div>
+          <div class="cap-metric">
+            <div class="v">99.8 %</div>
+            <div class="l">Tiempo en Deep Sleep</div>
+          </div>
+          <div class="cap-metric">
+            <div class="v">0 pilas</div>
+            <div class="l">Batería de Tierra + Cap</div>
+          </div>
+        </div>
+
+        <div style="background:rgba(6,18,27,0.65);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--muted);">
+          <strong style="color:#FFFFFF;">Nota de transparencia científica:</strong> Este módulo representa el <strong>diseño conceptual de instrumentación autónoma</strong> que se validará en laboratorio y campo durante el despliegue de los 8 nodos piloto comunitarios (Hitos T2–T4). Las mediciones actuales del Pozo 01 fueron tomadas directamente en campo con instrumentación manual calibrada.
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer>
     <div><strong>Agua de Gía · Grupo Ecologista de Tijuana A.C.</strong> · Folio #0000000030 · Pablo Campos Moreno &amp; Dra. Ana Violeta Trevizo (UNAM)</div>
     <div><a href="https://quecrap.github.io/agua-de-gia/">← Ir al sitio conceptual público de Agua de Gía</a></div>
   </footer>
 </div>
+<script>
+  function showCapTab(idx, btn) {
+    document.querySelectorAll('.cap-tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.cap-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const panel = document.getElementById('cap-tab-' + idx);
+    if (panel) panel.classList.add('active');
+  }
+  let pulsoActivo = false;
+  function simularPulsoCapsula() {
+    if (pulsoActivo) return;
+    pulsoActivo = true;
+    const st = document.getElementById('cap-status');
+    const led = document.getElementById('svg-led');
+    const waves = document.querySelectorAll('.wave-pulse');
+    st.textContent = '◉ DESPERTANDO MCU · LEYENDO SONDAS (−6.0 m)...';
+    st.style.color = '#E2C088';
+    led.setAttribute('fill', '#E2C088');
+    setTimeout(() => {
+      st.textContent = '📡 TX: −6.02 m · 3,000 ppm · pH 7.2 · 19.4 °C';
+      st.style.color = '#62D0F5';
+      led.setAttribute('fill', '#62D0F5');
+      waves.forEach(w => { w.classList.remove('tx'); void w.offsetWidth; w.classList.add('tx'); });
+    }, 950);
+    setTimeout(() => {
+      st.textContent = '✓ DATO REGISTRADO · VOLVIENDO A DEEP SLEEP (10 µA)';
+      st.style.color = '#79E5B5';
+      led.setAttribute('fill', '#2FB079');
+    }, 2800);
+    setTimeout(() => {
+      st.textContent = '● MODO: DEEP SLEEP · 10 µA (99.8 % en reposo)';
+      pulsoActivo = false;
+    }, 4400);
+  }
+</script>
 </body>
 </html>

@@ -130,13 +130,12 @@
 <body class="font-sans antialiased select-none">
 
     <!-- ================================================================= -->
-    <!-- VIDEO AMBIENTAL + VOZ REAL DE PABLO PARA EL HERO                  -->
+    <!-- VIDEO AMBIENTAL (SOLO SONIDO DE GOTAS DE AGUA EN PORTADA)         -->
     <!-- ================================================================= -->
     <div id="ambient-bg" class="fixed inset-0 z-0 overflow-hidden bg-black">
         <video id="ambient-video" src="assets/portada.mp4" poster="assets/vitrolero_gia_playas.jpg" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
         <div id="ambient-scrim" class="absolute inset-0 bg-gradient-to-t from-[#040D14]/88 via-transparent to-[#040D14]/50 transition-all duration-500"></div>
     </div>
-    <audio id="hero-voice" src="assets/hero_voz_pablo.mp3" preload="auto"></audio>
 
     <!-- ================================================================= -->
     <!-- VISTA 0 · HERO MINIMALISTA PURO (CENTRO 100% LIBRE PARA EL VIDEO) -->
@@ -347,10 +346,10 @@
                 <div class="cine-row rounded-2xl p-6 space-y-2">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-extrabold uppercase tracking-wider text-gia-gold">2. Limpieza Real</span>
-                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200">En diseño</span>
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">Prototipo funcionando</span>
                     </div>
                     <p class="text-lg text-white leading-relaxed txt-crisp-soft">
-                        El agua costera trae sal y minerales. Diseñamos un tren compacto de <strong>filtración fina y ósmosis inversa con mezcla controlada</strong>.
+                        El agua costera trae sal y minerales. Operamos un tren modular de <strong>electrofloculación en lote, filtración fina, ósmosis inversa con mezcla controlada (blending) y luz ultravioleta (UV)</strong>.
                     </p>
                 </div>
 
@@ -402,21 +401,21 @@
             </div>
 
             <div class="cine-row rounded-2xl p-6 space-y-4 text-base sm:text-lg leading-relaxed">
-                <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Verificado en Pozo 01</div>
+                <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Verificado y documentado en Pozo 01</div>
                 <ul class="space-y-2 text-white">
-                    <li>• <strong>Nivel estático:</strong> 6.10 m / Profundidad: 7.15 m</li>
-                    <li>• <strong>Aforo continuo:</strong> ~23 L/h (0.38 L/min) sin abatimiento</li>
-                    <li>• <strong>Salinidad base:</strong> ~2,700–3,221 ppm TDS (estable en pleamar)</li>
-                    <li>• <strong>Respaldo:</strong> USGS (Anders et al., 2013) y CICESE (Cabrera Sillas, 2023)</li>
+                    <li>• <strong>Nivel estático:</strong> 5.8–6.1 m / Profundidad: 7.0–7.15 m</li>
+                    <li>• <strong>Extracción lenta y aforo:</strong> bomba sumergible compacta, aforo cronometrado de 20 L (~23 L/h continuos sin abatimiento)</li>
+                    <li>• <strong>Partes por millón base y pH:</strong> ~2,700–3,221 ppm (sin alteración notoria en pleamar) · pH 7.2 medido en campo</li>
+                    <li>• <strong>Respaldo científico:</strong> USGS (Anders et al., 2013) y CICESE (Cabrera Sillas, 2023)</li>
                 </ul>
             </div>
 
             <div class="cine-row rounded-2xl p-6 space-y-4 text-base sm:text-lg leading-relaxed">
-                <div class="text-xs font-extrabold uppercase tracking-wider text-amber-200">En diseño y validación</div>
+                <div class="text-xs font-extrabold uppercase tracking-wider text-amber-200">Prototipo funcionando · En cierre documental</div>
                 <ul class="space-y-2 text-white/90">
-                    <li>• <strong>Pretratamiento:</strong> aireación, sedimentación, 5 µm y carbón CTO (pruebas de hierro en curso)</li>
-                    <li>• <strong>Membrana y UV:</strong> RO salobre + Bypass Blending calibrado (~566 ppm, evitando remineralización y maximizando aprovechamiento) + desinfección con luz ultravioleta (UV) bajo NOM-127 (verificación EMA en Hito 1)</li>
-                    <li>• <strong>Pendiente cerrar:</strong> laboratorio certificado, auditoría eléctrica en frío DC y cierre documental legal</li>
+                    <li>• <strong>Pretratamiento:</strong> electrofloculación y pre-clarificación en lote (tótems 1,000 L), 5 µm y carbón CTO en pruebas activas</li>
+                    <li>• <strong>Membrana y UV:</strong> RO salobre + Bypass Blending calibrado (~566 ppm, evitando remineralización y maximizando aprovechamiento) + desinfección con luz ultravioleta (UV) bajo NOM-127</li>
+                    <li>• <strong>Siguiente hito de cierre:</strong> dictamen en laboratorio acreditado EMA (NOM-127-SSA1-2021), auditoría eléctrica DC y registro CONAGUA/RPNA</li>
                 </ul>
             </div>
 
@@ -570,7 +569,6 @@
 
         const cinemaVideo = document.getElementById('cinema-video');
         const ambientVideo = document.getElementById('ambient-video');
-        const heroVoice = document.getElementById('hero-voice');
         const ambientBg = document.getElementById('ambient-bg');
         const ambientScrim = document.getElementById('ambient-scrim');
 
@@ -615,8 +613,6 @@
 
         function stopHeroAudio() {
             heroAudioOn = false;
-            heroVoice.pause();
-            heroVoice.currentTime = 0;
             ambientVideo.muted = true;
             const btn = document.getElementById('btn-hero-audio');
             if (btn) btn.textContent = '🔊 Audio';
@@ -624,27 +620,16 @@
 
         function toggleHeroAudio() {
             const btn = document.getElementById('btn-hero-audio');
-            if (!heroAudioOn || heroVoice.ended) {
+            if (!heroAudioOn) {
                 heroAudioOn = true;
-                ambientVideo.volume = 0.22;
+                ambientVideo.volume = 0.85;
                 ambientVideo.muted = false;
                 ambientVideo.play().catch(() => {});
-                heroVoice.currentTime = 0;
-                heroVoice.volume = 1.0;
-                heroVoice.play().catch(() => {});
-                btn.textContent = '🔊 Escuchando…';
+                if (btn) btn.textContent = '🔊 Gotas activas';
             } else {
                 stopHeroAudio();
             }
         }
-
-        heroVoice.addEventListener('ended', () => {
-            if (heroAudioOn) {
-                ambientVideo.volume = 0.45;
-                const btn = document.getElementById('btn-hero-audio');
-                if (btn) btn.textContent = '🔁 Repetir voz';
-            }
-        });
 
         function applyState(st) {
             currentState = st;
