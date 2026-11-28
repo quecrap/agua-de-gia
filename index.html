@@ -415,7 +415,7 @@
                 <div class="text-xs font-extrabold uppercase tracking-wider text-amber-200">En diseño y validación</div>
                 <ul class="space-y-2 text-white/90">
                     <li>• <strong>Pretratamiento:</strong> aireación, sedimentación, 5 µm y carbón CTO (pruebas de hierro en curso)</li>
-                    <li>• <strong>Membrana:</strong> RO salobre + Bypass Blending objetivo ~800 ppm uso doméstico y toma NOM-127 para beber</li>
+                    <li>• <strong>Membrana:</strong> RO salobre + Bypass Blending calibrado (~566 ppm, Cl⁻ ≤ 250 mg/L) y permeado puro para beber (verificación NOM-127 EMA en Hito 1)</li>
                     <li>• <strong>Pendiente cerrar:</strong> laboratorio certificado, auditoría eléctrica en frío DC y cierre documental legal</li>
                 </ul>
             </div>
@@ -574,7 +574,10 @@
         const ambientBg = document.getElementById('ambient-bg');
         const ambientScrim = document.getElementById('ambient-scrim');
 
+        let localNavDepth = 0;
+
         function pushStateObj(state) {
+            localNavDepth++;
             const hash = state.view === 'cinema' ? `#video-${state.idx + 1}` : `#${state.view}`;
             window.history.pushState(state, '', hash);
         }
@@ -596,7 +599,8 @@
                 toggleDrawer(false);
                 return;
             }
-            if (window.history.length > 1 && currentState.view !== 'hero') {
+            if (localNavDepth > 0 && currentState.view !== 'hero') {
+                localNavDepth--;
                 window.history.back();
             } else {
                 navigate('puertas', false);
@@ -864,7 +868,26 @@
             }
         }
 
-        window.history.replaceState({ view: 'hero', idx: 0 }, '', '#inicio');
+        function initFromHash() {
+            const h = (window.location.hash || '').toLowerCase();
+            if (h === '#video-1' || h === '#cuento' || h === '#langostinos') {
+                window.history.replaceState({ view: 'cinema', idx: 0 }, '', '#video-1');
+                applyState({ view: 'cinema', idx: 0 });
+            } else if (h === '#video-2') {
+                window.history.replaceState({ view: 'cinema', idx: 1 }, '', '#video-2');
+                applyState({ view: 'cinema', idx: 1 });
+            } else if (h === '#video-3') {
+                window.history.replaceState({ view: 'cinema', idx: 2 }, '', '#video-3');
+                applyState({ view: 'cinema', idx: 2 });
+            } else if (h === '#funciona' || h === '#tecnico' || h === '#colaborar' || h === '#puertas') {
+                const v = h.slice(1);
+                window.history.replaceState({ view: v, idx: 0 }, '', h);
+                applyState({ view: v, idx: 0 });
+            } else {
+                window.history.replaceState({ view: 'hero', idx: 0 }, '', '#inicio');
+            }
+        }
+        initFromHash();
     </script>
 </body>
 </html>
