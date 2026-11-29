@@ -851,13 +851,13 @@
     <section id="panel-piano" class="panel">
       <div class="mini-bar">
         <div class="mini-pills">
-          <button id="song-pop" class="mpill p-purple active" onclick="selectSong('pop')">🎤</button>
-          <button id="song-kpop" class="mpill p-purple" onclick="selectSong('kpop')">⚡</button>
-          <button id="song-star" class="mpill p-purple" onclick="selectSong('star')">⭐</button>
-          <button id="song-gia" class="mpill p-purple" onclick="selectSong('gia')">💧</button>
-          <button id="song-free" class="mpill p-purple" onclick="selectSong('free')">🌈</button>
-          <button class="mpill p-blue" onclick="playSongDemo()">▶</button>
-          <button id="beat-btn" class="mpill p-beat" onclick="toggleBeat()">🥁</button>
+          <button id="song-rosas" class="mpill p-purple active" onclick="selectSong('rosas')" title="Rosas">🌹</button>
+          <button id="song-kpop" class="mpill p-purple" onclick="selectSong('kpop')" title="K-Pop">⚡</button>
+          <button id="song-star" class="mpill p-purple" onclick="selectSong('star')" title="Estrellita">⭐</button>
+          <button id="song-gia" class="mpill p-purple" onclick="selectSong('gia')" title="Agua de Gía">💧</button>
+          <button id="song-free" class="mpill p-purple" onclick="selectSong('free')" title="Libre">🌈</button>
+          <button class="mpill p-blue" onclick="playSongDemo()" title="Escuchar">▶</button>
+          <button id="beat-btn" class="mpill p-beat" onclick="toggleBeat()" title="Ritmo">🥁</button>
         </div>
         <div id="piano-stars" class="star-pill">🎵 0</div>
       </div>
@@ -923,10 +923,12 @@
           <!-- YouTube Sing-Along -->
           <div id="sing-yt" class="sing-sub">
             <div class="yt-paste-row">
-              <input id="yt-url-input" type="url" placeholder="Link de YouTube..." autocomplete="off">
+              <button style="background:#E91E63;" onclick="loadYouTubeById('eXFzQfU3KaA')" title="Rosas con Leire Martínez">🌹 Leire</button>
+              <button style="background:#8A5CF6;" onclick="loadYouTubeById('nYnLVWXmRm8')" title="Rosas Video Oficial">🌹</button>
+              <input id="yt-url-input" type="url" placeholder="Otro YouTube..." autocomplete="off">
               <button onclick="loadYouTubeSing()">▶</button>
             </div>
-            <div id="yt-embed-box" class="yt-embed">🎬 🎤</div>
+            <div id="yt-embed-box" class="yt-embed" onclick="loadYouTubeById('eXFzQfU3KaA')" style="cursor:pointer;">🌹 ▶ 🎤</div>
           </div>
         </div>
 
@@ -1309,18 +1311,51 @@
     function nextMathQuestion() { if (mathMode === 'story') mathStoryIdx++; beep([440, 587], 0.09); renderMathQuestion(true); }
 
     /* ============================================================
-       TAB 3: PIANO ARCOIRIS
+       TAB 3: PIANO ARCOIRIS (CON RITMO REAL POR NOTA)
        ============================================================ */
     const NOTE_FREQS = [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25];
+    // Cada paso: [indice_tecla_0_a_7, duracion_en_tiempos]
     const SONGS = {
-      pop:  { notes: [2,4,5,4,2,3,2,1,1,3,4,3,2,4,7,6,5,4,3,2,1,0], tempo: 410, intro: 'Melodía pop bonita. Toca la estrella que brilla.' },
-      kpop: { notes: [0,2,4,5,4,2,7,5,4,2,1,2,4,5,7,5,4,2,1,0], tempo: 325, intro: 'Ritmo K-Pop. Sigue la estrella.' },
-      star: { notes: [0,0,4,4,5,5,4,3,3,2,2,1,1,0], tempo: 440, intro: 'Estrellita dónde estás. Sigue la estrella.' },
-      gia:  { notes: [0,1,2,4,2,4,5,7,6,5,4,2,1,0], tempo: 380, intro: 'Canción del Agua de Gía. Toca la estrella.' },
-      free: { notes: [], tempo: 400, intro: 'Modo libre, Gía. Inventa tu música.' }
+      rosas: {
+        // Rosas - La Oreja de Van Gogh (adaptación fácil Do Mayor, coro "Por eso esperaba...")
+        seq: [
+          [4,0.5],[7,0.5],[7,0.5],[7,0.5],[7,0.5],[7,0.5],[6,1.1],
+          [4,0.5],[6,0.5],[6,0.5],[6,0.5],[7,0.5],[6,0.5],[5,0.5],[4,1.1],
+          [5,0.5],[5,0.5],[5,0.5],[5,0.5],[6,0.5],[7,0.5],[6,0.5],[5,1.1],
+          [3,0.5],[3,0.5],[4,0.5],[5,0.5],[4,0.5],[3,0.5],[2,1.5]
+        ],
+        beatMs: 550,
+        intro: 'Rosas, de La Oreja de Van Gogh. Toca la estrella que brilla.'
+      },
+      kpop: {
+        seq: [
+          [0,0.5],[2,0.5],[4,0.5],[5,0.75],[4,0.5],[2,0.75],
+          [7,0.5],[5,0.5],[4,0.5],[2,1.0],
+          [1,0.5],[2,0.5],[4,0.5],[5,0.5],[7,0.75],[5,0.5],[4,0.5],[2,0.5],[1,0.5],[0,1.2]
+        ],
+        beatMs: 480,
+        intro: 'Ritmo K-Pop. Sigue la estrella.'
+      },
+      star: {
+        seq: [
+          [0,1],[0,1],[4,1],[4,1],[5,1],[5,1],[4,1.8],
+          [3,1],[3,1],[2,1],[2,1],[1,1],[1,1],[0,1.8]
+        ],
+        beatMs: 430,
+        intro: 'Estrellita dónde estás. Sigue la estrella.'
+      },
+      gia: {
+        seq: [
+          [0,0.6],[1,0.6],[2,0.6],[4,1.0],[2,0.6],[4,0.6],[5,0.8],[7,1.2],
+          [6,0.6],[5,0.6],[4,0.8],[2,0.6],[1,0.6],[0,1.4]
+        ],
+        beatMs: 480,
+        intro: 'Canción del Agua de Gía. Toca la estrella.'
+      },
+      free: { seq: [], beatMs: 450, intro: 'Modo libre, Gía. Inventa tu música.' }
     };
 
-    let currentSongKey = 'pop', songIdx = 0, pianoStars = 0, demoTimers = [], beatTimer = null, beatStep = 0;
+    let currentSongKey = 'rosas', songIdx = 0, pianoStars = 0, demoTimers = [], beatTimer = null, beatStep = 0;
 
     function playPianoNote(noteIdx, duration = 0.62) {
       try {
@@ -1365,8 +1400,8 @@
     function updatePianoTarget() {
       document.querySelectorAll('.pkey').forEach(k => k.classList.remove('target'));
       const s = SONGS[currentSongKey];
-      if (currentSongKey !== 'free' && songIdx < s.notes.length) {
-        const el = document.querySelector(`.pkey[data-note="${s.notes[songIdx]}"]`);
+      if (currentSongKey !== 'free' && songIdx < s.seq.length) {
+        const el = document.querySelector(`.pkey[data-note="${s.seq[songIdx][0]}"]`);
         if (el) el.classList.add('target');
       }
     }
@@ -1377,14 +1412,14 @@
       flashKeyVisual(noteIdx, ev);
       if (currentSongKey === 'free') return;
       const s = SONGS[currentSongKey];
-      if (songIdx >= s.notes.length) { songIdx = 0; updatePianoTarget(); return; }
-      if (noteIdx === s.notes[songIdx]) {
+      if (songIdx >= s.seq.length) { songIdx = 0; updatePianoTarget(); return; }
+      if (noteIdx === s.seq[songIdx][0]) {
         songIdx++;
-        if (songIdx >= s.notes.length) {
+        if (songIdx >= s.seq.length) {
           pianoStars++;
           document.getElementById('piano-stars').textContent = `🎵 ${pianoStars}`;
           updatePianoTarget();
-          launchConfetti(['🎵', '🎶', '⭐', '💖', '🎤', '✨']);
+          launchConfetti(['🌹', '🎵', '🎶', '⭐', '💖', '🎤']);
           speakText('¡Bravo Gía! ¡Eres una súper estrella musical!');
           setTimeout(() => { songIdx = 0; updatePianoTarget(); }, 2200);
         } else updatePianoTarget();
@@ -1394,11 +1429,14 @@
     function playSongDemo() {
       stopDemo();
       const s = SONGS[currentSongKey];
-      if (!s.notes.length) { selectSong('pop'); setTimeout(playSongDemo, 200); return; }
-      s.notes.forEach((n, idx) => {
-        demoTimers.push(setTimeout(() => { playPianoNote(n, 0.52); flashKeyVisual(n, null); }, idx * s.tempo));
+      if (!s.seq.length) { selectSong('rosas'); setTimeout(playSongDemo, 200); return; }
+      let accMs = 0;
+      s.seq.forEach(([n, beats]) => {
+        const t = accMs;
+        demoTimers.push(setTimeout(() => { playPianoNote(n, Math.max(0.35, (beats * s.beatMs) / 900)); flashKeyVisual(n, null); }, t));
+        accMs += beats * s.beatMs;
       });
-      demoTimers.push(setTimeout(updatePianoTarget, s.notes.length * s.tempo + 300));
+      demoTimers.push(setTimeout(updatePianoTarget, accMs + 300));
     }
 
     function stopDemo() { demoTimers.forEach(t => clearTimeout(t)); demoTimers = []; }
@@ -1512,11 +1550,16 @@
       return m ? m[1] : null;
     }
 
+    function loadYouTubeById(id) {
+      if (!id) return;
+      document.getElementById('yt-embed-box').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+      beep([523, 659, 784], 0.11);
+    }
+
     function loadYouTubeSing() {
       const id = extractYouTubeId(document.getElementById('yt-url-input').value);
       if (!id) { beep([280, 230], 0.12); return; }
-      document.getElementById('yt-embed-box').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-      beep([523, 659, 784], 0.11);
+      loadYouTubeById(id);
     }
 
     async function toggleRecording() {
