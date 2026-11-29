@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="robots" content="noindex, nofollow">
-  <title>GíaTube 💧 El Pozo Mágico de Papá</title>
+  <title>GíaTube 💧 El Mundo Mágico de Gía y Papá</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
@@ -17,6 +17,7 @@
       --sun: #FFD13B;
       --purple: #8A5CF6;
       --orange: #FF9924;
+      --pink: #FF5DA2;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     body {
@@ -24,27 +25,31 @@
       font-family: 'Fredoka', 'Comic Sans MS', system-ui, sans-serif;
       background: linear-gradient(180deg, #E3F6FF 0%, #FFFDF2 55%, #EFFAFF 100%);
       color: #14334A;
-      padding-bottom: 52px;
+      padding-bottom: 56px;
     }
 
     /* BARRA SUPERIOR ESTILO YOUTUBE KIDS */
     .yt-bar {
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
       background: #FFFFFF;
       border-bottom: 4px solid #DEF0FA;
-      padding: 10px 14px;
+      padding: 9px 12px 8px;
+      box-shadow: 0 4px 16px rgba(11,79,120,0.09);
+    }
+    .yt-top-row {
+      max-width: 760px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 4px 14px rgba(11,79,120,0.08);
+      gap: 8px;
     }
     .yt-brand {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       min-width: 0;
     }
     .yt-pill {
@@ -61,7 +66,7 @@
       flex-shrink: 0;
     }
     .yt-sub {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--deep);
       line-height: 1.1;
@@ -69,7 +74,7 @@
     .yt-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-shrink: 0;
     }
     .voice-toggle {
@@ -77,14 +82,11 @@
       border: 2.5px solid var(--sun);
       color: #8A5800;
       border-radius: 999px;
-      padding: 6px 11px;
+      padding: 6px 10px;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
     }
     .voice-toggle.muted {
       background: #F1F5F9;
@@ -92,28 +94,65 @@
       color: #64748B;
     }
     .yt-logo {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: #FFF4D6;
       border: 3px solid var(--sun);
-      padding: 3px;
+      padding: 2px;
       object-fit: contain;
     }
 
-    .wrap { max-width: 740px; margin: 0 auto; padding: 14px; }
+    /* 4 PESTAÑAS GIGANTES PARA MANITAS DE 4 AÑOS */
+    .kids-nav {
+      max-width: 760px;
+      margin: 9px auto 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+    .nav-tab {
+      border: 3px solid #DCEEF8;
+      background: #F5FBFF;
+      border-radius: 18px;
+      padding: 7px 4px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--deep);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: transform 0.12s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .nav-tab .nico { font-size: 23px; line-height: 1; }
+    .nav-tab:active { transform: scale(0.94); }
+    .nav-tab.t-pozo.active   { background: #1EA7E8; border-color: #1175A8; color: #FFFFFF; box-shadow: 0 3px 0 #1175A8; }
+    .nav-tab.t-sumar.active  { background: #FF9924; border-color: #C96C06; color: #FFFFFF; box-shadow: 0 3px 0 #C96C06; }
+    .nav-tab.t-piano.active  { background: #8A5CF6; border-color: #5E34BF; color: #FFFFFF; box-shadow: 0 3px 0 #5E34BF; }
+    .nav-tab.t-videos.active { background: #FF3B5C; border-color: #C71E3C; color: #FFFFFF; box-shadow: 0 3px 0 #C71E3C; }
 
-    /* TARJETA PRINCIPAL: CUENTO INTERACTIVO DE GIA Y PAPA */
+    .wrap { max-width: 760px; margin: 0 auto; padding: 14px; }
+    .panel { display: none; animation: fadeUp 0.24s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* TARJETAS CONTENEDORAS */
     .game-card {
       background: #FFFFFF;
       border: 4px solid var(--blue);
       border-radius: 28px;
       padding: 15px;
-      box-shadow: 0 12px 26px rgba(34,184,240,0.18);
-      margin-bottom: 22px;
+      box-shadow: 0 12px 26px rgba(34,184,240,0.16);
+      margin-bottom: 18px;
       position: relative;
       overflow: hidden;
     }
+    .game-card.orange { border-color: var(--orange); box-shadow: 0 12px 26px rgba(255,153,36,0.16); }
+    .game-card.purple { border-color: var(--purple); box-shadow: 0 12px 26px rgba(138,92,246,0.16); }
+
     .game-head {
       display: flex;
       align-items: center;
@@ -128,11 +167,7 @@
       color: var(--deep);
       margin: 0;
     }
-    .head-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .head-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .mode-btn {
       background: #EAF7FF;
       border: 2px solid #B5E4FA;
@@ -140,15 +175,11 @@
       border-radius: 999px;
       padding: 5px 11px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
     }
-    .mode-btn.active {
-      background: var(--deep);
-      border-color: var(--deep);
-      color: #FFFFFF;
-    }
+    .mode-btn.active { background: var(--deep); border-color: var(--deep); color: #FFFFFF; }
     .stars-badge {
       background: #FFF3C4;
       border: 2px solid var(--sun);
@@ -160,7 +191,9 @@
       white-space: nowrap;
     }
 
-    /* ESCENARIO ILUSTRADO (CUENTO EN ACUARELA) */
+    /* ============================
+       TAB 1: EL POZO MAGICO
+       ============================ */
     .story-stage {
       position: relative;
       width: 100%;
@@ -183,50 +216,43 @@
       transition: opacity 0.45s ease, transform 0.7s ease;
       pointer-events: none;
     }
-    .story-img.visible {
-      opacity: 1;
-      transform: scale(1);
-    }
+    .story-img.visible { opacity: 1; transform: scale(1); }
     .story-badge {
       position: absolute;
       top: 10px;
       left: 10px;
       z-index: 4;
-      background: rgba(255,255,255,0.94);
+      background: rgba(255,255,255,0.95);
       border: 2.5px solid var(--sun);
       color: var(--deep);
       border-radius: 999px;
       padding: 4px 12px;
       font-size: 14px;
       font-weight: 700;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.14);
     }
     .story-zoom-hint {
       position: absolute;
       bottom: 10px;
       right: 10px;
       z-index: 4;
-      background: rgba(11,79,120,0.78);
+      background: rgba(11,79,120,0.8);
       color: #FFFFFF;
       border-radius: 999px;
       padding: 4px 10px;
       font-size: 12px;
       font-weight: 600;
     }
-
-    /* ESCENARIO TUBERIA ANIMADA (MODO ALTERNATIVO) */
     .pipe-stage {
       display: none;
       background: linear-gradient(180deg, #9BE7FF 0%, #D9F6FF 44%, #D29E6E 44%, #A87449 74%, #1A8AC7 74%, #0D5C8A 100%);
       border-radius: 22px;
       border: 4px solid #C8ECFC;
       overflow: hidden;
-      position: relative;
     }
     .pipe-stage.show { display: block; }
     .story-stage.hide { display: none; }
 
-    /* BARRITA DE PROGRESO DEL AGUA (4 PASITOS) */
     .water-track {
       display: flex;
       align-items: center;
@@ -267,20 +293,11 @@
       justify-content: center;
       font-size: 21px;
       cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.25s ease, background 0.25s ease;
+      transition: transform 0.2s ease, border-color 0.25s ease;
     }
-    .track-node.lit {
-      border-color: var(--sun);
-      background: #FFF9DF;
-      transform: scale(1.08);
-      box-shadow: 0 4px 10px rgba(255,209,59,0.45);
-    }
-    .track-node.current {
-      border-color: var(--red);
-      transform: scale(1.16);
-    }
+    .track-node.lit { border-color: var(--sun); background: #FFF9DF; transform: scale(1.08); }
+    .track-node.current { border-color: var(--red); transform: scale(1.16); }
 
-    /* GLOBO DE VOZ TACTIL */
     .speech-bubble {
       background: #FFFDF0;
       border: 3px solid var(--sun);
@@ -297,12 +314,7 @@
     }
     .speech-bubble:active { transform: scale(0.98); }
 
-    /* 4 BOTONES GIGANTES PARA MANITAS DE 4 AÑOS */
-    .btn-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .kid-btn {
       border: none;
       border-radius: 22px;
@@ -327,17 +339,8 @@
     .kid-btn.b4 { background: #26C281; box-shadow: 0 5px 0 #168C5A; }
     .kid-btn.pulse { animation: kidPulse 1.05s ease-in-out infinite; }
     .kid-btn.done { opacity: 0.85; }
-    .kid-btn.done::after {
-      content: '✅';
-      position: absolute;
-      top: 8px;
-      right: 10px;
-      font-size: 18px;
-    }
-    @keyframes kidPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); }
-    }
+    .kid-btn.done::after { content: '✅'; position: absolute; top: 8px; right: 10px; font-size: 18px; }
+    @keyframes kidPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
 
     .reset-btn {
       display: none;
@@ -357,7 +360,323 @@
     .reset-btn.show { display: block; animation: popIn 0.35s ease; }
     @keyframes popIn { from { transform: scale(0.82); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
-    /* TIRA DE 4 DIBUJOS DEL CUENTO (GALERIA RAPIDA) */
+    /* ============================
+       TAB 2: SUMAR Y RESTAR CON GIA
+       ============================ */
+    .pill-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .pill-choice {
+      flex: 1;
+      min-width: 96px;
+      background: #FFF6E5;
+      border: 3px solid #FFD48A;
+      color: #9A5500;
+      border-radius: 18px;
+      padding: 9px 10px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .pill-choice.active {
+      background: var(--orange);
+      border-color: #C96C06;
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #C96C06;
+    }
+    .math-photo-wrap {
+      width: 100%;
+      max-height: 240px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 4px solid #FFE28A;
+      margin-bottom: 12px;
+      background: #E8F8FF;
+      display: none;
+    }
+    .math-photo-wrap.show { display: block; }
+    .math-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      max-height: 234px;
+      object-fit: cover;
+      display: block;
+    }
+    .math-equation-box {
+      background: linear-gradient(180deg, #FFFDF5 0%, #FFF4D9 100%);
+      border: 3px solid #FFD13B;
+      border-radius: 22px;
+      padding: 14px 12px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .math-visual-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      min-height: 60px;
+    }
+    .math-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border: 2.5px dashed #B5E4FA;
+      border-radius: 16px;
+      padding: 8px 10px;
+    }
+    .count-item {
+      font-size: 34px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      transition: transform 0.14s ease, opacity 0.25s ease, background 0.2s ease;
+    }
+    .count-item:active { transform: scale(1.22); }
+    .count-item.counted { background: #FFF2A6; transform: scale(1.12); box-shadow: 0 0 0 3px var(--sun); }
+    .count-item.taken {
+      opacity: 0.34;
+      position: relative;
+      filter: grayscale(0.6);
+    }
+    .count-item.taken::after {
+      content: '✕';
+      position: absolute;
+      color: var(--red);
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .math-op-sign {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--red);
+      padding: 0 4px;
+    }
+    .math-big-eq {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--deep);
+      letter-spacing: 2px;
+    }
+    .math-hint-tiny {
+      font-size: 13px;
+      color: #6B7E8C;
+      margin-top: 4px;
+    }
+    .ans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .ans-btn {
+      border: none;
+      border-radius: 24px;
+      padding: 18px 8px;
+      font-family: inherit;
+      font-size: 38px;
+      font-weight: 700;
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .ans-btn:active { transform: scale(0.92) translateY(3px); }
+    .ans-btn.c0 { background: #1EA7E8; box-shadow: 0 6px 0 #1175A8; }
+    .ans-btn.c1 { background: #8A5CF6; box-shadow: 0 6px 0 #5E34BF; }
+    .ans-btn.c2 { background: #FF5DA2; box-shadow: 0 6px 0 #C42B6E; }
+    .ans-btn.correct { background: #26C281 !important; box-shadow: 0 6px 0 #168C5A !important; animation: kidPulse 0.5s ease 2; }
+    .ans-btn.wrong { animation: wobble 0.38s ease; opacity: 0.6; }
+    @keyframes wobble {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+    .next-math-btn {
+      display: none;
+      width: 100%;
+      margin-top: 12px;
+      background: var(--mint);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 14px;
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 700;
+      box-shadow: 0 5px 0 #168C5A;
+      cursor: pointer;
+    }
+    .next-math-btn.show { display: block; animation: popIn 0.3s ease; }
+
+    /* ============================
+       TAB 3: PIANO MAGICO DE GIA
+       ============================ */
+    .song-pills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .song-btn {
+      background: #F4EEFF;
+      border: 3px solid #D3C2FF;
+      color: #4D24A8;
+      border-radius: 18px;
+      padding: 9px 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .song-btn.active {
+      background: var(--purple);
+      border-color: #5E34BF;
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #5E34BF;
+    }
+    .piano-toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .tool-pill {
+      flex: 1;
+      min-width: 130px;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      cursor: pointer;
+    }
+    .tool-pill.demo { background: #1EA7E8; box-shadow: 0 4px 0 #1175A8; }
+    .tool-pill.beat { background: #FF5DA2; box-shadow: 0 4px 0 #C42B6E; }
+    .tool-pill.beat.playing { background: #26C281; box-shadow: 0 4px 0 #168C5A; animation: kidPulse 0.9s infinite; }
+
+    .piano-progress {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 38px;
+      background: #FAF7FF;
+      border: 2.5px solid #E3D6FF;
+      border-radius: 16px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+    }
+    .note-dot {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      background: #ECE4FF;
+      color: #6B52A8;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .note-dot.done { background: #26C281; color: #FFFFFF; }
+    .note-dot.now { background: var(--sun); color: #5C3900; transform: scale(1.18); box-shadow: 0 0 0 3px #FF9924; }
+
+    /* TECLADO ARCOIRIS GIGANTE */
+    .piano-keys {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+      padding: 12px 8px 10px;
+      background: #1B2742;
+      border-radius: 22px;
+      border: 4px solid #334670;
+      position: relative;
+      touch-action: manipulation;
+    }
+    @media (max-width: 520px) {
+      .piano-keys { gap: 4px; padding: 10px 5px 8px; }
+    }
+    .pkey {
+      position: relative;
+      height: 176px;
+      border: none;
+      border-radius: 12px 12px 18px 18px;
+      font-family: inherit;
+      color: #FFFFFF;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 10px 2px 12px;
+      cursor: pointer;
+      transition: transform 0.07s ease, filter 0.1s ease;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.28);
+    }
+    .pkey .k-emo { font-size: 20px; margin-bottom: 4px; }
+    .pkey .k-lbl { font-size: 15px; line-height: 1; }
+    @media (max-width: 440px) {
+      .pkey { height: 158px; }
+      .pkey .k-emo { font-size: 17px; }
+      .pkey .k-lbl { font-size: 13px; }
+    }
+    .pkey.k0 { background: linear-gradient(180deg, #FF5C77 0%, #E02446 100%); box-shadow: 0 7px 0 #9E142D; }
+    .pkey.k1 { background: linear-gradient(180deg, #FFA940 0%, #EB7B09 100%); box-shadow: 0 7px 0 #A85300; }
+    .pkey.k2 { background: linear-gradient(180deg, #FFD94A 0%, #E8B100 100%); box-shadow: 0 7px 0 #A67E00; color: #5C3D00; text-shadow: none; }
+    .pkey.k3 { background: linear-gradient(180deg, #43D994 0%, #1CA867 100%); box-shadow: 0 7px 0 #106E42; }
+    .pkey.k4 { background: linear-gradient(180deg, #3ED3FF 0%, #0EA0D9 100%); box-shadow: 0 7px 0 #09688F; }
+    .pkey.k5 { background: linear-gradient(180deg, #5C8BFF 0%, #2C5BE0 100%); box-shadow: 0 7px 0 #1A3A99; }
+    .pkey.k6 { background: linear-gradient(180deg, #A47BFF 0%, #7542EB 100%); box-shadow: 0 7px 0 #4B21AD; }
+    .pkey.k7 { background: linear-gradient(180deg, #FF77BE 0%, #E03C92 100%); box-shadow: 0 7px 0 #9C1F61; }
+
+    .pkey.pressed { transform: translateY(6px) scale(0.97); filter: brightness(1.18); }
+    .pkey.target {
+      box-shadow: 0 0 0 4px #FFFFFF, 0 0 22px #FFD13B, 0 7px 0 rgba(0,0,0,0.35);
+      transform: translateY(-4px);
+      z-index: 3;
+    }
+    .pkey .star-pointer {
+      display: none;
+      position: absolute;
+      top: 8px;
+      font-size: 22px;
+      animation: bounceStar 0.7s ease-in-out infinite;
+    }
+    .pkey.target .star-pointer { display: block; }
+    @keyframes bounceStar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+
+    .float-note {
+      position: fixed;
+      font-size: 30px;
+      z-index: 95;
+      pointer-events: none;
+      animation: floatUp 1s ease-out forwards;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-90px) scale(1.35); opacity: 0; }
+    }
+
+    /* ============================
+       TAB 4: VIDEOS + GALERIA
+       ============================ */
     .sec-head {
       font-size: 22px;
       font-weight: 700;
@@ -371,11 +690,9 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
-    @media (max-width: 520px) {
-      .book-strip { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    }
+    @media (max-width: 520px) { .book-strip { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
     .book-thumb {
       background: #FFFFFF;
       border: 3px solid #DCEEF8;
@@ -383,31 +700,12 @@
       overflow: hidden;
       cursor: pointer;
       box-shadow: 0 6px 14px rgba(11,79,120,0.08);
-      transition: transform 0.14s ease, border-color 0.2s ease;
     }
-    .book-thumb:active { transform: scale(0.95); }
-    .book-thumb.active { border-color: var(--red); box-shadow: 0 6px 16px rgba(255,59,92,0.22); }
-    .book-thumb img {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      display: block;
-    }
-    .book-cap {
-      padding: 6px 8px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--deep);
-      text-align: center;
-      line-height: 1.15;
-    }
+    .book-thumb.active { border-color: var(--red); }
+    .book-thumb img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .book-cap { padding: 6px 8px; font-size: 13px; font-weight: 700; color: var(--deep); text-align: center; line-height: 1.15; }
 
-    /* SECCION DE VIDEOS TIPO YOUTUBE KIDS */
-    .yt-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 15px;
-    }
+    .yt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; }
     .yt-card {
       background: #FFFFFF;
       border-radius: 24px;
@@ -418,72 +716,28 @@
       transition: transform 0.14s ease;
     }
     .yt-card:active { transform: scale(0.97); }
-    .yt-thumb {
-      position: relative;
-      height: 184px;
-      background: #0B2436;
-      overflow: hidden;
-    }
-    .yt-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .yt-play {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(0,0,0,0.16);
-    }
+    .yt-thumb { position: relative; height: 184px; background: #0B2436; overflow: hidden; }
+    .yt-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .yt-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.16); }
     .yt-play-circle {
-      width: 72px;
-      height: 52px;
-      background: var(--red);
-      border: 4px solid #FFFFFF;
-      border-radius: 16px;
-      color: #FFFFFF;
-      font-size: 26px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding-left: 4px;
+      width: 72px; height: 52px; background: var(--red); border: 4px solid #FFFFFF;
+      border-radius: 16px; color: #FFFFFF; font-size: 26px; display: flex;
+      align-items: center; justify-content: center; padding-left: 4px;
       box-shadow: 0 6px 18px rgba(0,0,0,0.35);
     }
     .yt-dur {
-      position: absolute;
-      bottom: 10px;
-      right: 10px;
-      background: rgba(0,0,0,0.78);
-      color: #FFFFFF;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
+      position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.78);
+      color: #FFFFFF; font-size: 13px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
     }
-    .yt-info {
-      padding: 12px 14px 14px;
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
+    .yt-info { padding: 12px 14px 14px; display: flex; align-items: center; gap: 11px; }
     .yt-ava {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: #E8F7FF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      flex-shrink: 0;
+      width: 46px; height: 46px; border-radius: 50%; background: #E8F7FF;
+      display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0;
     }
     .yt-vtitle { font-size: 18px; font-weight: 700; color: var(--deep); line-height: 1.15; }
     .yt-vsub { font-size: 13.5px; color: #54748A; margin-top: 2px; }
 
-    /* MODAL FULLSCREEN (VIDEO O DIBUJO GRANDE) */
+    /* MODALES FULLSCREEN */
     .modal {
       display: none;
       position: fixed;
@@ -497,308 +751,361 @@
     }
     .modal.open { display: flex; }
     .modal-top {
-      width: 100%;
-      max-width: 740px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      gap: 10px;
+      width: 100%; max-width: 740px; display: flex; justify-content: space-between;
+      align-items: center; margin-bottom: 12px; gap: 10px;
     }
     .modal-title { color: #FFFFFF; font-size: 20px; font-weight: 700; }
     .close-btn {
-      background: var(--red);
-      color: #FFFFFF;
-      border: 3px solid #FFFFFF;
-      border-radius: 999px;
-      padding: 8px 18px;
-      font-family: inherit;
-      font-size: 17px;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
+      background: var(--red); color: #FFFFFF; border: 3px solid #FFFFFF; border-radius: 999px;
+      padding: 8px 18px; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer; flex-shrink: 0;
     }
     .modal video, .modal .big-art {
-      width: 100%;
-      max-width: 740px;
-      max-height: 76dvh;
-      border-radius: 22px;
-      background: #000;
-      border: 4px solid var(--sun);
-      object-fit: contain;
+      width: 100%; max-width: 740px; max-height: 76dvh; border-radius: 22px;
+      background: #000; border: 4px solid var(--sun); object-fit: contain;
     }
     .modal-caption {
-      margin-top: 12px;
-      max-width: 680px;
-      color: #FFFDF0;
-      font-size: 18px;
-      font-weight: 600;
-      text-align: center;
-      line-height: 1.35;
+      margin-top: 12px; max-width: 680px; color: #FFFDF0; font-size: 18px;
+      font-weight: 600; text-align: center; line-height: 1.35;
     }
 
-    /* CONFETI DE ESTRELLAS */
+    /* CONFETI */
     .confetti {
-      position: fixed;
-      top: -20px;
-      font-size: 28px;
-      z-index: 90;
-      pointer-events: none;
-      animation: fallDown 2.2s linear forwards;
+      position: fixed; top: -20px; font-size: 28px; z-index: 90;
+      pointer-events: none; animation: fallDown 2.2s linear forwards;
     }
-    @keyframes fallDown {
-      to { transform: translateY(105vh) rotate(360deg); opacity: 0; }
-    }
+    @keyframes fallDown { to { transform: translateY(105vh) rotate(360deg); opacity: 0; } }
 
     .dedication {
-      margin-top: 26px;
+      margin-top: 22px;
       text-align: center;
       background: #FFFFFF;
       border: 3px dashed #FFD13B;
       border-radius: 22px;
-      padding: 14px 16px;
+      padding: 13px 16px;
       color: #315973;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 600;
     }
   </style>
 </head>
 <body>
 
-  <!-- BARRA SUPERIOR ESTILO YOUTUBE KIDS -->
+  <!-- BARRA SUPERIOR + 4 BOTONES PRINCIPALES -->
   <div class="yt-bar">
-    <div class="yt-brand">
-      <div class="yt-pill">▶ GíaTube</div>
-      <div class="yt-sub">Agua de Gía<br>y Papá 💧</div>
+    <div class="yt-top-row">
+      <div class="yt-brand">
+        <div class="yt-pill">▶ GíaTube</div>
+        <div class="yt-sub">Agua de Gía<br>y Papá 💧</div>
+      </div>
+      <div class="yt-right">
+        <button id="voice-btn" class="voice-toggle" onclick="toggleVoice()">🔊 Voz</button>
+        <img class="yt-logo" src="../assets/img/logo_nina_charco_transparente.png" alt="Agua de Gía">
+      </div>
     </div>
-    <div class="yt-right">
-      <button id="voice-btn" class="voice-toggle" onclick="toggleVoice()">🔊 Voz</button>
-      <img class="yt-logo" src="../assets/img/logo_nina_charco_transparente.png" alt="Agua de Gía">
+
+    <div class="kids-nav">
+      <button id="tab-pozo" class="nav-tab t-pozo active" onclick="switchTab('pozo')">
+        <span class="nico">💧</span><span>Pozo</span>
+      </button>
+      <button id="tab-sumar" class="nav-tab t-sumar" onclick="switchTab('sumar')">
+        <span class="nico">🔢</span><span>Sumar</span>
+      </button>
+      <button id="tab-piano" class="nav-tab t-piano" onclick="switchTab('piano')">
+        <span class="nico">🎹</span><span>Piano</span>
+      </button>
+      <button id="tab-videos" class="nav-tab t-videos" onclick="switchTab('videos')">
+        <span class="nico">📺</span><span>Videos</span>
+      </button>
     </div>
   </div>
 
   <div class="wrap">
 
-    <!-- 1. CUENTO INTERACTIVO CON LOS 4 DIBUJOS DE GIA Y PAPA -->
-    <div class="game-card">
-      <div class="game-head">
-        <h1 class="game-title">💧 ¡Ayuda a Papá a limpiar el agua!</h1>
-        <div class="head-controls">
-          <button id="btn-mode-art" class="mode-btn active" onclick="setStageMode('art')">📖 Dibujos</button>
-          <button id="btn-mode-pipe" class="mode-btn" onclick="setStageMode('pipe')">🔧 Tubería</button>
-          <div id="stars" class="stars-badge">⭐ 0 / 4</div>
+    <!-- ==========================================
+         PESTAÑA 1: EL POZO MAGICO DE PAPA
+         ========================================== -->
+    <section id="panel-pozo" class="panel active">
+      <div class="game-card">
+        <div class="game-head">
+          <h1 class="game-title">💧 ¡Ayuda a Papá a limpiar el agua!</h1>
+          <div class="head-controls">
+            <button id="btn-mode-art" class="mode-btn active" onclick="setStageMode('art')">📖 Dibujos</button>
+            <button id="btn-mode-pipe" class="mode-btn" onclick="setStageMode('pipe')">🔧 Tubería</button>
+            <div id="stars" class="stars-badge">⭐ 0 / 4</div>
+          </div>
+        </div>
+
+        <div id="story-stage" class="story-stage" onclick="openCurrentArt()">
+          <span id="story-badge" class="story-badge">📖 Paso 1 · El Pozo Mágico</span>
+          <img id="art-1" class="story-img visible" src="img/gia_01_pozo.jpg" alt="Gía y Papá en el pozo mágico con el langostino">
+          <img id="art-2" class="story-img" src="img/gia_02_burbujas.jpg" alt="Gía y Papá viendo las burbujas mágicas">
+          <img id="art-3" class="story-img" src="img/gia_03_luz_magica.jpg" alt="Gía aplaudiendo la luz azul mágica">
+          <img id="art-4" class="story-img" src="img/gia_04_agua_de_gia.jpg" alt="Gía feliz con su vaso de agua limpia frente al mar">
+          <span class="story-zoom-hint">🔍 Toca para ver gigante</span>
+        </div>
+
+        <div id="pipe-stage" class="pipe-stage">
+          <svg viewBox="0 0 400 225" width="100%" style="display:block;">
+            <circle cx="352" cy="34" r="20" fill="#FFD13B"/>
+            <g fill="#FFFFFF" opacity="0.92">
+              <circle cx="62" cy="34" r="14"/><circle cx="78" cy="30" r="17"/><circle cx="95" cy="35" r="13"/>
+            </g>
+            <rect x="0" y="96" width="400" height="10" fill="#35C46A"/>
+            <rect x="44" y="92" width="26" height="118" rx="6" fill="#FFFFFF" stroke="#0B4F78" stroke-width="3"/>
+            <path d="M 57 92 L 57 62 L 136 62" fill="none" stroke="#0B4F78" stroke-width="8" stroke-linecap="round"/>
+            <path id="pipe-water-1" d="M 57 195 L 57 62 L 136 62" fill="none" stroke="#38D3FF" stroke-width="4" stroke-dasharray="8 8" opacity="0"/>
+            <rect x="132" y="42" width="66" height="58" rx="12" fill="#FFFFFF" stroke="#0B4F78" stroke-width="3.5"/>
+            <rect id="tank-water" x="136" y="96" width="58" height="0" rx="8" fill="#B88952"/>
+            <g id="magic-bubbles" opacity="0">
+              <circle cx="150" cy="82" r="5" fill="#FFD13B"/>
+              <circle cx="166" cy="72" r="6" fill="#FFF3B0"/>
+              <circle cx="180" cy="84" r="4.5" fill="#FFD13B"/>
+              <circle cx="158" cy="60" r="4" fill="#FFFFFF"/>
+              <circle cx="174" cy="58" r="5" fill="#FFD13B"/>
+            </g>
+            <path d="M 198 72 L 232 72" stroke="#0B4F78" stroke-width="7"/>
+            <rect id="uv-box" x="232" y="50" width="54" height="46" rx="12" fill="#E9DEFF" stroke="#7A49F0" stroke-width="3.5"/>
+            <text x="259" y="70" text-anchor="middle" font-size="18">✨</text>
+            <text x="259" y="88" text-anchor="middle" fill="#5B2EC9" font-size="10" font-weight="700">LUZ UV</text>
+            <rect id="uv-glow" x="228" y="46" width="62" height="54" rx="14" fill="#8A5CF6" opacity="0"/>
+            <path d="M 286 72 L 320 72 L 320 82" fill="none" stroke="#0B4F78" stroke-width="6"/>
+            <path id="glass-drop" d="M 320 84 L 320 100" stroke="#38D3FF" stroke-width="5" stroke-linecap="round" opacity="0"/>
+            <path d="M 306 102 L 334 102 L 330 132 L 310 132 Z" fill="#FFFFFF" stroke="#0B4F78" stroke-width="3"/>
+            <path id="glass-fill" d="M 309 130 L 331 130 L 330 130 L 310 130 Z" fill="#32D1FF"/>
+            <text x="320" y="148" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">🥤 Gía</text>
+            <text x="364" y="102" font-size="34" id="happy-tree">🌱</text>
+            <text x="86" y="208" font-size="26">🦞</text>
+            <text x="124" y="206" fill="#D4F4FF" font-size="13" font-weight="700">¡Agüita debajo de la tierra!</text>
+            <text id="celebrate-txt" x="200" y="28" text-anchor="middle" fill="#FF3B5C" font-size="17" font-weight="700" opacity="0">🎉 ¡BRAVO GÍA! ¡AGUA LIMPIA! 🎉</text>
+          </svg>
+        </div>
+
+        <div class="water-track">
+          <div class="track-line"><div id="track-fill" class="track-fill"></div></div>
+          <button id="tn1" class="track-node current" onclick="previewStep(1)">🕳️</button>
+          <button id="tn2" class="track-node" onclick="previewStep(2)">🫧</button>
+          <button id="tn3" class="track-node" onclick="previewStep(3)">✨</button>
+          <button id="tn4" class="track-node" onclick="previewStep(4)">🥤</button>
+        </div>
+
+        <div id="msg" class="speech-bubble" onclick="speakCurrent()">
+          👇 ¡Hola Gía! Toca el botón azul <strong>1</strong> para sacar agüita del pozo de Papá 💧
+        </div>
+
+        <div class="btn-grid">
+          <button id="btn1" class="kid-btn b1 pulse" onclick="doStep(1)">
+            <span class="emo">🕳️</span><span>1. Sacar agüita</span>
+          </button>
+          <button id="btn2" class="kid-btn b2" onclick="doStep(2)">
+            <span class="emo">🫧</span><span>2. Burbujas mágicas</span>
+          </button>
+          <button id="btn3" class="kid-btn b3" onclick="doStep(3)">
+            <span class="emo">✨</span><span>3. Luz de estrellas</span>
+          </button>
+          <button id="btn4" class="kid-btn b4" onclick="doStep(4)">
+            <span class="emo">🥤</span><span>4. ¡Agua de Gía!</span>
+          </button>
+        </div>
+
+        <button id="btn-reset" class="reset-btn" onclick="resetGame()">🔄 ¡Jugar otra vez con Papá!</button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PESTAÑA 2: SUMAR Y RESTAR CON GIA
+         ========================================== -->
+    <section id="panel-sumar" class="panel">
+      <div class="game-card orange">
+        <div class="game-head">
+          <h2 class="game-title">🔢 ¡A Sumar y Restar con Gía!</h2>
+          <div id="math-stars" class="stars-badge">⭐ 0 estrellas</div>
+        </div>
+
+        <div class="pill-row">
+          <button id="mm-story" class="pill-choice active" onclick="setMathMode('story')">🖼️ Con Dibujos</button>
+          <button id="mm-add" class="pill-choice" onclick="setMathMode('add')">➕ Sumar</button>
+          <button id="mm-sub" class="pill-choice" onclick="setMathMode('sub')">➖ Restar</button>
+        </div>
+
+        <div id="math-photo-wrap" class="math-photo-wrap show">
+          <img id="math-photo" src="img/gia_01_pozo.jpg" alt="Escena para contar">
+        </div>
+
+        <div id="math-prompt" class="speech-bubble" onclick="speakMathQuestion()">
+          🔊 ¡Toca aquí para escuchar la pregunta!
+        </div>
+
+        <div class="math-equation-box">
+          <div id="math-visual" class="math-visual-row"></div>
+          <div id="math-big-eq" class="math-big-eq">2 + 1 = ?</div>
+          <div class="math-hint-tiny">👆 ¡Toca cada dibujito para contar en voz alta!</div>
+        </div>
+
+        <div id="math-answers" class="ans-grid"></div>
+        <button id="btn-next-math" class="next-math-btn" onclick="nextMathQuestion()">✨ ¡Siguiente pregunta! →</button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PESTAÑA 3: EL PIANO MAGICO DE GIA
+         ========================================== -->
+    <section id="panel-piano" class="panel">
+      <div class="game-card purple">
+        <div class="game-head">
+          <h2 class="game-title">🎹 ¡El Piano Mágico de Gía!</h2>
+          <div id="piano-stars" class="stars-badge">🎵 0 canciones</div>
+        </div>
+
+        <div class="song-pills">
+          <button id="song-pop" class="song-btn active" onclick="selectSong('pop')">🎤 Pop Melódico<br><small>Estilo Leire / Pop</small></button>
+          <button id="song-kpop" class="song-btn" onclick="selectSong('kpop')">⚡ Ritmo K-Pop<br><small>¡A bailar!</small></button>
+          <button id="song-star" class="song-btn" onclick="selectSong('star')">⭐ Estrellita<br><small>Súper fácil</small></button>
+          <button id="song-gia" class="song-btn" onclick="selectSong('gia')">💧 Agua de Gía<br><small>Canción feliz</small></button>
+          <button id="song-free" class="song-btn" onclick="selectSong('free')">🌈 Modo Libre<br><small>Inventa música</small></button>
+        </div>
+
+        <div class="piano-toolbar">
+          <button class="tool-pill demo" onclick="playSongDemo()">▶ Escuchar canción</button>
+          <button id="beat-btn" class="tool-pill beat" onclick="toggleBeat()">🥁 Beat K-Pop: OFF</button>
+        </div>
+
+        <div id="piano-msg" class="speech-bubble" onclick="speakPianoHint()">
+          🌟 ¡Toca la tecla que tiene la estrellita ⭐ brincando!
+        </div>
+
+        <div id="piano-progress" class="piano-progress"></div>
+
+        <!-- 8 TECLAS GIGANTES ARCOIRIS -->
+        <div class="piano-keys" id="piano-keys">
+          <button class="pkey k0" data-note="0" onpointerdown="hitKey(0, event)"><span class="star-pointer">⭐</span><span class="k-emo">🍎</span><span class="k-lbl">Do</span></button>
+          <button class="pkey k1" data-note="1" onpointerdown="hitKey(1, event)"><span class="star-pointer">⭐</span><span class="k-emo">🍊</span><span class="k-lbl">Re</span></button>
+          <button class="pkey k2" data-note="2" onpointerdown="hitKey(2, event)"><span class="star-pointer">⭐</span><span class="k-emo">🌟</span><span class="k-lbl">Mi</span></button>
+          <button class="pkey k3" data-note="3" onpointerdown="hitKey(3, event)"><span class="star-pointer">⭐</span><span class="k-emo">🐸</span><span class="k-lbl">Fa</span></button>
+          <button class="pkey k4" data-note="4" onpointerdown="hitKey(4, event)"><span class="star-pointer">⭐</span><span class="k-emo">💧</span><span class="k-lbl">Sol</span></button>
+          <button class="pkey k5" data-note="5" onpointerdown="hitKey(5, event)"><span class="star-pointer">⭐</span><span class="k-emo">🦋</span><span class="k-lbl">La</span></button>
+          <button class="pkey k6" data-note="6" onpointerdown="hitKey(6, event)"><span class="star-pointer">⭐</span><span class="k-emo">🦄</span><span class="k-lbl">Si</span></button>
+          <button class="pkey k7" data-note="7" onpointerdown="hitKey(7, event)"><span class="star-pointer">⭐</span><span class="k-emo">💖</span><span class="k-lbl">Do!</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PESTAÑA 4: VIDEOS DE PAPA + DIBUJOS
+         ========================================== -->
+    <section id="panel-videos" class="panel">
+      <div class="sec-head">📖 Los 4 dibujos del cuento de Gía</div>
+      <div class="book-strip">
+        <div id="bt1" class="book-thumb active" onclick="openArtModal(1)">
+          <img src="img/gia_01_pozo.jpg" alt="1. El pozo mágico">
+          <div class="book-cap">1. El Pozo y el Langostino</div>
+        </div>
+        <div id="bt2" class="book-thumb" onclick="openArtModal(2)">
+          <img src="img/gia_02_burbujas.jpg" alt="2. Burbujas mágicas">
+          <div class="book-cap">2. Burbujas Mágicas</div>
+        </div>
+        <div id="bt3" class="book-thumb" onclick="openArtModal(3)">
+          <img src="img/gia_03_luz_magica.jpg" alt="3. Luz de estrellitas">
+          <div class="book-cap">3. Luz de Estrellitas</div>
+        </div>
+        <div id="bt4" class="book-thumb" onclick="openArtModal(4)">
+          <img src="img/gia_04_agua_de_gia.jpg" alt="4. ¡Agua de Gía!">
+          <div class="book-cap">4. ¡Agua de Gía! 💖</div>
         </div>
       </div>
 
-      <!-- ESCENARIO DE DIBUJOS DE CUENTO -->
-      <div id="story-stage" class="story-stage" onclick="openCurrentArt()">
-        <span id="story-badge" class="story-badge">📖 Paso 1 · El Pozo Mágico</span>
-        <img id="art-1" class="story-img visible" src="img/gia_01_pozo.jpg" alt="Gía y Papá en el pozo mágico con el langostino">
-        <img id="art-2" class="story-img" src="img/gia_02_burbujas.jpg" alt="Gía y Papá viendo las burbujas mágicas">
-        <img id="art-3" class="story-img" src="img/gia_03_luz_magica.jpg" alt="Gía aplaudiendo la luz azul mágica">
-        <img id="art-4" class="story-img" src="img/gia_04_agua_de_gia.jpg" alt="Gía feliz con su vaso de agua limpia frente al mar">
-        <span class="story-zoom-hint">🔍 Toca para ver gigante</span>
-      </div>
-
-      <!-- ESCENARIO ALTERNATIVO DE TUBERIA ANIMADA -->
-      <div id="pipe-stage" class="pipe-stage">
-        <svg viewBox="0 0 400 225" width="100%" style="display:block;">
-          <circle cx="352" cy="34" r="20" fill="#FFD13B"/>
-          <g fill="#FFFFFF" opacity="0.92">
-            <circle cx="62" cy="34" r="14"/><circle cx="78" cy="30" r="17"/><circle cx="95" cy="35" r="13"/>
-          </g>
-          <rect x="0" y="96" width="400" height="10" fill="#35C46A"/>
-
-          <!-- POZO SUBTERRANEO -->
-          <rect x="44" y="92" width="26" height="118" rx="6" fill="#FFFFFF" stroke="#0B4F78" stroke-width="3"/>
-          <path d="M 57 92 L 57 62 L 136 62" fill="none" stroke="#0B4F78" stroke-width="8" stroke-linecap="round"/>
-          <path id="pipe-water-1" d="M 57 195 L 57 62 L 136 62" fill="none" stroke="#38D3FF" stroke-width="4" stroke-dasharray="8 8" opacity="0"/>
-
-          <!-- TANQUE DE BURBUJAS -->
-          <rect x="132" y="42" width="66" height="58" rx="12" fill="#FFFFFF" stroke="#0B4F78" stroke-width="3.5"/>
-          <rect id="tank-water" x="136" y="96" width="58" height="0" rx="8" fill="#B88952"/>
-          <g id="magic-bubbles" opacity="0">
-            <circle cx="150" cy="82" r="5" fill="#FFD13B"/>
-            <circle cx="166" cy="72" r="6" fill="#FFF3B0"/>
-            <circle cx="180" cy="84" r="4.5" fill="#FFD13B"/>
-            <circle cx="158" cy="60" r="4" fill="#FFFFFF"/>
-            <circle cx="174" cy="58" r="5" fill="#FFD13B"/>
-          </g>
-
-          <!-- LUZ AZUL UV -->
-          <path d="M 198 72 L 232 72" stroke="#0B4F78" stroke-width="7"/>
-          <rect id="uv-box" x="232" y="50" width="54" height="46" rx="12" fill="#E9DEFF" stroke="#7A49F0" stroke-width="3.5"/>
-          <text x="259" y="70" text-anchor="middle" font-size="18">✨</text>
-          <text x="259" y="88" text-anchor="middle" fill="#5B2EC9" font-size="10" font-weight="700">LUZ UV</text>
-          <rect id="uv-glow" x="228" y="46" width="62" height="54" rx="14" fill="#8A5CF6" opacity="0"/>
-
-          <!-- VASO DE GIA Y ARBOLITO -->
-          <path d="M 286 72 L 320 72 L 320 82" fill="none" stroke="#0B4F78" stroke-width="6"/>
-          <path id="glass-drop" d="M 320 84 L 320 100" stroke="#38D3FF" stroke-width="5" stroke-linecap="round" opacity="0"/>
-          <path d="M 306 102 L 334 102 L 330 132 L 310 132 Z" fill="#FFFFFF" stroke="#0B4F78" stroke-width="3"/>
-          <path id="glass-fill" d="M 309 130 L 331 130 L 330 130 L 310 130 Z" fill="#32D1FF"/>
-          <text x="320" y="148" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">🥤 Gía</text>
-
-          <text x="364" y="102" font-size="34" id="happy-tree">🌱</text>
-          <text x="86" y="208" font-size="26">🦞</text>
-          <text x="124" y="206" fill="#D4F4FF" font-size="13" font-weight="700">¡Agüita debajo de la tierra!</text>
-          <text id="celebrate-txt" x="200" y="28" text-anchor="middle" fill="#FF3B5C" font-size="17" font-weight="700" opacity="0">🎉 ¡BRAVO GÍA! ¡AGUA LIMPIA! 🎉</text>
-        </svg>
-      </div>
-
-      <!-- BARRITA VISUAL DEL VIAJE DE LA GOTITA -->
-      <div class="water-track">
-        <div class="track-line"><div id="track-fill" class="track-fill"></div></div>
-        <button id="tn1" class="track-node current" onclick="previewStep(1)" title="Paso 1">🕳️</button>
-        <button id="tn2" class="track-node" onclick="previewStep(2)" title="Paso 2">🫧</button>
-        <button id="tn3" class="track-node" onclick="previewStep(3)" title="Paso 3">✨</button>
-        <button id="tn4" class="track-node" onclick="previewStep(4)" title="Paso 4">🥤</button>
-      </div>
-
-      <!-- GLOBO QUE TAMBIEN LEE EN VOZ ALTA SI LO TOCA -->
-      <div id="msg" class="speech-bubble" onclick="speakCurrent()">
-        👇 ¡Hola Gía! Toca el botón azul <strong>1</strong> para sacar agüita del pozo de Papá 💧
-      </div>
-
-      <!-- 4 BOTONES GIGANTES -->
-      <div class="btn-grid">
-        <button id="btn1" class="kid-btn b1 pulse" onclick="doStep(1)">
-          <span class="emo">🕳️</span>
-          <span>1. Sacar agüita</span>
-        </button>
-        <button id="btn2" class="kid-btn b2" onclick="doStep(2)">
-          <span class="emo">🫧</span>
-          <span>2. Burbujas mágicas</span>
-        </button>
-        <button id="btn3" class="kid-btn b3" onclick="doStep(3)">
-          <span class="emo">✨</span>
-          <span>3. Luz de estrellas</span>
-        </button>
-        <button id="btn4" class="kid-btn b4" onclick="doStep(4)">
-          <span class="emo">🥤</span>
-          <span>4. ¡Agua de Gía!</span>
-        </button>
-      </div>
-
-      <button id="btn-reset" class="reset-btn" onclick="resetGame()">🔄 ¡Jugar otra vez con Papá!</button>
-    </div>
-
-    <!-- 2. EL LIBRO DE DIBUJOS DE GIA Y PAPA -->
-    <div class="sec-head">📖 Los 4 dibujos del cuento de Gía</div>
-    <div class="book-strip">
-      <div id="bt1" class="book-thumb active" onclick="openArtModal(1)">
-        <img src="img/gia_01_pozo.jpg" alt="1. El pozo mágico">
-        <div class="book-cap">1. El Pozo y el Langostino</div>
-      </div>
-      <div id="bt2" class="book-thumb" onclick="openArtModal(2)">
-        <img src="img/gia_02_burbujas.jpg" alt="2. Burbujas mágicas">
-        <div class="book-cap">2. Burbujas Mágicas</div>
-      </div>
-      <div id="bt3" class="book-thumb" onclick="openArtModal(3)">
-        <img src="img/gia_03_luz_magica.jpg" alt="3. Luz de estrellitas">
-        <div class="book-cap">3. Luz de Estrellitas</div>
-      </div>
-      <div id="bt4" class="book-thumb" onclick="openArtModal(4)">
-        <img src="img/gia_04_agua_de_gia.jpg" alt="4. ¡Agua de Gía!">
-        <div class="book-cap">4. ¡Agua de Gía! 💖</div>
-      </div>
-    </div>
-
-    <!-- 3. VIDEOS DE PAPA (CARATULA TIPO YOUTUBE KIDS) -->
-    <div class="sec-head">📺 Videos del trabajo de Papá</div>
-    <div class="yt-grid">
-
-      <div class="yt-card" onclick="openVideo('🦞 El Cuento de los Langostinos', '../jurado-2026/media/01_cuento_langostinos_61s.mp4')">
-        <div class="yt-thumb">
-          <img src="../jurado-2026/media/escena1.jpg" alt="El cuento de los langostinos">
-          <div class="yt-play"><div class="yt-play-circle">▶</div></div>
-          <span class="yt-dur">1:01</span>
+      <div class="sec-head">📺 Videos del trabajo de Papá</div>
+      <div class="yt-grid">
+        <div class="yt-card" onclick="openVideo('🦞 El Cuento de los Langostinos', '../jurado-2026/media/01_cuento_langostinos_61s.mp4')">
+          <div class="yt-thumb">
+            <img src="../jurado-2026/media/escena1.jpg" alt="El cuento de los langostinos">
+            <div class="yt-play"><div class="yt-play-circle">▶</div></div>
+            <span class="yt-dur">1:01</span>
+          </div>
+          <div class="yt-info">
+            <div class="yt-ava">🦞</div>
+            <div>
+              <div class="yt-vtitle">El Cuento de los Langostinos</div>
+              <div class="yt-vsub">Dibujos y voz de Papá · ¡Toca para ver!</div>
+            </div>
+          </div>
         </div>
-        <div class="yt-info">
-          <div class="yt-ava">🦞</div>
-          <div>
-            <div class="yt-vtitle">El Cuento de los Langostinos</div>
-            <div class="yt-vsub">Dibujos y voz de Papá · ¡Toca para ver!</div>
+
+        <div class="yt-card" onclick="openVideo('⏰ ¡El Garrafón Mágico se Llena!', '../jurado-2026/media/04_aforo_cronometrado_20L_timelapse.mp4')">
+          <div class="yt-thumb">
+            <img src="../jurado-2026/media/thumb_aforo_reloj.jpg" alt="Garrafón llenándose con el reloj">
+            <div class="yt-play"><div class="yt-play-circle">▶</div></div>
+            <span class="yt-dur">0:31</span>
+          </div>
+          <div class="yt-info">
+            <div class="yt-ava">⏰</div>
+            <div>
+              <div class="yt-vtitle">¡El Garrafón se Llena Súper Rápido!</div>
+              <div class="yt-vsub">Mira girar las manecillas del reloj</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="yt-card" onclick="openVideo('🫧 ¡Burbujas Mágicas Limpiando!', '../jurado-2026/media/05_electrofloculacion_lote.mp4')">
+          <div class="yt-thumb">
+            <img src="../jurado-2026/media/thumb_electro.jpg" alt="Burbujas limpiando el agua">
+            <div class="yt-play"><div class="yt-play-circle">▶</div></div>
+            <span class="yt-dur">0:46</span>
+          </div>
+          <div class="yt-info">
+            <div class="yt-ava">🫧</div>
+            <div>
+              <div class="yt-vtitle">¡Burbujas Mágicas en el Patio!</div>
+              <div class="yt-vsub">Así separa Papá la tierrita del agua</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="yt-card" onclick="openVideo('💦 La Manguerita del Pozo', '../jurado-2026/media/03_extraccion_lenta_pozo01.mp4')">
+          <div class="yt-thumb">
+            <img src="../jurado-2026/media/thumb_extraccion_ok.jpg" alt="Bomba bajando al pozo">
+            <div class="yt-play"><div class="yt-play-circle">▶</div></div>
+            <span class="yt-dur">0:42</span>
+          </div>
+          <div class="yt-info">
+            <div class="yt-ava">💦</div>
+            <div>
+              <div class="yt-vtitle">¿Cómo saca agua Papá del patio?</div>
+              <div class="yt-vsub">¡La manguerita mágica bajando al pozo!</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="yt-card" onclick="openVideo('🦞 ¡Hola Langostinos Vivos!', '../jurado-2026/media/06_bioensayo_langostinos.mp4')">
+          <div class="yt-thumb">
+            <img src="../jurado-2026/media/campo4_langostino.jpg" alt="Langostinos vivos">
+            <div class="yt-play"><div class="yt-play-circle">▶</div></div>
+            <span class="yt-dur">0:05</span>
+          </div>
+          <div class="yt-info">
+            <div class="yt-ava">🌊</div>
+            <div>
+              <div class="yt-vtitle">¡Los Langostinos Amigos de Gía!</div>
+              <div class="yt-vsub">Viviendo felices en el agua del pozo</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="yt-card" onclick="openVideo('🚜 ¡Papá haciendo el Pozo!', '../jurado-2026/media/02_perforacion_aquadrill_toma5.mp4')">
+          <div class="yt-thumb">
+            <img src="../jurado-2026/media/thumb_perforacion.jpg" alt="Papá perforando el pozo en el patio">
+            <div class="yt-play"><div class="yt-play-circle">▶</div></div>
+            <span class="yt-dur">0:10</span>
+          </div>
+          <div class="yt-info">
+            <div class="yt-ava">🚜</div>
+            <div>
+              <div class="yt-vtitle">¡Cómo hizo Papá el Pozo Mágico!</div>
+              <div class="yt-vsub">Buscando el agüita escondida bajo la tierra</div>
+            </div>
           </div>
         </div>
       </div>
-
-      <div class="yt-card" onclick="openVideo('⏰ ¡El Garrafón Mágico se Llena!', '../jurado-2026/media/04_aforo_cronometrado_20L_timelapse.mp4')">
-        <div class="yt-thumb">
-          <img src="../jurado-2026/media/thumb_aforo_reloj.jpg" alt="Garrafón llenándose con el reloj">
-          <div class="yt-play"><div class="yt-play-circle">▶</div></div>
-          <span class="yt-dur">0:31</span>
-        </div>
-        <div class="yt-info">
-          <div class="yt-ava">⏰</div>
-          <div>
-            <div class="yt-vtitle">¡El Garrafón se Llena Súper Rápido!</div>
-            <div class="yt-vsub">Mira girar las manecillas del reloj</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="yt-card" onclick="openVideo('🫧 ¡Burbujas Mágicas Limpiando!', '../jurado-2026/media/05_electrofloculacion_lote.mp4')">
-        <div class="yt-thumb">
-          <img src="../jurado-2026/media/thumb_electro.jpg" alt="Burbujas limpiando el agua">
-          <div class="yt-play"><div class="yt-play-circle">▶</div></div>
-          <span class="yt-dur">0:46</span>
-        </div>
-        <div class="yt-info">
-          <div class="yt-ava">🫧</div>
-          <div>
-            <div class="yt-vtitle">¡Burbujas Mágicas en el Patio!</div>
-            <div class="yt-vsub">Así separa Papá la tierrita del agua</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="yt-card" onclick="openVideo('💦 La Manguerita del Pozo', '../jurado-2026/media/03_extraccion_lenta_pozo01.mp4')">
-        <div class="yt-thumb">
-          <img src="../jurado-2026/media/thumb_extraccion_ok.jpg" alt="Bomba bajando al pozo">
-          <div class="yt-play"><div class="yt-play-circle">▶</div></div>
-          <span class="yt-dur">0:42</span>
-        </div>
-        <div class="yt-info">
-          <div class="yt-ava">💦</div>
-          <div>
-            <div class="yt-vtitle">¿Cómo saca agua Papá del patio?</div>
-            <div class="yt-vsub">¡La manguerita mágica bajando al pozo!</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="yt-card" onclick="openVideo('🦞 ¡Hola Langostinos Vivos!', '../jurado-2026/media/06_bioensayo_langostinos.mp4')">
-        <div class="yt-thumb">
-          <img src="../jurado-2026/media/campo4_langostino.jpg" alt="Langostinos vivos">
-          <div class="yt-play"><div class="yt-play-circle">▶</div></div>
-          <span class="yt-dur">0:05</span>
-        </div>
-        <div class="yt-info">
-          <div class="yt-ava">🌊</div>
-          <div>
-            <div class="yt-vtitle">¡Los Langostinos Amigos de Gía!</div>
-            <div class="yt-vsub">Viviendo felices en el agua del pozo</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="yt-card" onclick="openVideo('🚜 ¡Papá haciendo el Pozo!', '../jurado-2026/media/02_perforacion_aquadrill_toma5.mp4')">
-        <div class="yt-thumb">
-          <img src="../jurado-2026/media/thumb_perforacion.jpg" alt="Papá perforando el pozo en el patio">
-          <div class="yt-play"><div class="yt-play-circle">▶</div></div>
-          <span class="yt-dur">0:10</span>
-        </div>
-        <div class="yt-info">
-          <div class="yt-ava">🚜</div>
-          <div>
-            <div class="yt-vtitle">¡Cómo hizo Papá el Pozo Mágico!</div>
-            <div class="yt-vsub">Buscando el agüita escondida bajo la tierra</div>
-          </div>
-        </div>
-      </div>
-
-    </div>
+    </section>
 
     <div class="dedication">
       💖 Hecho con todo el amor del mundo por Papá para <strong>Gía</strong> · <em>Agua de Gía</em> 💧
@@ -814,7 +1121,7 @@
     <video id="modal-player" controls playsinline></video>
   </div>
 
-  <!-- MODAL DIBUJO GIGANTE DEL CUENTO -->
+  <!-- MODAL DIBUJO GIGANTE -->
   <div id="art-modal" class="modal" onclick="if(event.target===this) closeArtModal()">
     <div class="modal-top">
       <div id="art-modal-title" class="modal-title">Dibujo</div>
@@ -825,6 +1132,109 @@
   </div>
 
   <script>
+    /* ============================================================
+       AUDIO BASE + PRONUNCIACION EXACTA DE "GIA" -> "GUIA"
+       ============================================================ */
+    let actx = null;
+    let voiceOn = true;
+    let lastSpeechText = 'Hola Gía. Toca el botón azul uno para sacar agüita del pozo de Papá.';
+
+    function ensureAudio() {
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+      return actx;
+    }
+
+    function fixGiaPronunciation(text) {
+      return text
+        .replace(/\bG[ií]aTube\b/gi, 'Guía Tiub')
+        .replace(/\bG[ií]a\b/g, 'Guía')
+        .replace(/\bg[ií]a\b/g, 'guía');
+    }
+
+    function speakText(text) {
+      lastSpeechText = text;
+      if (!voiceOn || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(fixGiaPronunciation(text));
+        u.lang = 'es-MX';
+        u.rate = 0.95;
+        u.pitch = 1.06;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function speakCurrent() {
+      beep([523, 659], 0.1);
+      speakText(lastSpeechText);
+    }
+
+    function toggleVoice() {
+      voiceOn = !voiceOn;
+      const btn = document.getElementById('voice-btn');
+      btn.textContent = voiceOn ? '🔊 Voz' : '🔇 Silencio';
+      btn.classList.toggle('muted', !voiceOn);
+      if (!voiceOn && 'speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      } else {
+        speakCurrent();
+      }
+    }
+
+    function beep(freqs, dur = 0.14) {
+      try {
+        const ctx = ensureAudio();
+        freqs.forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, ctx.currentTime + i * 0.085);
+          gain.gain.setValueAtTime(0.15, ctx.currentTime + i * 0.085);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.085 + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.085);
+          osc.stop(ctx.currentTime + i * 0.085 + dur + 0.02);
+        });
+      } catch (e) {}
+    }
+
+    function launchConfetti(customEmos) {
+      const emos = customEmos || ['💧', '⭐', '🌟', '💖', '🦞', '🌳', '✨'];
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti';
+        el.textContent = emos[i % emos.length];
+        el.style.left = Math.random() * 94 + 'vw';
+        el.style.animationDelay = (Math.random() * 0.7) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3200);
+      }
+    }
+
+    /* CAMBIO DE PESTAÑAS */
+    function switchTab(name) {
+      stopDemo();
+      stopBeat();
+      if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+      ['pozo', 'sumar', 'piano', 'videos'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('active', t === name);
+        document.getElementById('panel-' + t).classList.toggle('active', t === name);
+      });
+      beep([440, 587], 0.1);
+      if (name === 'sumar' && !mathInitialized) {
+        mathInitialized = true;
+        renderMathQuestion(true);
+      } else if (name === 'piano') {
+        renderPianoProgress();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ============================================================
+       TAB 1: EL POZO MAGICO DE PAPA
+       ============================================================ */
     const STEPS = {
       1: {
         badge: '📖 Paso 1 · El Pozo Mágico',
@@ -860,73 +1270,14 @@
       }
     };
 
-    let actx = null;
-    let voiceOn = true;
     let stepDone = 0;
     let viewingStep = 1;
-    let lastSpeechText = 'Hola Gía. Toca el botón azul uno para sacar agüita del pozo de Papá.';
-
-    function beep(freqs, dur = 0.14) {
-      try {
-        if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
-        if (actx.state === 'suspended') actx.resume();
-        freqs.forEach((f, i) => {
-          const osc = actx.createOscillator();
-          const gain = actx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(f, actx.currentTime + i * 0.09);
-          gain.gain.setValueAtTime(0.16, actx.currentTime + i * 0.09);
-          gain.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + i * 0.09 + dur);
-          osc.connect(gain);
-          gain.connect(actx.destination);
-          osc.start(actx.currentTime + i * 0.09);
-          osc.stop(actx.currentTime + i * 0.09 + dur + 0.02);
-        });
-      } catch (e) {}
-    }
-
-    function speakText(text) {
-      lastSpeechText = text;
-      if (!voiceOn || !('speechSynthesis' in window)) return;
-      try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'es-MX';
-        u.rate = 0.96;
-        u.pitch = 1.12;
-        window.speechSynthesis.speak(u);
-      } catch (e) {}
-    }
-
-    function speakCurrent() {
-      beep([523, 659], 0.1);
-      speakText(lastSpeechText);
-    }
-
-    function toggleVoice() {
-      voiceOn = !voiceOn;
-      const btn = document.getElementById('voice-btn');
-      btn.textContent = voiceOn ? '🔊 Voz' : '🔇 Silencio';
-      btn.classList.toggle('muted', !voiceOn);
-      if (!voiceOn && 'speechSynthesis' in window) {
-        try { window.speechSynthesis.cancel(); } catch (e) {}
-      } else {
-        speakCurrent();
-      }
-    }
 
     function setStageMode(mode) {
-      const sArt = document.getElementById('story-stage');
-      const sPipe = document.getElementById('pipe-stage');
       document.getElementById('btn-mode-art').classList.toggle('active', mode === 'art');
       document.getElementById('btn-mode-pipe').classList.toggle('active', mode === 'pipe');
-      if (mode === 'art') {
-        sArt.classList.remove('hide');
-        sPipe.classList.remove('show');
-      } else {
-        sArt.classList.add('hide');
-        sPipe.classList.add('show');
-      }
+      document.getElementById('story-stage').classList.toggle('hide', mode !== 'art');
+      document.getElementById('pipe-stage').classList.toggle('show', mode !== 'art');
       beep([480, 600], 0.1);
     }
 
@@ -943,9 +1294,8 @@
     function previewStep(n) {
       showArtwork(n);
       beep([440 + n * 70], 0.12);
-      if (n > stepDone) {
-        doStep(n);
-      } else {
+      if (n > stepDone) { doStep(n); }
+      else {
         document.getElementById('msg').innerHTML = STEPS[n].html;
         speakText(STEPS[n].artCap);
       }
@@ -954,8 +1304,7 @@
     function doStep(n) {
       if (n > stepDone + 1) {
         beep([300, 260], 0.1);
-        const promptTxt = `😊 ¡Primero toca el botón <strong>${stepDone + 1}</strong> que está brincando!`;
-        document.getElementById('msg').innerHTML = promptTxt;
+        document.getElementById('msg').innerHTML = `😊 ¡Primero toca el botón <strong>${stepDone + 1}</strong> que está brincando!`;
         speakText(`Primero toca el botón ${stepDone + 1} que está brincando.`);
         return;
       }
@@ -974,7 +1323,6 @@
       document.getElementById('btn' + n).classList.add('done');
       document.getElementById('tn' + n).classList.add('lit');
       document.getElementById('track-fill').style.width = ((n - 1) * 33.33 + (n === 1 ? 8 : 0)) + '%';
-
       document.getElementById('msg').innerHTML = STEPS[n].html;
       speakText(STEPS[n].speech);
 
@@ -1006,19 +1354,6 @@
       }
     }
 
-    function launchConfetti() {
-      const emos = ['💧', '⭐', '🌟', '💖', '🦞', '🌳', '✨'];
-      for (let i = 0; i < 26; i++) {
-        const el = document.createElement('div');
-        el.className = 'confetti';
-        el.textContent = emos[i % emos.length];
-        el.style.left = Math.random() * 94 + 'vw';
-        el.style.animationDelay = (Math.random() * 0.75) + 's';
-        document.body.appendChild(el);
-        setTimeout(() => el.remove(), 3200);
-      }
-    }
-
     function resetGame() {
       stepDone = 0;
       showArtwork(1);
@@ -1042,9 +1377,478 @@
       speakText('¡Vamos a jugar otra vez Gía! Toca el botón azul uno.');
     }
 
-    function openCurrentArt() {
-      openArtModal(viewingStep);
+    /* ============================================================
+       TAB 2: SUMAR Y RESTAR CON GIA Y PAPA
+       (Estructura lista para agregar fotos reales de familia)
+       ============================================================ */
+    const PHOTO_QUESTIONS = [
+      {
+        img: 'img/gia_01_pozo.jpg',
+        op: '+', a: 2, b: 1, emoA: '😊', emoB: '🦞',
+        text: 'Mira la foto: están Gía y Papá (2 personas) y llega 1 langostino amigo. ¿Cuántos amigos hay en total?'
+      },
+      {
+        img: 'img/gia_02_burbujas.jpg',
+        op: '+', a: 3, b: 2, emoA: '🫧', emoB: '🫧',
+        text: 'En el tanque mágico hay 3 burbujas doradas y nacen 2 burbujas más. ¿Cuántas burbujas hay ahora?'
+      },
+      {
+        img: 'img/gia_03_luz_magica.jpg',
+        op: '-', a: 5, b: 2, emoA: '⭐', emoB: '⭐',
+        text: 'La luz mágica hizo 5 estrellitas y 2 cayeron en el vaso de Gía. ¿Cuántas estrellitas quedaron volando?'
+      },
+      {
+        img: 'img/gia_04_agua_de_gia.jpg',
+        op: '-', a: 4, b: 1, emoA: '💧', emoB: '💧',
+        text: 'En el jardín había 4 gotitas de agua y el arbolito se tomó 1. ¿Cuántas gotitas quedaron?'
+      },
+      {
+        img: 'img/gia_01_pozo.jpg',
+        op: '+', a: 2, b: 2, emoA: '🥾', emoB: '👞',
+        text: 'Gía trae 2 botitas azules y Papá trae 2 zapatos. ¿Cuántos zapatos hay juntos en el patio?'
+      },
+      {
+        img: 'img/gia_04_agua_de_gia.jpg',
+        op: '+', a: 2, b: 3, emoA: '⭐', emoB: '💖',
+        text: 'Arriba de Gía y Papá brillan 2 estrellas y llegan 3 corazones. ¿Cuántos brillitos hay en el cielo?'
+      }
+    ];
+
+    const NUM_WORDS = ['', 'Uno', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis', 'Siete', 'Ocho', 'Nueve'];
+    const FUN_EMOS = ['💧', '🦞', '🫧', '⭐', '🌸', '🍓', '🦋', '💖'];
+
+    let mathInitialized = false;
+    let mathMode = 'story';
+    let mathStoryIdx = 0;
+    let mathStars = 0;
+    let mathCurrent = null;
+    let mathSolved = false;
+    let countTapNum = 0;
+
+    function setMathMode(mode) {
+      mathMode = mode;
+      ['story', 'add', 'sub'].forEach(m => {
+        document.getElementById('mm-' + m).classList.toggle('active', m === mode);
+      });
+      beep([440, 554], 0.1);
+      renderMathQuestion(true);
     }
+
+    function buildQuestion() {
+      if (mathMode === 'story') {
+        const q = PHOTO_QUESTIONS[mathStoryIdx % PHOTO_QUESTIONS.length];
+        return { ...q, ans: q.op === '+' ? q.a + q.b : q.a - q.b };
+      }
+      const emo = FUN_EMOS[Math.floor(Math.random() * FUN_EMOS.length)];
+      if (mathMode === 'add') {
+        const a = 1 + Math.floor(Math.random() * 4); // 1..4
+        const b = 1 + Math.floor(Math.random() * 3); // 1..3 (max 7)
+        return {
+          img: null, op: '+', a, b, emoA: emo, emoB: emo, ans: a + b,
+          text: `Gía, si tienes ${a} ${a === 1 ? 'figurita' : 'figuritas'} y Papá te regala ${b} más, ¿cuántas tienes en total?`
+        };
+      } else {
+        const a = 2 + Math.floor(Math.random() * 5); // 2..6
+        const b = 1 + Math.floor(Math.random() * (a - 1)); // 1..a-1 (ans >= 1)
+        return {
+          img: null, op: '-', a, b, emoA: emo, emoB: emo, ans: a - b,
+          text: `Había ${a} en la mesa y se fueron ${b}. ¿Cuántas quedaron, Gía?`
+        };
+      }
+    }
+
+    function renderMathQuestion(shouldSpeak) {
+      mathSolved = false;
+      countTapNum = 0;
+      mathCurrent = buildQuestion();
+      const q = mathCurrent;
+
+      const photoWrap = document.getElementById('math-photo-wrap');
+      if (q.img) {
+        document.getElementById('math-photo').src = q.img;
+        photoWrap.classList.add('show');
+      } else {
+        photoWrap.classList.remove('show');
+      }
+
+      document.getElementById('math-prompt').innerHTML = `🔊 ${q.text}`;
+      document.getElementById('math-big-eq').textContent = `${q.a} ${q.op === '+' ? '+' : '−'} ${q.b} = ?`;
+      document.getElementById('btn-next-math').classList.remove('show');
+
+      // Construir fichitas tactiles para que Gia cuente con su dedito
+      const vis = document.getElementById('math-visual');
+      vis.innerHTML = '';
+
+      if (q.op === '+') {
+        const g1 = document.createElement('div');
+        g1.className = 'math-group';
+        for (let i = 0; i < q.a; i++) g1.appendChild(makeCountItem(q.emoA, false));
+
+        const sign = document.createElement('div');
+        sign.className = 'math-op-sign';
+        sign.textContent = '+';
+
+        const g2 = document.createElement('div');
+        g2.className = 'math-group';
+        for (let i = 0; i < q.b; i++) g2.appendChild(makeCountItem(q.emoB, false));
+
+        vis.append(g1, sign, g2);
+      } else {
+        const g = document.createElement('div');
+        g.className = 'math-group';
+        const remain = q.a - q.b;
+        for (let i = 0; i < q.a; i++) {
+          g.appendChild(makeCountItem(q.emoA, i >= remain));
+        }
+        vis.appendChild(g);
+      }
+
+      // 3 opciones gigantes de respuesta (siempre 1 correcta + 2 cercanas)
+      const opts = new Set([q.ans]);
+      const candidates = [q.ans + 1, Math.max(1, q.ans - 1), q.ans + 2, Math.max(1, q.ans - 2), 1, 2, 3, 4, 5];
+      for (const c of candidates) {
+        if (opts.size >= 3) break;
+        if (c > 0 && c <= 9) opts.add(c);
+      }
+      const shuffled = Array.from(opts).sort(() => Math.random() - 0.5);
+
+      const ansBox = document.getElementById('math-answers');
+      ansBox.innerHTML = '';
+      shuffled.forEach((num, idx) => {
+        const btn = document.createElement('button');
+        btn.className = `ans-btn c${idx}`;
+        btn.textContent = num;
+        btn.onclick = () => checkMathAnswer(num, btn);
+        ansBox.appendChild(btn);
+      });
+
+      if (shouldSpeak) speakText(q.text);
+    }
+
+    function makeCountItem(emo, isTaken) {
+      const sp = document.createElement('span');
+      sp.className = 'count-item' + (isTaken ? ' taken' : '');
+      sp.textContent = emo;
+      if (!isTaken) {
+        sp.onclick = () => {
+          if (!sp.classList.contains('counted')) {
+            sp.classList.add('counted');
+            countTapNum++;
+          } else {
+            sp.classList.remove('counted');
+            countTapNum = Math.max(0, countTapNum - 1);
+            return;
+          }
+          beep([440 + countTapNum * 55], 0.11);
+          if (NUM_WORDS[countTapNum]) speakText(NUM_WORDS[countTapNum]);
+        };
+      }
+      return sp;
+    }
+
+    function speakMathQuestion() {
+      if (!mathCurrent) return;
+      beep([523, 659], 0.1);
+      speakText(mathCurrent.text);
+    }
+
+    function checkMathAnswer(num, btn) {
+      if (mathSolved) return;
+      const q = mathCurrent;
+      if (num === q.ans) {
+        mathSolved = true;
+        mathStars++;
+        btn.classList.add('correct');
+        document.getElementById('math-stars').textContent = `⭐ ${mathStars} ${mathStars === 1 ? 'estrella' : 'estrellas'}`;
+        document.getElementById('math-big-eq').textContent = `${q.a} ${q.op === '+' ? '+' : '−'} ${q.b} = ${q.ans} 🎉`;
+        document.getElementById('math-prompt').innerHTML = `🎉 <strong>¡BRAVO GÍA!</strong> ¡Es el número <strong>${q.ans}</strong>! ¡Qué inteligente eres! 🌟`;
+        document.getElementById('btn-next-math').classList.add('show');
+        beep([523, 659, 784, 1046], 0.16);
+        speakText(`¡Bravo Gía! ¡Exacto, es ${q.ans}! ¡Ganaste una estrella!`);
+        launchConfetti(['⭐', '🌟', '🎉', '💖', '💧', '🔢']);
+      } else {
+        btn.classList.add('wrong');
+        beep([280, 230], 0.12);
+        document.getElementById('math-prompt').innerHTML = '😊 ¡Casi Gía! Toca los dibujitos de arriba para contar juntitos otra vez 👆';
+        speakText('¡Casi Gía! Vamos a contar juntitos tocando los dibujitos de arriba.');
+      }
+    }
+
+    function nextMathQuestion() {
+      if (mathMode === 'story') mathStoryIdx++;
+      beep([440, 587], 0.1);
+      renderMathQuestion(true);
+    }
+
+    /* ============================================================
+       TAB 3: EL PIANO MAGICO DE GIA (CON POP MELODICO + K-POP)
+       ============================================================ */
+    const NOTE_FREQS = [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25];
+    const NOTE_NAMES = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si', 'Do!'];
+
+    const SONGS = {
+      pop: {
+        name: 'Pop Melódico (estilo Leire / Pop español)',
+        notes: [2, 4, 5, 4, 2, 3, 2, 1, 1, 3, 4, 3, 2, 4, 7, 6, 5, 4, 3, 2, 1, 0],
+        tempo: 420,
+        intro: '¡Vamos a tocar una melodía pop bien bonita, Gía! Toca la tecla que tiene la estrellita.'
+      },
+      kpop: {
+        name: 'Ritmo K-Pop Brillante',
+        notes: [0, 2, 4, 5, 4, 2, 7, 5, 4, 2, 1, 2, 4, 5, 7, 5, 4, 2, 1, 0],
+        tempo: 330,
+        intro: '¡A bailar K-Pop, Gía! Sigue las estrellas en las teclas de colores.'
+      },
+      star: {
+        name: 'Estrellita ¿Dónde Estás?',
+        notes: [0, 0, 4, 4, 5, 5, 4, 3, 3, 2, 2, 1, 1, 0],
+        tempo: 450,
+        intro: '¡Estrellita dónde estás! Sigue la estrellita que brilla en el piano.'
+      },
+      gia: {
+        name: 'Canción del Agua de Gía',
+        notes: [0, 1, 2, 4, 2, 4, 5, 7, 6, 5, 4, 2, 1, 0],
+        tempo: 390,
+        intro: '¡Esta es la canción feliz del Agua de Gía! Toca la tecla brillante.'
+      },
+      free: {
+        name: 'Modo Libre',
+        notes: [],
+        tempo: 400,
+        intro: '¡Modo libre, Gía! Toca todas las teclas de colores que tú quieras para inventar tu propia canción.'
+      }
+    };
+
+    let currentSongKey = 'pop';
+    let songIdx = 0;
+    let pianoStars = 0;
+    let demoTimers = [];
+    let beatTimer = null;
+    let beatStep = 0;
+
+    function playPianoNote(noteIdx, duration = 0.65) {
+      try {
+        const ctx = ensureAudio();
+        const now = ctx.currentTime;
+        const freq = NOTE_FREQS[noteIdx];
+
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.001, now);
+        master.gain.linearRampToValueAtTime(0.32, now + 0.015);
+        master.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        master.connect(ctx.destination);
+
+        // Fundamental (triángulo cálido) + 2do armónico (brillo pop piano)
+        const o1 = ctx.createOscillator();
+        o1.type = 'triangle';
+        o1.frequency.setValueAtTime(freq, now);
+
+        const o2 = ctx.createOscillator();
+        const g2 = ctx.createGain();
+        o2.type = 'sine';
+        o2.frequency.setValueAtTime(freq * 2, now);
+        g2.gain.setValueAtTime(0.28, now);
+        g2.gain.exponentialRampToValueAtTime(0.01, now + duration * 0.55);
+
+        o1.connect(master);
+        o2.connect(g2);
+        g2.connect(master);
+
+        o1.start(now);
+        o2.start(now);
+        o1.stop(now + duration + 0.03);
+        o2.stop(now + duration + 0.03);
+      } catch (e) {}
+    }
+
+    function flashKeyVisual(noteIdx, ev) {
+      const keyEl = document.querySelector(`.pkey[data-note="${noteIdx}"]`);
+      if (!keyEl) return;
+      keyEl.classList.add('pressed');
+      setTimeout(() => keyEl.classList.remove('pressed'), 160);
+
+      // Notita flotante mágica
+      const rect = keyEl.getBoundingClientRect();
+      const note = document.createElement('div');
+      note.className = 'float-note';
+      const syms = ['🎵', '🎶', '✨', '⭐', '💖'];
+      note.textContent = syms[noteIdx % syms.length];
+      note.style.left = ((ev && ev.clientX) ? ev.clientX - 14 : rect.left + rect.width / 2 - 14) + 'px';
+      note.style.top = (rect.top + 10) + 'px';
+      document.body.appendChild(note);
+      setTimeout(() => note.remove(), 1000);
+    }
+
+    function selectSong(key) {
+      stopDemo();
+      currentSongKey = key;
+      songIdx = 0;
+      Object.keys(SONGS).forEach(k => {
+        document.getElementById('song-' + k).classList.toggle('active', k === key);
+      });
+      renderPianoProgress();
+      const s = SONGS[key];
+      document.getElementById('piano-msg').innerHTML =
+        key === 'free'
+          ? '🌈 <strong>¡Modo Libre!</strong> Toca cualquier tecla de colores para inventar tu música 🎶'
+          : `🌟 <strong>${s.name}</strong> · ¡Toca la tecla con la estrella ⭐!`;
+      speakText(s.intro);
+    }
+
+    function renderPianoProgress() {
+      const s = SONGS[currentSongKey];
+      const box = document.getElementById('piano-progress');
+      document.querySelectorAll('.pkey').forEach(k => k.classList.remove('target'));
+
+      if (currentSongKey === 'free') {
+        box.innerHTML = '<span style="color:#6B52A8;font-weight:700;">🎹 ¡Todas las teclas son tuyas, Gía! Toca libremente 🎵</span>';
+        return;
+      }
+
+      box.innerHTML = '';
+      s.notes.forEach((n, i) => {
+        const d = document.createElement('span');
+        d.className = 'note-dot' + (i < songIdx ? ' done' : (i === songIdx ? ' now' : ''));
+        d.textContent = NOTE_NAMES[n];
+        box.appendChild(d);
+      });
+
+      if (songIdx < s.notes.length) {
+        const targetNote = s.notes[songIdx];
+        const keyEl = document.querySelector(`.pkey[data-note="${targetNote}"]`);
+        if (keyEl) keyEl.classList.add('target');
+      }
+    }
+
+    function hitKey(noteIdx, ev) {
+      if (ev) ev.preventDefault();
+      playPianoNote(noteIdx);
+      flashKeyVisual(noteIdx, ev);
+
+      if (currentSongKey === 'free') return;
+      const s = SONGS[currentSongKey];
+      if (songIdx >= s.notes.length) {
+        songIdx = 0;
+        renderPianoProgress();
+        return;
+      }
+      if (noteIdx === s.notes[songIdx]) {
+        songIdx++;
+        if (songIdx >= s.notes.length) {
+          pianoStars++;
+          document.getElementById('piano-stars').textContent = `🎵 ${pianoStars} ${pianoStars === 1 ? 'canción' : 'canciones'}`;
+          document.getElementById('piano-msg').innerHTML = '🎉 <strong>¡BRAVO GÍA!</strong> 🌟 ¡Tocaste toda la canción como una súper estrella! 💖';
+          renderPianoProgress();
+          launchConfetti(['🎵', '🎶', '⭐', '💖', '🎤', '✨']);
+          speakText('¡Bravo Gía! ¡Tocaste toda la canción como una súper estrella musical!');
+          setTimeout(() => { songIdx = 0; renderPianoProgress(); }, 2600);
+        } else {
+          renderPianoProgress();
+        }
+      }
+    }
+
+    function playSongDemo() {
+      stopDemo();
+      const s = SONGS[currentSongKey];
+      if (!s.notes.length) {
+        selectSong('pop');
+        setTimeout(playSongDemo, 200);
+        return;
+      }
+      document.getElementById('piano-msg').innerHTML = `🔊 Escuchando: <strong>${s.name}</strong>… ¡Mira brillar las teclas! ✨`;
+      s.notes.forEach((n, idx) => {
+        const t = setTimeout(() => {
+          playPianoNote(n, 0.55);
+          flashKeyVisual(n, null);
+        }, idx * s.tempo);
+        demoTimers.push(t);
+      });
+      const endT = setTimeout(() => {
+        document.getElementById('piano-msg').innerHTML = '🌟 ¡Ahora te toca a ti, Gía! Sigue la estrellita ⭐';
+        renderPianoProgress();
+      }, s.notes.length * s.tempo + 350);
+      demoTimers.push(endT);
+    }
+
+    function stopDemo() {
+      demoTimers.forEach(t => clearTimeout(t));
+      demoTimers = [];
+    }
+
+    function speakPianoHint() {
+      const s = SONGS[currentSongKey];
+      speakText(s.intro);
+    }
+
+    /* BEAT K-POP DIVERTIDO EN WEB AUDIO (112 BPM) */
+    function playDrumHit(step) {
+      try {
+        const ctx = ensureAudio();
+        const now = ctx.currentTime;
+        // Bombo en 0 y 4
+        if (step % 4 === 0) {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(135, now);
+          o.frequency.exponentialRampToValueAtTime(42, now + 0.12);
+          g.gain.setValueAtTime(0.26, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 0.18);
+        }
+        // Aplauso pop en 2 y 6
+        if (step % 4 === 2) {
+          const buf = ctx.createBuffer(1, ctx.sampleRate * 0.08, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.025));
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const filt = ctx.createBiquadFilter();
+          filt.type = 'bandpass'; filt.frequency.value = 1800;
+          const g = ctx.createGain(); g.gain.value = 0.22;
+          src.connect(filt); filt.connect(g); g.connect(ctx.destination);
+          src.start(now);
+        }
+        // Hi-hat suave en pasos impares
+        if (step % 2 === 1) {
+          const buf = ctx.createBuffer(1, ctx.sampleRate * 0.03, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.008));
+          const src = ctx.createBufferSource(); src.buffer = buf;
+          const filt = ctx.createBiquadFilter(); filt.type = 'highpass'; filt.frequency.value = 6000;
+          const g = ctx.createGain(); g.gain.value = 0.09;
+          src.connect(filt); filt.connect(g); g.connect(ctx.destination);
+          src.start(now);
+        }
+      } catch (e) {}
+    }
+
+    function toggleBeat() {
+      const btn = document.getElementById('beat-btn');
+      if (beatTimer) {
+        stopBeat();
+      } else {
+        ensureAudio();
+        beatStep = 0;
+        btn.textContent = '🥁 Beat K-Pop: ¡ON!';
+        btn.classList.add('playing');
+        playDrumHit(beatStep++);
+        beatTimer = setInterval(() => playDrumHit((beatStep++) % 8), 268);
+      }
+    }
+
+    function stopBeat() {
+      if (beatTimer) { clearInterval(beatTimer); beatTimer = null; }
+      const btn = document.getElementById('beat-btn');
+      if (btn) { btn.textContent = '🥁 Beat K-Pop: OFF'; btn.classList.remove('playing'); }
+    }
+
+    /* ============================================================
+       MODALES (DIBUJO GIGANTE Y VIDEOS)
+       ============================================================ */
+    function openCurrentArt() { openArtModal(viewingStep); }
 
     function openArtModal(n) {
       showArtwork(n);
@@ -1062,9 +1866,9 @@
     }
 
     function openVideo(title, src) {
-      if ('speechSynthesis' in window) {
-        try { window.speechSynthesis.cancel(); } catch (e) {}
-      }
+      stopDemo();
+      stopBeat();
+      if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
       const m = document.getElementById('video-modal');
       const p = document.getElementById('modal-player');
       document.getElementById('modal-title').textContent = title;
@@ -1081,6 +1885,9 @@
       p.load();
       m.classList.remove('open');
     }
+
+    // Inicializar estado visual del piano por si entra directo
+    renderPianoProgress();
   </script>
 </body>
 </html>
