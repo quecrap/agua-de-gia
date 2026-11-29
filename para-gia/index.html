@@ -923,12 +923,11 @@
           <!-- YouTube Sing-Along -->
           <div id="sing-yt" class="sing-sub">
             <div class="yt-paste-row">
-              <button style="background:#E91E63;" onclick="loadYouTubeById('eXFzQfU3KaA')" title="Rosas con Leire Martínez">🌹 Leire</button>
-              <button style="background:#8A5CF6;" onclick="loadYouTubeById('nYnLVWXmRm8')" title="Rosas Video Oficial">🌹</button>
+              <button style="background:#E91E63;" onclick="loadYouTubeById('ahLfdYalh_E')" title="Canción favorita de Gía">🌹</button>
               <input id="yt-url-input" type="url" placeholder="Otro YouTube..." autocomplete="off">
               <button onclick="loadYouTubeSing()">▶</button>
             </div>
-            <div id="yt-embed-box" class="yt-embed" onclick="loadYouTubeById('eXFzQfU3KaA')" style="cursor:pointer;">🌹 ▶ 🎤</div>
+            <div id="yt-embed-box" class="yt-embed" onclick="loadYouTubeById('ahLfdYalh_E')" style="cursor:pointer;">🌹 ▶ 🎤</div>
           </div>
         </div>
 
@@ -1500,12 +1499,17 @@
       VIZ_COLORS.forEach(c => { const b = document.createElement('div'); b.className = 'vbar'; b.style.background = c; box.appendChild(b); });
     }
 
+    let ytDefaultLoaded = false;
     function setSingMode(mode) {
       ['siren', 'echo', 'yt'].forEach(m => {
         document.getElementById('sm-' + m).classList.toggle('active', m === mode);
         document.getElementById('sing-' + m).classList.toggle('active', m === mode);
       });
       beep([440, 587], 0.09);
+      if (mode === 'yt' && !ytDefaultLoaded) {
+        ytDefaultLoaded = true;
+        loadYouTubeById('ahLfdYalh_E');
+      }
     }
 
     function playSirenGuide() {
