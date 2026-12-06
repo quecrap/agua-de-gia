@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_e5f590884372332183745478342f3715 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+    <div style="
+        position: fixed; top: 12px; left: 54px; z-index: 9999;
+        background: rgba(15, 23, 42, 0.90); color: #f8fafc;
+        padding: 10px 14px; border-radius: 10px;
+        border: 1px solid rgba(56, 189, 248, 0.4);
+        font-family: system-ui, sans-serif; max-width: 340px;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+    ">
+      <div style="font-weight:700;font-size:14px;color:#38bdf8;">
+        Agua de Gía · Capas de Agua Subterránea
+      </div>
+      <div style="font-size:12px;color:#cbd5e1;margin-top:3px;">
+        Cuenca Tijuana–San Diego · <b>30 pozos USGS</b> · Marea NOAA: <b>1.12 m</b>
+      </div>
+      <div style="font-size:11px;color:#94a3b8;margin-top:4px;">
+        Generado con Python + Folium · 2026-12-06 10:11 UTC
+      </div>
+    </div>
+    
+    
+            <div class="folium-map" id="map_e5f590884372332183745478342f3715" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_e5f590884372332183745478342f3715 = L.map(
+                "map_e5f590884372332183745478342f3715",
+                {
+                    center: [32.535, -117.07],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_e5f590884372332183745478342f3715);
+
+            
+
+        
+    
+            var tile_layer_8bc8877a149425a4d07de657d0a0c5d2 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_8bc8877a149425a4d07de657d0a0c5d2.addTo(map_e5f590884372332183745478342f3715);
+        
+    
+            var tile_layer_a382de07e16e7f8209435c77ccc6b591 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_a382de07e16e7f8209435c77ccc6b591.addTo(map_e5f590884372332183745478342f3715);
+        
+    
+            var tile_layer_6e31503d4c749f5c32470cf7f2a096f1 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Esri World Imagery",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_6e31503d4c749f5c32470cf7f2a096f1.addTo(map_e5f590884372332183745478342f3715);
+        
+    
+            var feature_group_3a9dd3c3df328c7ce2be73d6021d66d4 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_740da0d97af9558339f1fb22f1d5b266 = L.circleMarker(
+                [32.5430555555556, -117.093058333333],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_8998dc687113324977fbdf10fb6fbb5f = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_eddb44043b47241e841ea934929e7a93 = $(`<div id="html_eddb44043b47241e841ea934929e7a93" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>018S002W33Q001S</h4><b>ID USGS:</b> USGS-323226117053501<br><b>Acuífero:</b> N100CACSTL<br><b>Profundidad pozo:</b> 12.2 m (40.0 ft)<br><b>Coordenadas:</b> 32.5431, -117.0931<br><a href='https://waterdata.usgs.gov/monitoring-location/323226117053501/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_8998dc687113324977fbdf10fb6fbb5f.setContent(html_eddb44043b47241e841ea934929e7a93);
+            
+        
+
+        circle_marker_740da0d97af9558339f1fb22f1d5b266.bindPopup(popup_8998dc687113324977fbdf10fb6fbb5f)
+        ;
+
+        
+    
+    
+            circle_marker_740da0d97af9558339f1fb22f1d5b266.bindTooltip(
+                `<div>
+                     USGS · 018S002W33Q001S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a97b75d1b813f33adda378e06a37245e = L.circleMarker(
+                [32.5424833333333, -117.031041666667],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_02455835f86266398dc072291111e125 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_2439aba32d307f31caf7864739d4e04b = $(`<div id="html_2439aba32d307f31caf7864739d4e04b" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S001W06N002S</h4><b>ID USGS:</b> USGS-323233117015201<br><b>Acuífero:</b> Cuenca San Diego–Tijuana<br><b>Profundidad pozo:</b> 11.6 m (38.0 ft)<br><b>Coordenadas:</b> 32.5425, -117.0310<br><a href='https://waterdata.usgs.gov/monitoring-location/323233117015201/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_02455835f86266398dc072291111e125.setContent(html_2439aba32d307f31caf7864739d4e04b);
+            
+        
+
+        circle_marker_a97b75d1b813f33adda378e06a37245e.bindPopup(popup_02455835f86266398dc072291111e125)
+        ;
+
+        
+    
+    
+            circle_marker_a97b75d1b813f33adda378e06a37245e.bindTooltip(
+                `<div>
+                     USGS · 019S001W06N002S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_196df8563101cadcb59f60d5d0bb0170 = L.circleMarker(
+                [32.5429305555556, -117.044633333333],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_27ef9b625a72e982bf19d4f3e0ce3598 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_871ec4eb77996e58a0d81a45a244b31a = $(`<div id="html_871ec4eb77996e58a0d81a45a244b31a" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S002W01P001S</h4><b>ID USGS:</b> USGS-323234117023901<br><b>Acuífero:</b> N100CACSTL<br><b>Profundidad pozo:</b> 10.7 m (35.0 ft)<br><b>Coordenadas:</b> 32.5429, -117.0446<br><a href='https://waterdata.usgs.gov/monitoring-location/323234117023901/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_27ef9b625a72e982bf19d4f3e0ce3598.setContent(html_871ec4eb77996e58a0d81a45a244b31a);
+            
+        
+
+        circle_marker_196df8563101cadcb59f60d5d0bb0170.bindPopup(popup_27ef9b625a72e982bf19d4f3e0ce3598)
+        ;
+
+        
+    
+    
+            circle_marker_196df8563101cadcb59f60d5d0bb0170.bindTooltip(
+                `<div>
+                     USGS · 019S002W01P001S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_13e7e4f1e253b82f68b645c3073de0cb = L.circleMarker(
+                [32.5428611111111, -117.045111111111],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_9de96a1b420b7002b4cf2cf3dad52439 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_64019f3e2c89239adc5c362285a11174 = $(`<div id="html_64019f3e2c89239adc5c362285a11174" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S002W02R001S</h4><b>ID USGS:</b> USGS-323234117024201<br><b>Acuífero:</b> Cuenca San Diego–Tijuana<br><b>Profundidad pozo:</b> 251.5 m (825.0 ft)<br><b>Coordenadas:</b> 32.5429, -117.0451<br><a href='https://waterdata.usgs.gov/monitoring-location/323234117024201/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_9de96a1b420b7002b4cf2cf3dad52439.setContent(html_64019f3e2c89239adc5c362285a11174);
+            
+        
+
+        circle_marker_13e7e4f1e253b82f68b645c3073de0cb.bindPopup(popup_9de96a1b420b7002b4cf2cf3dad52439)
+        ;
+
+        
+    
+    
+            circle_marker_13e7e4f1e253b82f68b645c3073de0cb.bindTooltip(
+                `<div>
+                     USGS · 019S002W02R001S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_26c38f917e29f4e1cf6012278670c945 = L.circleMarker(
+                [32.5433904183229, -117.048081425882],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_ae3a0809627a08a410e6259b54e8ecd2 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_4a57a563a1adc7b77dfa1b30469105ea = $(`<div id="html_4a57a563a1adc7b77dfa1b30469105ea" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S002W01N005S</h4><b>ID USGS:</b> USGS-323236117025001<br><b>Acuífero:</b> N100CACSTL<br><b>Profundidad pozo:</b> No reportada en metadatos<br><b>Coordenadas:</b> 32.5434, -117.0481<br><a href='https://waterdata.usgs.gov/monitoring-location/323236117025001/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_ae3a0809627a08a410e6259b54e8ecd2.setContent(html_4a57a563a1adc7b77dfa1b30469105ea);
+            
+        
+
+        circle_marker_26c38f917e29f4e1cf6012278670c945.bindPopup(popup_ae3a0809627a08a410e6259b54e8ecd2)
+        ;
+
+        
+    
+    
+            circle_marker_26c38f917e29f4e1cf6012278670c945.bindTooltip(
+                `<div>
+                     USGS · 019S002W01N005S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_19ae7fb162579c6f561b57c724f6efaf = L.circleMarker(
+                [32.5434888888889, -117.053675],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_6f95235f9bde047b70d1f09312cc0092 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_740a92532e131dc2b55abae8c8e2ae01 = $(`<div id="html_740a92532e131dc2b55abae8c8e2ae01" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S002W02R005S</h4><b>ID USGS:</b> USGS-323236117031301<br><b>Acuífero:</b> Cuenca San Diego–Tijuana<br><b>Profundidad pozo:</b> 11.9 m (39.0 ft)<br><b>Coordenadas:</b> 32.5435, -117.0537<br><a href='https://waterdata.usgs.gov/monitoring-location/323236117031301/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_6f95235f9bde047b70d1f09312cc0092.setContent(html_740a92532e131dc2b55abae8c8e2ae01);
+            
+        
+
+        circle_marker_19ae7fb162579c6f561b57c724f6efaf.bindPopup(popup_6f95235f9bde047b70d1f09312cc0092)
+        ;
+
+        
+    
+    
+            circle_marker_19ae7fb162579c6f561b57c724f6efaf.bindTooltip(
+                `<div>
+                     USGS · 019S002W02R005S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_97e5799fcb025c90e63918d263b0d2ee = L.circleMarker(
+                [32.5436888888889, -117.0833],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_7ff351388595844d80a4488ea67792e5 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_029b1d83d02fbbcdf6f9bb518a3fb6e2 = $(`<div id="html_029b1d83d02fbbcdf6f9bb518a3fb6e2" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S002W03M013S</h4><b>ID USGS:</b> USGS-323236117045801<br><b>Acuífero:</b> N100CACSTL<br><b>Profundidad pozo:</b> 13.7 m (45.0 ft)<br><b>Coordenadas:</b> 32.5437, -117.0833<br><a href='https://waterdata.usgs.gov/monitoring-location/323236117045801/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_7ff351388595844d80a4488ea67792e5.setContent(html_029b1d83d02fbbcdf6f9bb518a3fb6e2);
+            
+        
+
+        circle_marker_97e5799fcb025c90e63918d263b0d2ee.bindPopup(popup_7ff351388595844d80a4488ea67792e5)
+        ;
+
+        
+    
+    
+            circle_marker_97e5799fcb025c90e63918d263b0d2ee.bindTooltip(
+                `<div>
+                     USGS · 019S002W03M013S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d3b58f797acd1ad79ba31106496c3633 = L.circleMarker(
+                [32.5439459663775, -117.046998052565],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_3f6fe50454a57851c3ef3edc1a6d2d38 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_b36a42edd223810bad4048ab63f29f19 = $(`<div id="html_b36a42edd223810bad4048ab63f29f19" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S002W01N002S</h4><b>ID USGS:</b> USGS-323238117024601<br><b>Acuífero:</b> N100CACSTL<br><b>Profundidad pozo:</b> No reportada en metadatos<br><b>Coordenadas:</b> 32.5439, -117.0470<br><a href='https://waterdata.usgs.gov/monitoring-location/323238117024601/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_3f6fe50454a57851c3ef3edc1a6d2d38.setContent(html_b36a42edd223810bad4048ab63f29f19);
+            
+        
+
+        circle_marker_d3b58f797acd1ad79ba31106496c3633.bindPopup(popup_3f6fe50454a57851c3ef3edc1a6d2d38)
+        ;
+
+        
+    
+    
+            circle_marker_d3b58f797acd1ad79ba31106496c3633.bindTooltip(
+                `<div>
+                     USGS · 019S002W01N002S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e4db9f74cf31d0da58b0c00e388f841a = L.circleMarker(
+                [32.5445472222222, -117.092697222222],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_4a80f8be507af98f7d7d291d1159db86 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_f2cd27fa1a7196c83c32cbcc8eb6a618 = $(`<div id="html_f2cd27fa1a7196c83c32cbcc8eb6a618" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S002W04K001S</h4><b>ID USGS:</b> USGS-323240117053301<br><b>Acuífero:</b> N100CACSTL<br><b>Profundidad pozo:</b> 12.2 m (40.0 ft)<br><b>Coordenadas:</b> 32.5445, -117.0927<br><a href='https://waterdata.usgs.gov/monitoring-location/323240117053301/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_4a80f8be507af98f7d7d291d1159db86.setContent(html_f2cd27fa1a7196c83c32cbcc8eb6a618);
+            
+        
+
+        circle_marker_e4db9f74cf31d0da58b0c00e388f841a.bindPopup(popup_4a80f8be507af98f7d7d291d1159db86)
+        ;
+
+        
+    
+    
+            circle_marker_e4db9f74cf31d0da58b0c00e388f841a.bindTooltip(
+                `<div>
+                     USGS · 019S002W04K001S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cf247009349eb37194b0d00ee81f7735 = L.circleMarker(
+                [32.5450777777778, -117.106097222222],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_ca35877cf65fe5f72e8caf8813022019 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_36acd9ebc778fe71fa04dda1900840bc = $(`<div id="html_36acd9ebc778fe71fa04dda1900840bc" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S002W05K003S</h4><b>ID USGS:</b> USGS-323242117062101<br><b>Acuífero:</b> N100CACSTL<br><b>Profundidad pozo:</b> 405.4 m (1330.0 ft)<br><b>Coordenadas:</b> 32.5451, -117.1061<br><a href='https://waterdata.usgs.gov/monitoring-location/323242117062101/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_ca35877cf65fe5f72e8caf8813022019.setContent(html_36acd9ebc778fe71fa04dda1900840bc);
+            
+        
+
+        circle_marker_cf247009349eb37194b0d00ee81f7735.bindPopup(popup_ca35877cf65fe5f72e8caf8813022019)
+        ;
+
+        
+    
+    
+            circle_marker_cf247009349eb37194b0d00ee81f7735.bindTooltip(
+                `<div>
+                     USGS · 019S002W05K003S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a5326950a5aedb23d9e78fa923fdc383 = L.circleMarker(
+                [32.5450777777778, -117.106097222222],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_3d323e0b68b5c4b55b1ee6408850ee19 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_9b308dd51f3501afa99e942dd11fef67 = $(`<div id="html_9b308dd51f3501afa99e942dd11fef67" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S002W05K004S</h4><b>ID USGS:</b> USGS-323242117062102<br><b>Acuífero:</b> N100CACSTL<br><b>Profundidad pozo:</b> 347.5 m (1140.0 ft)<br><b>Coordenadas:</b> 32.5451, -117.1061<br><a href='https://waterdata.usgs.gov/monitoring-location/323242117062102/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_3d323e0b68b5c4b55b1ee6408850ee19.setContent(html_9b308dd51f3501afa99e942dd11fef67);
+            
+        
+
+        circle_marker_a5326950a5aedb23d9e78fa923fdc383.bindPopup(popup_3d323e0b68b5c4b55b1ee6408850ee19)
+        ;
+
+        
+    
+    
+            circle_marker_a5326950a5aedb23d9e78fa923fdc383.bindTooltip(
+                `<div>
+                     USGS · 019S002W05K004S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9de453aa37e13eda95389688a4a4fd17 = L.circleMarker(
+                [32.5450777777778, -117.106097222222],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_ab3ffa8835bfff02074b9575060186f4 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_47d5014d79357ec20b21723c322fd7ae = $(`<div id="html_47d5014d79357ec20b21723c322fd7ae" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S002W05K005S</h4><b>ID USGS:</b> USGS-323242117062103<br><b>Acuífero:</b> N100CACSTL<br><b>Profundidad pozo:</b> 294.1 m (965.0 ft)<br><b>Coordenadas:</b> 32.5451, -117.1061<br><a href='https://waterdata.usgs.gov/monitoring-location/323242117062103/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_ab3ffa8835bfff02074b9575060186f4.setContent(html_47d5014d79357ec20b21723c322fd7ae);
+            
+        
+
+        circle_marker_9de453aa37e13eda95389688a4a4fd17.bindPopup(popup_ab3ffa8835bfff02074b9575060186f4)
+        ;
+
+        
+    
+    
+            circle_marker_9de453aa37e13eda95389688a4a4fd17.bindTooltip(
+                `<div>
+                     USGS · 019S002W05K005S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_57e5f3cac05127b4049241cb53c0f1cc = L.circleMarker(
+                [32.5450777777778, -117.106097222222],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_13e3bfedc5345e5dd55ce3b026ce196f = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_b977091161c580d963340f26ca3deff4 = $(`<div id="html_b977091161c580d963340f26ca3deff4" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S002W05K006S</h4><b>ID USGS:</b> USGS-323242117062104<br><b>Acuífero:</b> N100CACSTL<br><b>Profundidad pozo:</b> 204.2 m (670.0 ft)<br><b>Coordenadas:</b> 32.5451, -117.1061<br><a href='https://waterdata.usgs.gov/monitoring-location/323242117062104/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_13e3bfedc5345e5dd55ce3b026ce196f.setContent(html_b977091161c580d963340f26ca3deff4);
+            
+        
+
+        circle_marker_57e5f3cac05127b4049241cb53c0f1cc.bindPopup(popup_13e3bfedc5345e5dd55ce3b026ce196f)
+        ;
+
+        
+    
+    
+            circle_marker_57e5f3cac05127b4049241cb53c0f1cc.bindTooltip(
+                `<div>
+                     USGS · 019S002W05K006S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8722344c8fe01c19b26753e883c7cd95 = L.circleMarker(
+                [32.5450777777778, -117.106097222222],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_c0cf92978ce5601935a9f7b5ed761d6e = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_9f3889d6766294c30a2b1be0f9f98757 = $(`<div id="html_9f3889d6766294c30a2b1be0f9f98757" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S002W05K007S</h4><b>ID USGS:</b> USGS-323242117062105<br><b>Acuífero:</b> N100CACSTL<br><b>Profundidad pozo:</b> 82.3 m (270.0 ft)<br><b>Coordenadas:</b> 32.5451, -117.1061<br><a href='https://waterdata.usgs.gov/monitoring-location/323242117062105/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_c0cf92978ce5601935a9f7b5ed761d6e.setContent(html_9f3889d6766294c30a2b1be0f9f98757);
+            
+        
+
+        circle_marker_8722344c8fe01c19b26753e883c7cd95.bindPopup(popup_c0cf92978ce5601935a9f7b5ed761d6e)
+        ;
+
+        
+    
+    
+            circle_marker_8722344c8fe01c19b26753e883c7cd95.bindTooltip(
+                `<div>
+                     USGS · 019S002W05K007S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2b8cd479429dfc671c143931d9bfd444 = L.circleMarker(
+                [32.5470138888889, -117.058119444444],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_a132ccc6663f12b2d61ac17397d93eed = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_d752ca9f9165473e55a37c6de81c37ab = $(`<div id="html_d752ca9f9165473e55a37c6de81c37ab" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S002W02J004S</h4><b>ID USGS:</b> USGS-323249117032901<br><b>Acuífero:</b> N100CACSTL<br><b>Profundidad pozo:</b> No reportada en metadatos<br><b>Coordenadas:</b> 32.5470, -117.0581<br><a href='https://waterdata.usgs.gov/monitoring-location/323249117032901/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_a132ccc6663f12b2d61ac17397d93eed.setContent(html_d752ca9f9165473e55a37c6de81c37ab);
+            
+        
+
+        circle_marker_2b8cd479429dfc671c143931d9bfd444.bindPopup(popup_a132ccc6663f12b2d61ac17397d93eed)
+        ;
+
+        
+    
+    
+            circle_marker_2b8cd479429dfc671c143931d9bfd444.bindTooltip(
+                `<div>
+                     USGS · 019S002W02J004S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d435b08e403973a37784865d4c0419b9 = L.circleMarker(
+                [32.5492233108655, -117.085305402009],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_e15633f31eb5d34239686e4c22ad26b8 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_0f7a3657bd167f7cfd58edd1b98786ec = $(`<div id="html_0f7a3657bd167f7cfd58edd1b98786ec" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S002W04H007S</h4><b>ID USGS:</b> USGS-323257117050401<br><b>Acuífero:</b> N100CACSTL<br><b>Profundidad pozo:</b> No reportada en metadatos<br><b>Coordenadas:</b> 32.5492, -117.0853<br><a href='https://waterdata.usgs.gov/monitoring-location/323257117050401/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_e15633f31eb5d34239686e4c22ad26b8.setContent(html_0f7a3657bd167f7cfd58edd1b98786ec);
+            
+        
+
+        circle_marker_d435b08e403973a37784865d4c0419b9.bindPopup(popup_e15633f31eb5d34239686e4c22ad26b8)
+        ;
+
+        
+    
+    
+            circle_marker_d435b08e403973a37784865d4c0419b9.bindTooltip(
+                `<div>
+                     USGS · 019S002W04H007S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c8c3d93d1aff4ee9e259806ffb2aed26 = L.circleMarker(
+                [32.54922282037861, -117.08751331092564],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_9f21442ebbac968b8a51b0d623c5061a = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_18a84e6a8e1c68451676cc8fe1470566 = $(`<div id="html_18a84e6a8e1c68451676cc8fe1470566" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S002W04H008S</h4><b>ID USGS:</b> USGS-323257117051201<br><b>Acuífero:</b> N100CACSTL<br><b>Profundidad pozo:</b> No reportada en metadatos<br><b>Coordenadas:</b> 32.5492, -117.0875<br><a href='https://waterdata.usgs.gov/monitoring-location/323257117051201/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_9f21442ebbac968b8a51b0d623c5061a.setContent(html_18a84e6a8e1c68451676cc8fe1470566);
+            
+        
+
+        circle_marker_c8c3d93d1aff4ee9e259806ffb2aed26.bindPopup(popup_9f21442ebbac968b8a51b0d623c5061a)
+        ;
+
+        
+    
+    
+            circle_marker_c8c3d93d1aff4ee9e259806ffb2aed26.bindTooltip(
+                `<div>
+                     USGS · 019S002W04H008S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_be6f8c10b5f2b48624ef5adbb7e360b1 = L.circleMarker(
+                [32.5495277777778, -117.021222222222],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_e35e6ad2f1170c77ce69589e416ac44c = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_680cea58d8fc23d61f8186fb7a4c3aa7 = $(`<div id="html_680cea58d8fc23d61f8186fb7a4c3aa7" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S001W06G001S</h4><b>ID USGS:</b> USGS-323258117011601<br><b>Acuífero:</b> Cuenca San Diego–Tijuana<br><b>Profundidad pozo:</b> 379.5 m (1245.0 ft)<br><b>Coordenadas:</b> 32.5495, -117.0212<br><a href='https://waterdata.usgs.gov/monitoring-location/323258117011601/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_e35e6ad2f1170c77ce69589e416ac44c.setContent(html_680cea58d8fc23d61f8186fb7a4c3aa7);
+            
+        
+
+        circle_marker_be6f8c10b5f2b48624ef5adbb7e360b1.bindPopup(popup_e35e6ad2f1170c77ce69589e416ac44c)
+        ;
+
+        
+    
+    
+            circle_marker_be6f8c10b5f2b48624ef5adbb7e360b1.bindTooltip(
+                `<div>
+                     USGS · 019S001W06G001S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a971c364f7c81e334449b3680a199e2b = L.circleMarker(
+                [32.5499361111111, -117.042572222222],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_3287df3a6b79b0d24d6729b9392af03a = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_ee2e60f5f63895adc224203dbe6217ca = $(`<div id="html_ee2e60f5f63895adc224203dbe6217ca" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S002W01F005S</h4><b>ID USGS:</b> USGS-323259117023201<br><b>Acuífero:</b> N100CACSTL<br><b>Profundidad pozo:</b> 11.1 m (36.4 ft)<br><b>Coordenadas:</b> 32.5499, -117.0426<br><a href='https://waterdata.usgs.gov/monitoring-location/323259117023201/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_3287df3a6b79b0d24d6729b9392af03a.setContent(html_ee2e60f5f63895adc224203dbe6217ca);
+            
+        
+
+        circle_marker_a971c364f7c81e334449b3680a199e2b.bindPopup(popup_3287df3a6b79b0d24d6729b9392af03a)
+        ;
+
+        
+    
+    
+            circle_marker_a971c364f7c81e334449b3680a199e2b.bindTooltip(
+                `<div>
+                     USGS · 019S002W01F005S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_60038c751508091e23f7518423cf3d09 = L.circleMarker(
+                [32.5507777777778, -116.978888888889],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_a995647b2aadfd632718f37f082b0f75 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_5f8cbfb814f1cc41a0b0c367744399d8 = $(`<div id="html_5f8cbfb814f1cc41a0b0c367744399d8" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S001W03E001S</h4><b>ID USGS:</b> USGS-323302116584401<br><b>Acuífero:</b> Cuenca San Diego–Tijuana<br><b>Profundidad pozo:</b> 427.3 m (1402.0 ft)<br><b>Coordenadas:</b> 32.5508, -116.9789<br><a href='https://waterdata.usgs.gov/monitoring-location/323302116584401/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_a995647b2aadfd632718f37f082b0f75.setContent(html_5f8cbfb814f1cc41a0b0c367744399d8);
+            
+        
+
+        circle_marker_60038c751508091e23f7518423cf3d09.bindPopup(popup_a995647b2aadfd632718f37f082b0f75)
+        ;
+
+        
+    
+    
+            circle_marker_60038c751508091e23f7518423cf3d09.bindTooltip(
+                `<div>
+                     USGS · 019S001W03E001S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b7807b2977a0c38c3721e24e720c01c7 = L.circleMarker(
+                [32.55075, -117.091233333333],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_a02c51e76a95299aafa5cde773cb0513 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_897c190c1edcb8ce65f7207d43ecfce0 = $(`<div id="html_897c190c1edcb8ce65f7207d43ecfce0" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S002W04G007S</h4><b>ID USGS:</b> USGS-323302117052901<br><b>Acuífero:</b> Cuenca San Diego–Tijuana<br><b>Profundidad pozo:</b> 11.9 m (39.0 ft)<br><b>Coordenadas:</b> 32.5508, -117.0912<br><a href='https://waterdata.usgs.gov/monitoring-location/323302117052901/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_a02c51e76a95299aafa5cde773cb0513.setContent(html_897c190c1edcb8ce65f7207d43ecfce0);
+            
+        
+
+        circle_marker_b7807b2977a0c38c3721e24e720c01c7.bindPopup(popup_a02c51e76a95299aafa5cde773cb0513)
+        ;
+
+        
+    
+    
+            circle_marker_b7807b2977a0c38c3721e24e720c01c7.bindTooltip(
+                `<div>
+                     USGS · 019S002W04G007S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f273a1ef8aec910d97b93dd1c247687b = L.circleMarker(
+                [32.5508611111111, -117.097438888889],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_689fefa092fbd02a7d31cd4108f62b1d = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_c43b3f76ad964da90860a1cd97588e42 = $(`<div id="html_c43b3f76ad964da90860a1cd97588e42" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S002W04E001S</h4><b>ID USGS:</b> USGS-323302117055201<br><b>Acuífero:</b> N100CACSTL<br><b>Profundidad pozo:</b> 27.4 m (90.0 ft)<br><b>Coordenadas:</b> 32.5509, -117.0974<br><a href='https://waterdata.usgs.gov/monitoring-location/323302117055201/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_689fefa092fbd02a7d31cd4108f62b1d.setContent(html_c43b3f76ad964da90860a1cd97588e42);
+            
+        
+
+        circle_marker_f273a1ef8aec910d97b93dd1c247687b.bindPopup(popup_689fefa092fbd02a7d31cd4108f62b1d)
+        ;
+
+        
+    
+    
+            circle_marker_f273a1ef8aec910d97b93dd1c247687b.bindTooltip(
+                `<div>
+                     USGS · 019S002W04E001S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bb134d6a9375d67266250aca270a2119 = L.circleMarker(
+                [32.5508611111111, -117.097388888889],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_aee4559023eee1cb2f0f9e70a41e1b37 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_7c794ea8f8e8c8e9f5946b143c91198d = $(`<div id="html_7c794ea8f8e8c8e9f5946b143c91198d" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S002W04E002S</h4><b>ID USGS:</b> USGS-323302117055202<br><b>Acuífero:</b> N100CACSTL<br><b>Profundidad pozo:</b> 43.3 m (142.0 ft)<br><b>Coordenadas:</b> 32.5509, -117.0974<br><a href='https://waterdata.usgs.gov/monitoring-location/323302117055202/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_aee4559023eee1cb2f0f9e70a41e1b37.setContent(html_7c794ea8f8e8c8e9f5946b143c91198d);
+            
+        
+
+        circle_marker_bb134d6a9375d67266250aca270a2119.bindPopup(popup_aee4559023eee1cb2f0f9e70a41e1b37)
+        ;
+
+        
+    
+    
+            circle_marker_bb134d6a9375d67266250aca270a2119.bindTooltip(
+                `<div>
+                     USGS · 019S002W04E002S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a73612a1e1edb3c488b4cf7549c14fd6 = L.circleMarker(
+                [32.5505694444444, -117.105761111111],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_498f2bd5c37c82c5f1be25614b1c72e3 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_f07819a15c6dfc36686d741552739809 = $(`<div id="html_f07819a15c6dfc36686d741552739809" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S002W05G019S</h4><b>ID USGS:</b> USGS-323302117062001<br><b>Acuífero:</b> Cuenca San Diego–Tijuana<br><b>Profundidad pozo:</b> 13.1 m (43.0 ft)<br><b>Coordenadas:</b> 32.5506, -117.1058<br><a href='https://waterdata.usgs.gov/monitoring-location/323302117062001/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_498f2bd5c37c82c5f1be25614b1c72e3.setContent(html_f07819a15c6dfc36686d741552739809);
+            
+        
+
+        circle_marker_a73612a1e1edb3c488b4cf7549c14fd6.bindPopup(popup_498f2bd5c37c82c5f1be25614b1c72e3)
+        ;
+
+        
+    
+    
+            circle_marker_a73612a1e1edb3c488b4cf7549c14fd6.bindTooltip(
+                `<div>
+                     USGS · 019S002W05G019S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f35e4415fc5c4670225925882605cc62 = L.circleMarker(
+                [32.5505361111111, -117.055655555556],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_d36e541c0f2741253439f9e51c096bc5 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_65ffe83521379c138d8f495c624e0fab = $(`<div id="html_65ffe83521379c138d8f495c624e0fab" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S002W02G001S</h4><b>ID USGS:</b> USGS-323303117033201<br><b>Acuífero:</b> N100CACSTL<br><b>Profundidad pozo:</b> 28.7 m (94.0 ft)<br><b>Coordenadas:</b> 32.5505, -117.0557<br><a href='https://waterdata.usgs.gov/monitoring-location/323303117033201/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_d36e541c0f2741253439f9e51c096bc5.setContent(html_65ffe83521379c138d8f495c624e0fab);
+            
+        
+
+        circle_marker_f35e4415fc5c4670225925882605cc62.bindPopup(popup_d36e541c0f2741253439f9e51c096bc5)
+        ;
+
+        
+    
+    
+            circle_marker_f35e4415fc5c4670225925882605cc62.bindTooltip(
+                `<div>
+                     USGS · 019S002W02G001S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_76a0ea64c2b0090047a6727ab5042eaa = L.circleMarker(
+                [32.5505611111111, -117.055669444444],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_4c164f044f272901666158ecba6c13ad = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_c04c11bd8a906d1f57ea7171e29778de = $(`<div id="html_c04c11bd8a906d1f57ea7171e29778de" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S002W02G002S</h4><b>ID USGS:</b> USGS-323303117033202<br><b>Acuífero:</b> N100CACSTL<br><b>Profundidad pozo:</b> 43.3 m (142.0 ft)<br><b>Coordenadas:</b> 32.5506, -117.0557<br><a href='https://waterdata.usgs.gov/monitoring-location/323303117033202/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_4c164f044f272901666158ecba6c13ad.setContent(html_c04c11bd8a906d1f57ea7171e29778de);
+            
+        
+
+        circle_marker_76a0ea64c2b0090047a6727ab5042eaa.bindPopup(popup_4c164f044f272901666158ecba6c13ad)
+        ;
+
+        
+    
+    
+            circle_marker_76a0ea64c2b0090047a6727ab5042eaa.bindTooltip(
+                `<div>
+                     USGS · 019S002W02G002S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5fd87b11f1837c60c12bf72ba4123666 = L.circleMarker(
+                [32.55055, -117.055663888889],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_81d4a6257f98942845c3b57b60e17c55 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_621d7ccbbe188af93893b303a6863d7c = $(`<div id="html_621d7ccbbe188af93893b303a6863d7c" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S002W02G003S</h4><b>ID USGS:</b> USGS-323303117033203<br><b>Acuífero:</b> Cuenca San Diego–Tijuana<br><b>Profundidad pozo:</b> No reportada en metadatos<br><b>Coordenadas:</b> 32.5506, -117.0557<br><a href='https://waterdata.usgs.gov/monitoring-location/323303117033203/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_81d4a6257f98942845c3b57b60e17c55.setContent(html_621d7ccbbe188af93893b303a6863d7c);
+            
+        
+
+        circle_marker_5fd87b11f1837c60c12bf72ba4123666.bindPopup(popup_81d4a6257f98942845c3b57b60e17c55)
+        ;
+
+        
+    
+    
+            circle_marker_5fd87b11f1837c60c12bf72ba4123666.bindTooltip(
+                `<div>
+                     USGS · 019S002W02G003S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2e4011513f1840ec28d1fda3431d17d9 = L.circleMarker(
+                [32.5504083333333, -117.083866666667],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_27214a5988e41872f90a9abe79b16c13 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_87854c87dfd3ec4d5c3ecd22b68d54b9 = $(`<div id="html_87854c87dfd3ec4d5c3ecd22b68d54b9" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S002W03E001S</h4><b>ID USGS:</b> USGS-323303117050201<br><b>Acuífero:</b> N100CACSTL<br><b>Profundidad pozo:</b> 27.4 m (90.0 ft)<br><b>Coordenadas:</b> 32.5504, -117.0839<br><a href='https://waterdata.usgs.gov/monitoring-location/323303117050201/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_27214a5988e41872f90a9abe79b16c13.setContent(html_87854c87dfd3ec4d5c3ecd22b68d54b9);
+            
+        
+
+        circle_marker_2e4011513f1840ec28d1fda3431d17d9.bindPopup(popup_27214a5988e41872f90a9abe79b16c13)
+        ;
+
+        
+    
+    
+            circle_marker_2e4011513f1840ec28d1fda3431d17d9.bindTooltip(
+                `<div>
+                     USGS · 019S002W03E001S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_582311c8649a8135d5f831b7c552eb96 = L.circleMarker(
+                [32.5503166666667, -117.083883333333],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_64150a8d211c10f1a6ccaaecf62233e3 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_a8c5fc7b3c8b5e009e86d3160f9f9a64 = $(`<div id="html_a8c5fc7b3c8b5e009e86d3160f9f9a64" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S002W03E002S</h4><b>ID USGS:</b> USGS-323303117050202<br><b>Acuífero:</b> N100CACSTL<br><b>Profundidad pozo:</b> 43.3 m (142.0 ft)<br><b>Coordenadas:</b> 32.5503, -117.0839<br><a href='https://waterdata.usgs.gov/monitoring-location/323303117050202/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_64150a8d211c10f1a6ccaaecf62233e3.setContent(html_a8c5fc7b3c8b5e009e86d3160f9f9a64);
+            
+        
+
+        circle_marker_582311c8649a8135d5f831b7c552eb96.bindPopup(popup_64150a8d211c10f1a6ccaaecf62233e3)
+        ;
+
+        
+    
+    
+            circle_marker_582311c8649a8135d5f831b7c552eb96.bindTooltip(
+                `<div>
+                     USGS · 019S002W03E002S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c086707d68540d379abdd92344aa9066 = L.circleMarker(
+                [32.5508899058684, -117.088638908226],
+                {"bubblingMouseEvents": true, "color": "#38bdf8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0284c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3a9dd3c3df328c7ce2be73d6021d66d4);
+        
+    
+        var popup_335507f5885c4def55230ae582084b71 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_2f40b61c2f989058660ddd6166bde124 = $(`<div id="html_2f40b61c2f989058660ddd6166bde124" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#0ea5e9'>019S002W04G005S</h4><b>ID USGS:</b> USGS-323303117051601<br><b>Acuífero:</b> N100CACSTL<br><b>Profundidad pozo:</b> No reportada en metadatos<br><b>Coordenadas:</b> 32.5509, -117.0886<br><a href='https://waterdata.usgs.gov/monitoring-location/323303117051601/' target='_blank'>Ver ficha oficial en USGS →</a></div></div>`)[0];
+                popup_335507f5885c4def55230ae582084b71.setContent(html_2f40b61c2f989058660ddd6166bde124);
+            
+        
+
+        circle_marker_c086707d68540d379abdd92344aa9066.bindPopup(popup_335507f5885c4def55230ae582084b71)
+        ;
+
+        
+    
+    
+            circle_marker_c086707d68540d379abdd92344aa9066.bindTooltip(
+                `<div>
+                     USGS · 019S002W04G005S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_3a9dd3c3df328c7ce2be73d6021d66d4.addTo(map_e5f590884372332183745478342f3715);
+        
+    
+            var feature_group_7e6fb0ce5cd49c3b21624001c64110b4 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_502ae5226e1e11ce679999456a4180b5 = L.marker(
+                [32.7142, -117.1736],
+                {
+}
+            ).addTo(feature_group_7e6fb0ce5cd49c3b21624001c64110b4);
+        
+    
+            var icon_4a9854958d9421c003ed06ce91a4bbd4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "tint",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_bef31794e031b78f3f99baabe7e8d310 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_7a4864ecb0ee43dd6e877e1c8cb22b92 = $(`<div id="html_7a4864ecb0ee43dd6e877e1c8cb22b92" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:220px'><h4 style='margin:0 0 6px 0;color:#22c55e'>Estación Mareográfica NOAA 9410170</h4><b>Nivel actual (MLLW):</b> 1.12 m<br><b>Hora local lectura:</b> 2026-12-06 02:06<br><small>Referencia costera para correlación de niveles y salinidad en la cuenca binacional.</small></div></div>`)[0];
+                popup_bef31794e031b78f3f99baabe7e8d310.setContent(html_7a4864ecb0ee43dd6e877e1c8cb22b92);
+            
+        
+
+        marker_502ae5226e1e11ce679999456a4180b5.bindPopup(popup_bef31794e031b78f3f99baabe7e8d310)
+        ;
+
+        
+    
+    
+            marker_502ae5226e1e11ce679999456a4180b5.bindTooltip(
+                `<div>
+                     NOAA Marea: 1.12 m (2026-12-06 02:06)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_502ae5226e1e11ce679999456a4180b5.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_502ae5226e1e11ce679999456a4180b5.setIcon(icon_4a9854958d9421c003ed06ce91a4bbd4);
+            
+    
+            feature_group_7e6fb0ce5cd49c3b21624001c64110b4.addTo(map_e5f590884372332183745478342f3715);
+        
+    
+            var feature_group_9348c1479083ceb8975e3a72a82188f9 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var polygon_819180e07fc6d2b9900092d0f05c7039 = L.polygon(
+                [[32.534, -117.124], [32.542, -116.92], [32.455, -116.92], [32.455, -117.124]],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": "6, 6", "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_9348c1479083ceb8975e3a72a82188f9);
+        
+    
+        var popup_fdddbeaaec2d7a2552e0d1a6cfc4483c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4ccf3c25b1a0a908b428a1b21f1ced2a = $(`<div id="html_4ccf3c25b1a0a908b428a1b21f1ced2a" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:240px'><h4 style='margin:0 0 6px 0;color:#d97706'>Acuífero 0201 Tijuana (Referencia)</h4><b>Estatus legal:</b> Veda Total Tipo III (Decreto DOF 15-may-1965).<br><b>Ciencia ciudadana:</b> Respaldada por Art. 1 LGA 2025 (vigilancia hídrica).<br><b>Rango TDS reportado (CONAGUA 0201):</b> 600 – 4,900 ppm.<br><small>Polígono ilustrativo de referencia; la delimitación jurídica oficial reside en SIGA/CONAGUA.</small></div></div>`)[0];
+                popup_fdddbeaaec2d7a2552e0d1a6cfc4483c.setContent(html_4ccf3c25b1a0a908b428a1b21f1ced2a);
+            
+        
+
+        polygon_819180e07fc6d2b9900092d0f05c7039.bindPopup(popup_fdddbeaaec2d7a2552e0d1a6cfc4483c)
+        ;
+
+        
+    
+    
+            polygon_819180e07fc6d2b9900092d0f05c7039.bindTooltip(
+                `<div>
+                     Zona de referencia · Acuífero 0201 Tijuana (Veda Tipo III)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_9348c1479083ceb8975e3a72a82188f9.addTo(map_e5f590884372332183745478342f3715);
+        
+    
+            var feature_group_82cd470dc78c091fbe8b177e0fe67d3c = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_5610c47185e487f324fa73a259be26a4 = L.circle(
+                [32.515, -117.115],
+                {"bubblingMouseEvents": true, "color": "#ec4899", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ec4899", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 900, "stroke": true, "weight": 2}
+            ).addTo(feature_group_82cd470dc78c091fbe8b177e0fe67d3c);
+        
+    
+        var popup_9edd935b79d03aa93a9ec9e06b598bc1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_63da990a7fde2d17a443c00dc6218bc4 = $(`<div id="html_63da990a7fde2d17a443c00dc6218bc4" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:250px'><h4 style='margin:0 0 6px 0;color:#ec4899'>Agua de Gía · Estación Piloto 01</h4><b>Ubicación:</b> Zona costera Tijuana (coordenada general anonimizada).<br><b>Nivel estático medido:</b> ~6.10 m (profundidad total ~7.15 m).<br><b>Aforo verificado:</b> ~23 L/h continuos sin abatimiento.<br><b>TDS agua cruda:</b> 3,157 – 3,221 ppm (salobre costera).<br><b>Respaldo científico de cuenca:</b> USGS Anders et al. (2013) y Tesis CICESE Cabrera Sillas (2023).<br><small>Datos de monitoreo ciudadano abierto. No sustituye análisis certificado NOM-127.</small></div></div>`)[0];
+                popup_9edd935b79d03aa93a9ec9e06b598bc1.setContent(html_63da990a7fde2d17a443c00dc6218bc4);
+            
+        
+
+        circle_5610c47185e487f324fa73a259be26a4.bindPopup(popup_9edd935b79d03aa93a9ec9e06b598bc1)
+        ;
+
+        
+    
+    
+            circle_5610c47185e487f324fa73a259be26a4.bindTooltip(
+                `<div>
+                     Agua de Gía · Zona Piloto Costera (ubicación general)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_82cd470dc78c091fbe8b177e0fe67d3c.addTo(map_e5f590884372332183745478342f3715);
+        
+    
+            var layer_control_75f31166f722b4dafe53726916190d36_layers = {
+                base_layers : {
+                    "cartodbdarkmatter" : tile_layer_8bc8877a149425a4d07de657d0a0c5d2,
+                    "Mapa Base: Calles (OSM)" : tile_layer_a382de07e16e7f8209435c77ccc6b591,
+                    "Mapa Base: Sat\u00e9lite (Esri)" : tile_layer_6e31503d4c749f5c32470cf7f2a096f1,
+                },
+                overlays :  {
+                    "1. Pozos Subterr\u00e1neos USGS (En Vivo)" : feature_group_3a9dd3c3df328c7ce2be73d6021d66d4,
+                    "2. Marea en Vivo NOAA (San Diego)" : feature_group_7e6fb0ce5cd49c3b21624001c64110b4,
+                    "3. Acu\u00edfero 0201 Tijuana (Marco CONAGUA)" : feature_group_9348c1479083ceb8975e3a72a82188f9,
+                    "4. Agua de G\u00eda \u00b7 Piloto Costero (Verificado)" : feature_group_82cd470dc78c091fbe8b177e0fe67d3c,
+                },
+            };
+            let layer_control_75f31166f722b4dafe53726916190d36 = L.control.layers(
+                layer_control_75f31166f722b4dafe53726916190d36_layers.base_layers,
+                layer_control_75f31166f722b4dafe53726916190d36_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_e5f590884372332183745478342f3715);
+
+        
+</script>
+</html>
