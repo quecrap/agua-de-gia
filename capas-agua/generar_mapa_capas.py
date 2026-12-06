@@ -92,12 +92,11 @@ def construir_mapa(pozos_usgs: list[dict], marea: dict) -> folium.Map:
     mapa = folium.Map(
         location=[32.535, -117.07],
         zoom_start=12,
-        tiles="CartoDB dark_matter",
+        tiles="OpenStreetMap",
         control_scale=True,
     )
 
-    # Mapas base adicionales (el usuario puede cambiar entre Oscuro, Calles y Satélite)
-    folium.TileLayer("OpenStreetMap", name="Mapa Base: Calles (OSM)").add_to(mapa)
+    # Mapa base adicional (el usuario puede alternar entre Calles y Satélite)
     folium.TileLayer(
         tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
         attr="Esri World Imagery",
